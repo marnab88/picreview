@@ -1,0 +1,19 @@
+{
+  "domain": "https://picreview.in",
+  "email": "hello@picreview.in",
+  "phone_display": "+91 [YOUR NUMBER]",
+  "whatsapp_number": "91XXXXXXXXXX",
+  "prices": {
+    "starter": "Custom",
+    "growth": "Custom",
+    "multi": "Custom"
+  },
+  "login_url": "/contact",
+  "start_url": "/contact#start",
+  "social": {
+    "instagram": "https://instagram.com/",
+    "facebook": "https://facebook.com/",
+    "youtube": "https://youtube.com/"
+  },
+  "lead_api": false
+}

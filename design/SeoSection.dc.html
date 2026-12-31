@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Picreview — AI website SEO check</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Noto+Sans+Oriya:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes seIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes seGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes seBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes seSpin{to{transform:rotate(360deg)}}
+@keyframes seScan{0%{transform:translateY(-100%)}100%{transform:translateY(400%)}}
+.se-in{animation:seIn .55s ease both}.se-grow{transform-origin:left;animation:seGrow 1s .2s cubic-bezier(.2,.8,.2,1) both}
+.se-bob{animation:seBob 4s ease-in-out infinite}.se-spin{animation:seSpin 1s linear infinite}.se-scan{animation:seScan 1.6s linear infinite}
+.se-in-f::placeholder{color:#8FA9A2}.se-in-f:focus{outline:none;border-color:#F0A13A !important;box-shadow:0 0 0 3px rgba(240,161,58,0.25)}
+@media (prefers-reduced-motion: reduce){.se-in,.se-grow,.se-bob,.se-spin,.se-scan{animation:none}}
+</style>
+</helmet>
+<section id="seo" aria-labelledby="se-h" lang="{{code}}" style="font-family: Inter, 'Noto Sans Devanagari', 'Noto Sans Oriya', sans-serif; color: #18211F; font-size: clamp(15px, 0.3vw + 12px, 20px); line-height: 1.55; background: {{bg}}; padding: {{pad}}">
+<div style="max-width: 82rem; margin: 0 auto">
+
+<div style="display: flex; flex-wrap: wrap; gap: 2rem 3rem; align-items: center; margin-bottom: 2rem">
+<sc-if value="{{showIntro}}" hint-placeholder-val="{{true}}">
+<div style="flex: 1 1 24rem; min-width: 0">
+<p style="display: inline-flex; align-items: center; gap: 0.5rem; margin: 0 0 0.8rem; background: #FFF3E0; border: 1px solid #F3D69E; border-radius: 999px; padding: 0.3rem 0.9rem; font-family: 'JetBrains Mono', 'Noto Sans Devanagari', 'Noto Sans Oriya', monospace; font-size: 0.75em; letter-spacing: 0.1em; color: #8A5A0A; font-weight: 600">✦ {{t.kicker}}</p>
+<h2 id="se-h" style="font-family: Fraunces, 'Noto Sans Devanagari', 'Noto Sans Oriya', serif; font-weight: 600; font-size: clamp(2.1rem, 3.8vw, 3.4rem); line-height: 1.08; letter-spacing: -0.025em; margin: 0 0 0.9rem">{{t.h2a}} <em style="color: #0F6B66">{{t.h2b}}</em></h2>
+<p style="margin: 0 0 1.2rem; color: #4E5B57">{{t.sub}}</p>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; font-size: 0.95em">
+<sc-for list="{{t.pts}}" as="pt" hint-placeholder-count="3"><li style="display: flex; gap: 0.55rem"><span aria-hidden="true" style="color: #0F6B66; font-weight: 700">✓</span>{{pt}}</li></sc-for>
+</ul>
+</div>
+</sc-if>
+
+<div style="flex: 1.1 1 26rem; min-width: 0; position: relative">
+<div style="display: flex; align-items: flex-end; gap: 0.5rem; margin: 0 0 -0.6rem 1rem; position: relative; z-index: 2">
+<img class="se-bob" src="/_blob/b5e5a026f0eff4b9b676d7d3b877d956" alt="Revo" style="width: 4.6rem; height: 4.6rem; border-radius: 50%; object-fit: cover; object-position: center top; background: #E4EDE7; border: 3px solid #FFFFFF; box-shadow: 0 8px 18px rgba(14,59,58,0.2)">
+<span style="background: #18211F; color: #FFFFFF; border-radius: 0.9rem 0.9rem 0.9rem 0.2rem; padding: 0.35rem 0.8rem; font-size: 0.82em; font-weight: 600; margin-bottom: 2.4rem">{{bubble}}</span>
+</div>
+<form onSubmit="{{go}}" novalidate style="position: relative; background: #0B2726; color: #FFFFFF; border-radius: 1.75rem; padding: 1.75rem 1.5rem 1.5rem; display: grid; gap: 0.9rem; box-shadow: 0 26px 56px rgba(11,39,38,0.28); overflow: hidden">
+<sc-if value="{{scanning}}" hint-placeholder-val="{{false}}"><div aria-hidden="true" class="se-scan" style="position: absolute; left: 0; right: 0; top: 0; height: 25%; background: linear-gradient(180deg, rgba(94,234,212,0) 0%, rgba(94,234,212,0.16) 50%, rgba(94,234,212,0) 100%); pointer-events: none"></div></sc-if>
+<label style="display: grid; gap: 0.3rem; font-size: 0.85em; color: #CFE0D9">{{t.urlL}}
+<div style="display: flex; align-items: center; gap: 0.5rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.18); border-radius: 0.9rem; padding: 0 0.9rem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg><input class="se-in-f" type="text" inputmode="url" autocomplete="url" value="{{url}}" onInput="{{onUrl}}" placeholder="{{t.urlPh}}" style="flex: 1; min-width: 0; font: inherit; font-size: 1.05em; color: #FFFFFF; background: transparent; border: 0; padding: 0.8rem 0; min-height: 44px"></div>
+</label>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.8rem">
+<label style="display: grid; gap: 0.3rem; font-size: 0.85em; color: #CFE0D9">{{t.typeL}}<select class="se-in-f" value="{{type}}" onChange="{{onType}}" style="font: inherit; font-size: 1em; color: #FFFFFF; background: #143534; border: 1px solid rgba(255,255,255,0.18); border-radius: 0.9rem; padding: 0.75rem 0.9rem; min-height: 44px"><sc-for list="{{types}}" as="o" hint-placeholder-count="7"><option value="{{o.v}}">{{o.label}}</option></sc-for></select></label>
+<label style="display: grid; gap: 0.3rem; font-size: 0.85em; color: #CFE0D9">{{t.cityL}}<input class="se-in-f" type="text" value="{{city}}" onInput="{{onCity}}" placeholder="{{t.cityPh}}" style="font: inherit; font-size: 1em; color: #FFFFFF; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.18); border-radius: 0.9rem; padding: 0.75rem 0.9rem; min-height: 44px; box-sizing: border-box"></label>
+</div>
+<sc-if value="{{err}}" hint-placeholder-val="{{false}}"><p role="alert" style="margin: 0; color: #FDBA8C; font-size: 0.88em">{{t.errUrl}}</p></sc-if>
+<sc-if value="{{notScanning}}" hint-placeholder-val="{{true}}">
+<button type="submit" style="border: 0; background: #F0A13A; color: #18211F; font: inherit; font-weight: 700; padding: 0.9rem 1.4rem; border-radius: 999px; min-height: 48px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; box-shadow: 0 10px 24px rgba(240,161,58,0.35)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#18211F" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>{{btn}}</button>
+</sc-if>
+<sc-if value="{{scanning}}" hint-placeholder-val="{{false}}">
+<div role="status" style="display: grid; gap: 0.55rem">
+<div style="height: 0.5rem; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden"><div style="height: 100%; width: {{pct}}; background: linear-gradient(90deg, #5EEAD4, #F0A13A); border-radius: 999px; transition: width 0.3s linear"></div></div>
+<sc-for list="{{steps}}" as="st" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; gap: 0.6rem; font-size: 0.88em; color: {{st.color}}; transition: color 0.3s ease"><span style="width: 1.1rem; height: 1.1rem; display: inline-flex; align-items: center; justify-content: center">
+<sc-if value="{{st.done}}" hint-placeholder-val="{{false}}"><span style="color: #5EEAD4; font-weight: 700">✓</span></sc-if>
+<sc-if value="{{st.now}}" hint-placeholder-val="{{false}}"><span class="se-spin" style="width: 0.9rem; height: 0.9rem; border-radius: 50%; border: 2px solid rgba(240,161,58,0.3); border-top-color: #F0A13A; display: inline-block"></span></sc-if>
+<sc-if value="{{st.wait}}" hint-placeholder-val="{{true}}"><span style="width: 0.4rem; height: 0.4rem; border-radius: 50%; background: rgba(255,255,255,0.25); display: inline-block"></span></sc-if>
+</span>{{st.label}}</div>
+</sc-for>
+</div>
+</sc-if>
+</form>
+</div>
+</div>
+
+<sc-if value="{{done}}" hint-placeholder-val="{{false}}">
+<div class="se-in" style="background: #FFFFFF; border: 1px solid #D5E1D8; border-radius: 1.75rem; padding: clamp(1.25rem, 3vw, 2.25rem); box-shadow: 0 20px 50px rgba(14,59,58,0.08)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem; margin-bottom: 1.5rem">
+<div><div style="font-family: 'JetBrains Mono', monospace; font-size: 0.75em; color: #5F6B67; letter-spacing: 0.08em">SEO REPORT</div><div style="font-family: Fraunces, serif; font-weight: 600; font-size: 1.6em">{{r.domain}}</div></div>
+<span style="background: #FFF3E0; color: #8A5A0A; border-radius: 999px; padding: 0.3rem 0.85rem; font-size: 0.8em; font-weight: 600">{{t.demoTag}}</span>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 1.5rem 2.5rem; margin-bottom: 2rem">
+<div style="flex: 1 1 18rem; min-width: 0; display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap">
+<div style="flex: none; width: 9rem; height: 9rem; border-radius: 50%; background: conic-gradient({{r.scoreColor}} 0 {{r.scoreDeg}}, #EEF4EF {{r.scoreDeg}} 360deg); display: flex; align-items: center; justify-content: center">
+<div style="width: 7.2rem; height: 7.2rem; border-radius: 50%; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1"><span style="font-family: Fraunces, serif; font-weight: 700; font-size: 2.6em; color: {{r.scoreColor}}">{{r.score}}</span><span style="font-size: 0.78em; color: #5F6B67">{{t.score}}</span></div>
+</div>
+<div style="flex: 1 1 12rem; min-width: 0; display: grid; gap: 0.6rem">
+<sc-for list="{{r.cats}}" as="c" hint-placeholder-count="5">
+<div style="font-size: 0.85em"><div style="display: flex; justify-content: space-between; margin-bottom: 0.2rem"><span>{{c.label}}</span><strong style="color: {{c.color}}">{{c.v}}</strong></div><div style="height: 0.45rem; border-radius: 999px; background: #EEF4EF; overflow: hidden"><div class="se-grow" style="height: 100%; width: {{c.w}}; background: {{c.color}}; border-radius: 999px; animation-delay: {{c.d}}"></div></div></div>
+</sc-for>
+</div>
+</div>
+<div style="flex: 1.2 1 20rem; min-width: 0">
+<h3 style="margin: 0 0 0.7rem; font-size: 1.05em">{{t.issuesH}}</h3>
+<div style="display: grid; gap: 0.5rem">
+<sc-for list="{{r.issues}}" as="is" hint-placeholder-count="5">
+<div class="se-in" style="animation-delay: {{is.d}}; display: flex; align-items: center; gap: 0.7rem; border: 1px solid #E3EBE5; border-radius: 0.9rem; padding: 0.6rem 0.8rem; font-size: 0.9em"><span style="flex: none; border-radius: 999px; padding: 0.1rem 0.55rem; font-size: 0.75em; font-weight: 700; background: {{is.bg}}; color: {{is.fg}}">{{is.sev}}</span><span>{{is.text}}</span></div>
+</sc-for>
+</div>
+</div>
+</div>
+
+<h3 style="margin: 0 0 0.7rem; font-size: 1.05em">{{t.kwH}}</h3>
+<div style="overflow-x: auto; border: 1px solid #E3EBE5; border-radius: 1rem; margin-bottom: 2rem">
+<table style="width: 100%; border-collapse: collapse; font-size: 0.88em; min-width: 38rem">
+<thead><tr style="background: #F3F6F1; text-align: left"><sc-for list="{{t.kwCols}}" as="h" hint-placeholder-count="5"><th scope="col" style="padding: 0.65rem 0.9rem; font-weight: 600; color: #3E4B47">{{h}}</th></sc-for></tr></thead>
+<tbody>
+<sc-for list="{{r.kws}}" as="k" hint-placeholder-count="7">
+<tr style="border-top: 1px solid #EEF4EF"><td style="padding: 0.6rem 0.9rem; font-weight: 600">{{k.kw}}</td><td style="padding: 0.6rem 0.9rem"><div style="display: flex; align-items: center; gap: 0.5rem"><span style="min-width: 3rem">{{k.vol}}</span><span style="flex: 1; max-width: 5rem; height: 0.35rem; border-radius: 999px; background: #EEF4EF; overflow: hidden"><span class="se-grow" style="display: block; height: 100%; width: {{k.volW}}; background: #0F6B66"></span></span></div></td><td style="padding: 0.6rem 0.9rem; color: {{k.posColor}}; font-weight: 600">{{k.pos}}</td><td style="padding: 0.6rem 0.9rem"><span style="border-radius: 999px; padding: 0.1rem 0.55rem; font-size: 0.85em; font-weight: 600; background: {{k.compBg}}; color: {{k.compFg}}">{{k.comp}}</span></td><td style="padding: 0.6rem 0.9rem; color: #3E4B47">{{k.act}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+
+<h3 style="margin: 0 0 0.7rem; font-size: 1.05em">{{t.sugH}}</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 0.9rem">
+<div style="background: #F3F6F1; border-radius: 1rem; padding: 1rem 1.1rem"><div style="font-family: 'JetBrains Mono', 'Noto Sans Devanagari', 'Noto Sans Oriya', monospace; font-size: 0.72em; letter-spacing: 0.08em; color: #B4441D; font-weight: 600">{{t.sugTitle}}</div><div style="margin-top: 0.35rem; font-weight: 600; color: #1A0DAB">{{r.title}}</div><div style="font-size: 0.78em; color: #5F6B67; margin-top: 0.25rem">{{r.titleLen}}</div></div>
+<div style="background: #F3F6F1; border-radius: 1rem; padding: 1rem 1.1rem"><div style="font-family: 'JetBrains Mono', 'Noto Sans Devanagari', 'Noto Sans Oriya', monospace; font-size: 0.72em; letter-spacing: 0.08em; color: #B4441D; font-weight: 600">{{t.sugMeta}}</div><div style="margin-top: 0.35rem; font-size: 0.92em; color: #3E4B47">{{r.meta}}</div></div>
+<div style="background: #F3F6F1; border-radius: 1rem; padding: 1rem 1.1rem"><div style="font-family: 'JetBrains Mono', 'Noto Sans Devanagari', 'Noto Sans Oriya', monospace; font-size: 0.72em; letter-spacing: 0.08em; color: #B4441D; font-weight: 600">{{t.sugH1}}</div><div style="margin-top: 0.35rem; font-family: Fraunces, serif; font-weight: 600; font-size: 1.1em">{{r.h1}}</div></div>
+<div style="background: #F3F6F1; border-radius: 1rem; padding: 1rem 1.1rem"><div style="font-family: 'JetBrains Mono', 'Noto Sans Devanagari', 'Noto Sans Oriya', monospace; font-size: 0.72em; letter-spacing: 0.08em; color: #B4441D; font-weight: 600">{{t.sugIdeas}}</div><ul style="margin: 0.35rem 0 0; padding-left: 1.1rem; font-size: 0.9em; color: #3E4B47; display: grid; gap: 0.25rem"><sc-for list="{{r.ideas}}" as="idea" hint-placeholder-count="4"><li>{{idea}}</li></sc-for></ul></div>
+</div>
+<div style="margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem; background: #0F6B66; color: #FFFFFF; border-radius: 1rem; padding: 0.9rem 1.1rem">
+<span style="font-size: 0.92em">★ {{t.reviewTip}}</span>
+<a href="#start" style="background: #FFFFFF; color: #0F6B66; text-decoration: none; font-weight: 700; padding: 0.55rem 1.1rem; border-radius: 999px; font-size: 0.9em">{{t.reviewCta}}</a>
+</div>
+<p style="margin: 1rem 0 0; font-size: 0.78em; color: #6E807A">{{t.demoNote}}</p>
+</div>
+</sc-if>
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"uiLang":{"editor":"enum","options":["en","hi","or"],"default":"en"},"mode":{"editor":"enum","options":["section","tool"],"default":"section"},"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { url: '', type: 0, city: '', phase: 'idle', step: 0, err: false, rep: null };
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  dict() {
+    return {
+      en: { kicker: 'NEW · AI WEBSITE CHECK', h2a: 'Is your website helping', h2b: 'customers find you?', sub: 'Paste your website link. Revo checks your SEO, finds the keywords people in your city search for, and tells you exactly what to fix.',
+        pts: ['SEO score with technical, content, speed and local checks', 'Keyword ideas with search volume for your city', 'Ready-to-use title, description and content suggestions'],
+        urlL: 'Website URL', urlPh: 'yourbusiness.com', typeL: 'Business type', cityL: 'City', cityPh: 'e.g. Bhubaneswar', go: 'Check my website', again: 'Check again', errUrl: 'Please enter a website address, like ganeshsweets.in',
+        bIdle: 'Paste your website, I’ll check it!', bScan: 'Reading your pages…', bDone: 'Here’s your report!',
+        steps: ['Opening your website', 'Checking titles, headings and meta tags', 'Measuring mobile speed', 'Finding keywords for your city', 'Checking Google profile and reviews', 'Writing suggestions'],
+        score: 'SEO score', cats: ['Technical SEO', 'On-page SEO', 'Content & keywords', 'Mobile speed', 'Local SEO & reviews'], issuesH: 'What to fix first', sev: ['High', 'Medium', 'Low'],
+        issues: ['No meta description on your home page', 'Page title is too long ({n} characters)', 'Main heading (H1) missing on {n} pages', '{n} images have no alt text', 'Mobile pages take {s} seconds to load', 'No LocalBusiness schema markup', 'Website is not linked to your Google Business Profile', 'Last Google review was {n} weeks ago', 'No sitemap.xml found', 'Duplicate titles on {n} pages', 'Service pages have thin content (under 300 words)', 'No pages in Hindi or regional languages'],
+        kwH: 'Keyword opportunities', kwCols: ['Keyword', 'Searches / month', 'Your position', 'Competition', 'What to do'], notRanking: 'Not ranking', comp: ['Low', 'Medium', 'High'], acts: ['Use on home page', 'Create a page', 'Add to Google profile', 'Write a blog post'],
+        sugH: 'Suggestions from Revo', sugTitle: 'BETTER PAGE TITLE', sugMeta: 'BETTER META DESCRIPTION', sugH1: 'MAIN HEADING (H1)', sugIdeas: 'CONTENT IDEAS', chars: 'characters',
+        reviewTip: 'Fresh Google reviews lift your local ranking. Picreview stands collect them every day.', reviewCta: 'Get your free review QR', demoTag: 'Demo · sample data',
+        demoNote: 'This demo report uses sample data and is made in your browser. The live tool reads your actual pages and uses real search data.',
+        types: ['Restaurant', 'Salon & spa', 'Clinic', 'Retail store', 'Gym', 'Hotel', 'Other business'] },
+      hi: { kicker: 'नया · AI वेबसाइट चेक', h2a: 'क्या आपकी वेबसाइट ग्राहकों को', h2b: 'आप तक पहुँचा रही है?', sub: 'अपनी वेबसाइट का लिंक डालें। Revo आपका SEO जाँचता है, आपके शहर में लोग जो कीवर्ड खोजते हैं वो ढूँढता है, और बताता है कि क्या सुधारना है।',
+        pts: ['टेक्निकल, कंटेंट, स्पीड और लोकल जाँच के साथ SEO स्कोर', 'आपके शहर के लिए सर्च वॉल्यूम के साथ कीवर्ड आइडिया', 'तैयार टाइटल, डिस्क्रिप्शन और कंटेंट सुझाव'],
+        urlL: 'वेबसाइट URL', urlPh: 'yourbusiness.com', typeL: 'व्यवसाय का प्रकार', cityL: 'शहर', cityPh: 'जैसे भुवनेश्वर', go: 'मेरी वेबसाइट जाँचें', again: 'फिर से जाँचें', errUrl: 'कृपया वेबसाइट का पता डालें, जैसे ganeshsweets.in',
+        bIdle: 'अपनी वेबसाइट डालिए, मैं जाँच करूँगा!', bScan: 'आपके पेज पढ़ रहा हूँ…', bDone: 'यह रही आपकी रिपोर्ट!',
+        steps: ['आपकी वेबसाइट खोल रहे हैं', 'टाइटल, हेडिंग और मेटा टैग जाँच रहे हैं', 'मोबाइल स्पीड माप रहे हैं', 'आपके शहर के कीवर्ड ढूँढ रहे हैं', 'Google प्रोफ़ाइल और रिव्यू जाँच रहे हैं', 'सुझाव लिख रहे हैं'],
+        score: 'SEO स्कोर', cats: ['टेक्निकल SEO', 'ऑन-पेज SEO', 'कंटेंट और कीवर्ड', 'मोबाइल स्पीड', 'लोकल SEO और रिव्यू'], issuesH: 'पहले क्या सुधारें', sev: ['ज़रूरी', 'मध्यम', 'कम'],
+        issues: ['होम पेज पर मेटा डिस्क्रिप्शन नहीं है', 'पेज टाइटल बहुत लंबा है ({n} अक्षर)', '{n} पेजों पर मुख्य हेडिंग (H1) नहीं है', '{n} इमेज में alt टेक्स्ट नहीं है', 'मोबाइल पर पेज खुलने में {s} सेकंड लगते हैं', 'LocalBusiness स्कीमा मार्कअप नहीं है', 'वेबसाइट आपकी Google Business Profile से जुड़ी नहीं है', 'आखिरी Google रिव्यू {n} हफ़्ते पहले आया था', 'sitemap.xml नहीं मिला', '{n} पेजों पर एक जैसे टाइटल हैं', 'सर्विस पेजों पर कंटेंट कम है (300 शब्दों से कम)', 'हिंदी या क्षेत्रीय भाषा में कोई पेज नहीं है'],
+        kwH: 'कीवर्ड के मौके', kwCols: ['कीवर्ड', 'सर्च / महीना', 'आपकी पोज़िशन', 'मुकाबला', 'क्या करें'], notRanking: 'रैंक नहीं', comp: ['कम', 'मध्यम', 'ज़्यादा'], acts: ['होम पेज पर लिखें', 'नया पेज बनाएँ', 'Google प्रोफ़ाइल में जोड़ें', 'ब्लॉग पोस्ट लिखें'],
+        sugH: 'Revo के सुझाव', sugTitle: 'बेहतर पेज टाइटल', sugMeta: 'बेहतर मेटा डिस्क्रिप्शन', sugH1: 'मुख्य हेडिंग (H1)', sugIdeas: 'कंटेंट आइडिया', chars: 'अक्षर',
+        reviewTip: 'नए Google रिव्यू आपकी लोकल रैंकिंग बढ़ाते हैं। Picreview स्टैंड इन्हें रोज़ जुटाते हैं।', reviewCta: 'मुफ़्त रिव्यू QR पाएँ', demoTag: 'डेमो · सैंपल डेटा',
+        demoNote: 'यह डेमो रिपोर्ट सैंपल डेटा से आपके ब्राउज़र में बनी है। असली टूल आपके पेज पढ़ता है और असली सर्च डेटा इस्तेमाल करता है।',
+        types: ['रेस्टोरेंट', 'सैलून और स्पा', 'क्लिनिक', 'रिटेल स्टोर', 'जिम', 'होटल', 'अन्य व्यवसाय'] },
+      or: { kicker: 'ନୂଆ · AI ୱେବସାଇଟ୍ ଯାଞ୍ଚ', h2a: 'ଆପଣଙ୍କ ୱେବସାଇଟ୍ ଗ୍ରାହକଙ୍କୁ', h2b: 'ଆପଣଙ୍କ ପାଖରେ ପହଞ୍ଚାଉଛି କି?', sub: 'ଆପଣଙ୍କ ୱେବସାଇଟ୍ ଲିଙ୍କ ଦିଅନ୍ତୁ। Revo ଆପଣଙ୍କ SEO ଯାଞ୍ଚ କରେ, ଆପଣଙ୍କ ସହରରେ ଲୋକେ ଖୋଜୁଥିବା କୀୱାର୍ଡ ଖୋଜେ, ଓ କ’ଣ ସୁଧାରିବାକୁ ହେବ କହେ।',
+        pts: ['ଟେକ୍ନିକାଲ୍, କଣ୍ଟେଣ୍ଟ, ସ୍ପିଡ୍ ଓ ଲୋକାଲ୍ ଯାଞ୍ଚ ସହ SEO ସ୍କୋର୍', 'ଆପଣଙ୍କ ସହର ପାଇଁ ସର୍ଚ୍ଚ ପରିମାଣ ସହ କୀୱାର୍ଡ ଆଇଡିଆ', 'ପ୍ରସ୍ତୁତ ଟାଇଟଲ୍, ଡିସ୍କ୍ରିପସନ୍ ଓ କଣ୍ଟେଣ୍ଟ ପରାମର୍ଶ'],
+        urlL: 'ୱେବସାଇଟ୍ URL', urlPh: 'yourbusiness.com', typeL: 'ବ୍ୟବସାୟର ପ୍ରକାର', cityL: 'ସହର', cityPh: 'ଯେପରି ଭୁବନେଶ୍ୱର', go: 'ମୋ ୱେବସାଇଟ୍ ଯାଞ୍ଚ କରନ୍ତୁ', again: 'ପୁଣି ଯାଞ୍ଚ କରନ୍ତୁ', errUrl: 'ଦୟାକରି ୱେବସାଇଟ୍ ଠିକଣା ଦିଅନ୍ତୁ, ଯେପରି ganeshsweets.in',
+        bIdle: 'ଆପଣଙ୍କ ୱେବସାଇଟ୍ ଦିଅନ୍ତୁ, ମୁଁ ଯାଞ୍ଚ କରିବି!', bScan: 'ଆପଣଙ୍କ ପେଜ୍ ପଢ଼ୁଛି…', bDone: 'ଏହି ହେଉଛି ଆପଣଙ୍କ ରିପୋର୍ଟ!',
+        steps: ['ଆପଣଙ୍କ ୱେବସାଇଟ୍ ଖୋଲୁଛୁ', 'ଟାଇଟଲ୍, ହେଡିଂ ଓ ମେଟା ଟ୍ୟାଗ୍ ଯାଞ୍ଚ', 'ମୋବାଇଲ୍ ସ୍ପିଡ୍ ମାପୁଛୁ', 'ଆପଣଙ୍କ ସହରର କୀୱାର୍ଡ ଖୋଜୁଛୁ', 'Google ପ୍ରୋଫାଇଲ୍ ଓ ରିଭ୍ୟୁ ଯାଞ୍ଚ', 'ପରାମର୍ଶ ଲେଖୁଛୁ'],
+        score: 'SEO ସ୍କୋର୍', cats: ['ଟେକ୍ନିକାଲ୍ SEO', 'ଅନ୍-ପେଜ୍ SEO', 'କଣ୍ଟେଣ୍ଟ ଓ କୀୱାର୍ଡ', 'ମୋବାଇଲ୍ ସ୍ପିଡ୍', 'ଲୋକାଲ୍ SEO ଓ ରିଭ୍ୟୁ'], issuesH: 'ପ୍ରଥମେ କ’ଣ ସୁଧାରିବେ', sev: ['ଜରୁରୀ', 'ମଧ୍ୟମ', 'କମ୍'],
+        issues: ['ହୋମ୍ ପେଜ୍‌ରେ ମେଟା ଡିସ୍କ୍ରିପସନ୍ ନାହିଁ', 'ପେଜ୍ ଟାଇଟଲ୍ ବହୁତ ଲମ୍ବା ({n} ଅକ୍ଷର)', '{n}ଟି ପେଜ୍‌ରେ ମୁଖ୍ୟ ହେଡିଂ (H1) ନାହିଁ', '{n}ଟି ଛବିରେ alt ଟେକ୍ସଟ୍ ନାହିଁ', 'ମୋବାଇଲ୍‌ରେ ପେଜ୍ ଖୋଲିବାକୁ {s} ସେକେଣ୍ଡ ଲାଗେ', 'LocalBusiness ସ୍କିମା ମାର୍କଅପ୍ ନାହିଁ', 'ୱେବସାଇଟ୍ ଆପଣଙ୍କ Google Business Profile ସହ ଯୋଡ଼ା ନାହିଁ', 'ଶେଷ Google ରିଭ୍ୟୁ {n} ସପ୍ତାହ ପୂର୍ବରୁ ଆସିଥିଲା', 'sitemap.xml ମିଳିଲା ନାହିଁ', '{n}ଟି ପେଜ୍‌ରେ ସମାନ ଟାଇଟଲ୍', 'ସର୍ଭିସ୍ ପେଜ୍‌ରେ କମ୍ କଣ୍ଟେଣ୍ଟ (300 ଶବ୍ଦରୁ କମ୍)', 'ହିନ୍ଦୀ କିମ୍ବା ଆଞ୍ଚଳିକ ଭାଷାରେ କୌଣସି ପେଜ୍ ନାହିଁ'],
+        kwH: 'କୀୱାର୍ଡ ସୁଯୋଗ', kwCols: ['କୀୱାର୍ଡ', 'ସର୍ଚ୍ଚ / ମାସ', 'ଆପଣଙ୍କ ସ୍ଥାନ', 'ପ୍ରତିଯୋଗିତା', 'କ’ଣ କରିବେ'], notRanking: 'ର୍ୟାଙ୍କ ନାହିଁ', comp: ['କମ୍', 'ମଧ୍ୟମ', 'ଅଧିକ'], acts: ['ହୋମ୍ ପେଜ୍‌ରେ ଲେଖନ୍ତୁ', 'ନୂଆ ପେଜ୍ ତିଆରି କରନ୍ତୁ', 'Google ପ୍ରୋଫାଇଲ୍‌ରେ ଯୋଡ଼ନ୍ତୁ', 'ବ୍ଲଗ୍ ପୋଷ୍ଟ ଲେଖନ୍ତୁ'],
+        sugH: 'Revo ର ପରାମର୍ଶ', sugTitle: 'ଭଲ ପେଜ୍ ଟାଇଟଲ୍', sugMeta: 'ଭଲ ମେଟା ଡିସ୍କ୍ରିପସନ୍', sugH1: 'ମୁଖ୍ୟ ହେଡିଂ (H1)', sugIdeas: 'କଣ୍ଟେଣ୍ଟ ଆଇଡିଆ', chars: 'ଅକ୍ଷର',
+        reviewTip: 'ନୂଆ Google ରିଭ୍ୟୁ ଆପଣଙ୍କ ଲୋକାଲ୍ ର୍ୟାଙ୍କିଂ ବଢ଼ାଏ। Picreview ଷ୍ଟାଣ୍ଡ ପ୍ରତିଦିନ ସେଗୁଡ଼ିକ ସଂଗ୍ରହ କରେ।', reviewCta: 'ମାଗଣା ରିଭ୍ୟୁ QR ପାଆନ୍ତୁ', demoTag: 'ଡେମୋ · ନମୁନା ତଥ୍ୟ',
+        demoNote: 'ଏହି ଡେମୋ ରିପୋର୍ଟ ନମୁନା ତଥ୍ୟରେ ଆପଣଙ୍କ ବ୍ରାଉଜରରେ ତିଆରି। ପ୍ରକୃତ ଟୁଲ୍ ଆପଣଙ୍କ ପେଜ୍ ପଢ଼େ ଓ ପ୍ରକୃତ ସର୍ଚ୍ଚ ତଥ୍ୟ ବ୍ୟବହାର କରେ।',
+        types: ['ରେଷ୍ଟୁରାଣ୍ଟ', 'ସେଲୁନ୍ ଓ ସ୍ପା', 'କ୍ଲିନିକ୍', 'ରିଟେଲ୍ ଷ୍ଟୋର୍', 'ଜିମ୍', 'ହୋଟେଲ୍', 'ଅନ୍ୟ ବ୍ୟବସାୟ'] }
+    };
+  }
+  hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  build(domainRaw, typeIdx, cityRaw, t) {
+    const domain = domainRaw.replace(/^https?:\/\//i, '').replace(/^www\./i, '').split('/')[0].toLowerCase();
+    const city = (cityRaw || '').trim() || 'your city';
+    const cityCap = city.replace(/\b\w/g, (c) => c.toUpperCase());
+    let seed = this.hash(domain + '|' + typeIdx + '|' + city.toLowerCase());
+    const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
+    const ri = (a, b) => a + Math.floor(rnd() * (b - a + 1));
+    const nouns = ['restaurant', 'salon', 'clinic', 'store', 'gym', 'hotel', 'services'];
+    const extra = [['family restaurant {c}', 'veg restaurant near me'], ['bridal makeup {c}', 'hair spa near me'], ['doctor near me', 'child specialist {c}'], ['saree shop {c}', 'clothing store near me'], ['gym with trainer {c}', 'ladies gym near me'], ['hotel near {c} station', 'budget hotel {c}'], ['best services in {c}', '{c} local business']];
+    const k = nouns[typeIdx] || 'business';
+    const kCap = k.charAt(0).toUpperCase() + k.slice(1);
+    const brand = domain.split('.')[0].split(/[-_]/).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ') || 'Your Business';
+    const colorOf = (v) => (v >= 80 ? '#0F6B66' : v >= 60 ? '#D98A0B' : '#B4441D');
+    const catVals = [ri(55, 92), ri(45, 88), ri(40, 85), ri(35, 80), ri(30, 78)];
+    const score = Math.round(catVals.reduce((a, b) => a + b, 0) / catVals.length);
+    const cats = t.cats.map((label, i) => ({ label, v: catVals[i], w: catVals[i] + '%', color: colorOf(catVals[i]), d: (0.2 + i * 0.1).toFixed(1) + 's' }));
+    const sevOf = [0, 1, 0, 1, 0, 1, 0, 1, 2, 2, 1, 2];
+    const pool = [...Array(12).keys()].sort(() => rnd() - 0.5).slice(0, 5).sort((a, b) => sevOf[a] - sevOf[b]);
+    const SB = [['#FDE7DC', '#9A3412'], ['#FDF0DC', '#8A5A0A'], ['#E4EDE7', '#0B4744']];
+    const issues = pool.map((ix, j) => ({ sev: t.sev[sevOf[ix]], bg: SB[sevOf[ix]][0], fg: SB[sevOf[ix]][1], d: (0.1 + j * 0.08).toFixed(2) + 's',
+      text: t.issues[ix].replace('{n}', String(ix === 1 ? ri(66, 92) : ix === 7 ? ri(3, 14) : ri(2, 18))).replace('{s}', (ri(32, 78) / 10).toFixed(1)) }));
+    const kwT = ['best {k} in {c}', '{k} near me', '{c} {k}', 'top rated {k} {c}', 'affordable {k} in {c}'].concat(extra[typeIdx] || []);
+    const kws = kwT.map((tp) => {
+      const kw = tp.replace('{k}', k).replace('{c}', city.toLowerCase());
+      const near = kw.indexOf('near me') >= 0;
+      const vol = near ? ri(2400, 9900) : ri(90, 1900);
+      const ranked = rnd() > 0.45;
+      const pos = ranked ? ri(4, 48) : 0;
+      const ci = near ? 2 : ri(0, 2);
+      const CC = [['#E4EDE7', '#0B4744'], ['#FDF0DC', '#8A5A0A'], ['#FDE7DC', '#9A3412']];
+      return { kw, volN: vol, vol: vol.toLocaleString('en-IN'), pos: ranked ? '#' + pos : t.notRanking, posColor: !ranked ? '#B4441D' : pos <= 10 ? '#0F6B66' : '#D98A0B', comp: t.comp[ci], compBg: CC[ci][0], compFg: CC[ci][1], act: t.acts[ri(0, 3)] };
+    });
+    const maxV = Math.max(...kws.map((x) => x.volN));
+    kws.forEach((x) => { x.volW = Math.max(6, Math.round(x.volN / maxV * 100)) + '%'; });
+    const title = brand + ' – Best ' + kCap + ' in ' + cityCap + ' | Rated on Google';
+    return {
+      domain, score, scoreDeg: Math.round(score * 3.6) + 'deg', scoreColor: colorOf(score), cats, issues, kws,
+      title, titleLen: title.length + ' ' + t.chars,
+      meta: 'Visit ' + brand + ', a trusted ' + k + ' in ' + cityCap + '. See real Google reviews, timings and offers. Call or WhatsApp to book today.',
+      h1: kCap + ' in ' + cityCap + ', loved by our customers',
+      ideas: ['A “' + k + ' in ' + cityCap + '” page with prices and photos', 'A FAQ page on timings, parking and booking', 'Pages in Hindi, Odia or your local language', 'Show your latest Google reviews on the home page']
+    };
+  }
+  renderVals() {
+    const D = this.dict();
+    const lang = D[this.props.uiLang] ? this.props.uiLang : 'en';
+    const t = D[lang];
+    const tool = this.props.mode === 'tool';
+    const ph = this.state.phase;
+    const st = this.state.step;
+    const types = t.types.map((label, i) => ({ v: String(i), label }));
+    return {
+      t, code: lang, types, url: this.state.url, city: this.state.city, type: String(this.state.type),
+      showIntro: !tool, bg: tool ? 'transparent' : '#F3F6F1', pad: tool ? '0' : 'clamp(3.5rem, 7vw, 6rem) clamp(1rem, 3vw, 2.5rem)',
+      scanning: ph === 'scan', notScanning: ph !== 'scan', done: ph === 'done' && !!this.state.rep, err: this.state.err,
+      bubble: ph === 'scan' ? t.bScan : ph === 'done' ? t.bDone : t.bIdle,
+      btn: ph === 'done' ? t.again : t.go,
+      pct: Math.min(100, Math.round(st / 6 * 100)) + '%',
+      steps: t.steps.map((label, i) => ({ label, done: i < st, now: i === st, wait: i > st, color: i < st ? '#CFE0D9' : i === st ? '#FFFFFF' : '#6E8A84' })),
+      r: this.state.rep || {},
+      onUrl: (e) => this.setState({ url: e.target.value, err: false }),
+      onCity: (e) => this.setState({ city: e.target.value }),
+      onType: (e) => this.setState({ type: +e.target.value }),
+      go: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        const u = this.state.url.trim();
+        if (!/^(https?:\/\/)?[\w-]+(\.[\w-]+)+/i.test(u)) { this.setState({ err: true }); return; }
+        clearInterval(this.timer);
+        const rep = this.build(u, this.state.type, this.state.city, t);
+        this.setState({ phase: 'scan', step: 0, err: false, rep });
+        this.timer = setInterval(() => {
+          const n = this.state.step + 1;
+          if (n >= 6) { clearInterval(this.timer); this.setState({ step: 6, phase: 'done' }); } else this.setState({ step: n });
+        }, 650);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

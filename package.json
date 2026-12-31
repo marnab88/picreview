@@ -1,0 +1,10 @@
+{
+  "name": "picreview-site",
+  "private": true,
+  "type": "module",
+  "description": "picreview.in website with Revo assistant",
+  "scripts": {
+    "build": "python3 build/compile.py design && python3 build/pages.py"
+  },
+  "engines": { "node": ">=18" }
+}

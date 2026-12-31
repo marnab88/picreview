@@ -1,0 +1,56 @@
+/* Revo chat widget */
+.rv-root{position:fixed;right:clamp(12px,2.5vw,28px);bottom:clamp(12px,2.5vw,28px);z-index:2147483000;font-family:Inter,'Noto Sans Devanagari','Noto Sans Oriya',system-ui,sans-serif;color:#18211F;font-size:15px;line-height:1.5}
+.rv-root *{box-sizing:border-box}
+.rv-launch{display:flex;align-items:center;gap:10px;border:0;cursor:pointer;background:#0F6B66;color:#fff;border-radius:999px;padding:6px 18px 6px 6px;min-height:60px;box-shadow:0 14px 34px rgba(11,39,38,.35);font:inherit;font-weight:700;font-size:15px;transition:transform .2s ease,box-shadow .2s ease}
+.rv-launch:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(11,39,38,.42)}
+.rv-launch:focus-visible,.rv-root button:focus-visible,.rv-root a:focus-visible,.rv-root input:focus-visible,.rv-root textarea:focus-visible,.rv-root select:focus-visible{outline:3px solid #F0A13A;outline-offset:2px}
+.rv-face{width:48px;height:48px;border-radius:50%;background:#E4EDE7 url(/assets/revo-bust.webp) center 12%/120% no-repeat;flex:none;position:relative}
+.rv-face::after{content:"";position:absolute;right:1px;bottom:2px;width:12px;height:12px;border-radius:50%;background:#5EEAD4;border:2px solid #0F6B66}
+.rv-bubble{position:absolute;right:0;bottom:74px;width:min(280px,calc(100vw - 24px));background:#fff;border:1px solid #D5E1D8;border-radius:18px 18px 4px 18px;padding:12px 36px 12px 14px;box-shadow:0 16px 36px rgba(14,59,58,.18);animation:rvPop .35s ease both;cursor:pointer}
+.rv-bubble b{display:block;margin-bottom:2px}
+.rv-bubble-x{position:absolute;top:6px;right:6px;width:28px;height:28px;border:0;background:transparent;border-radius:50%;cursor:pointer;color:#5F6B67;font-size:16px}
+.rv-panel{position:absolute;right:0;bottom:0;width:min(400px,calc(100vw - 24px));height:min(640px,calc(100vh - 24px));height:min(640px,calc(100dvh - 24px));background:#F8FAF6;border:1px solid #D5E1D8;border-radius:24px;box-shadow:0 30px 70px rgba(11,39,38,.3);display:flex;flex-direction:column;overflow:hidden;animation:rvUp .3s ease both}
+.rv-head{background:#0B2726;color:#fff;padding:12px 12px 12px 14px;display:flex;align-items:center;gap:10px}
+.rv-head .rv-face{width:42px;height:42px}
+.rv-head .rv-face::after{border-color:#0B2726}
+.rv-title{flex:1;min-width:0;line-height:1.25}
+.rv-title b{font-family:Fraunces,Georgia,serif;font-size:17px;font-weight:600}
+.rv-title small{display:block;color:#9FC4BB;font-size:12px}
+.rv-lang{display:flex;background:rgba(255,255,255,.1);border-radius:999px;padding:2px}
+.rv-lang button{border:0;background:transparent;color:#CFE0D9;font:inherit;font-size:12px;font-weight:600;padding:5px 8px;border-radius:999px;cursor:pointer;min-height:30px}
+.rv-lang button[aria-pressed=true]{background:#F0A13A;color:#18211F}
+.rv-icon{width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;flex:none}
+.rv-log{flex:1;overflow-y:auto;padding:16px 14px 8px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.rv-msg{max-width:86%;padding:10px 13px;border-radius:16px;white-space:pre-wrap;word-wrap:break-word;animation:rvIn .25s ease both}
+.rv-bot{align-self:flex-start;background:#fff;border:1px solid #DDE7E0;border-bottom-left-radius:4px}
+.rv-user{align-self:flex-end;background:#0F6B66;color:#fff;border-bottom-right-radius:4px}
+.rv-msg a{color:#B4441D;font-weight:600}
+.rv-user a{color:#fff}
+.rv-typing{display:inline-flex;gap:4px;padding:4px 2px}
+.rv-typing i{width:7px;height:7px;border-radius:50%;background:#8FA9A2;animation:rvDot 1s infinite ease-in-out}
+.rv-typing i:nth-child(2){animation-delay:.15s}.rv-typing i:nth-child(3){animation-delay:.3s}
+.rv-acts{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start;max-width:100%}
+.rv-act{border:1.5px solid #0F6B66;background:#fff;color:#0F6B66;font:inherit;font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;cursor:pointer;text-decoration:none;min-height:36px;display:inline-flex;align-items:center;gap:5px}
+.rv-act.rv-hot{background:#B4441D;border-color:#B4441D;color:#fff}
+.rv-act:hover{filter:brightness(.95)}
+.rv-chips{display:flex;gap:6px;overflow-x:auto;padding:4px 14px 8px;scrollbar-width:none}
+.rv-chips::-webkit-scrollbar{display:none}
+.rv-chip{flex:none;border:1px solid #D5E1D8;background:#fff;color:#18211F;font:inherit;font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;cursor:pointer;min-height:36px;white-space:nowrap}
+.rv-chip:hover{border-color:#0F6B66}
+.rv-form{display:flex;gap:8px;align-items:flex-end;padding:10px 12px 12px;border-top:1px solid #DDE7E0;background:#fff}
+.rv-form textarea{flex:1;resize:none;border:1px solid #D5E1D8;border-radius:14px;padding:10px 12px;font:inherit;max-height:110px;min-height:44px;color:#18211F;background:#F8FAF6}
+.rv-send{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:#B4441D;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.rv-send:disabled{background:#C9B3AA;cursor:default}
+.rv-lead{align-self:stretch;background:#fff;border:1px solid #DDE7E0;border-radius:16px;padding:12px;display:grid;gap:8px;animation:rvIn .25s ease both}
+.rv-lead b{font-size:14px}
+.rv-lead input,.rv-lead select{border:1px solid #D5E1D8;border-radius:10px;padding:9px 10px;font:inherit;font-size:14px;width:100%;min-height:42px;background:#F8FAF6;color:#18211F}
+.rv-lead .rv-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rv-lead .rv-err{color:#B4441D;font-size:13px}
+.rv-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.rv-foot{font-size:11px;color:#6E807A;text-align:center;padding:0 12px 8px;background:#fff}
+@keyframes rvPop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes rvUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes rvIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes rvDot{0%,80%,100%{transform:scale(.6);opacity:.5}40%{transform:scale(1);opacity:1}}
+@media (max-width:520px){.rv-launch span.rv-ltext{display:none}.rv-launch{padding:6px}.rv-panel{position:fixed;inset:auto 0 0 0;width:100%;height:100%;height:100dvh;border-radius:0;border:0}}
+@media (prefers-reduced-motion:reduce){.rv-bubble,.rv-panel,.rv-msg,.rv-lead,.rv-typing i{animation:none}.rv-log{scroll-behavior:auto}}

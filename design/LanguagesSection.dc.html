@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Picreview — reviews in every Indian language</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Noto+Sans+Devanagari:wght@400;600&amp;family=Noto+Sans+Oriya:wght@400;600&amp;family=Noto+Sans+Bengali:wght@400;600&amp;family=Noto+Sans+Gujarati:wght@400;600&amp;family=Noto+Sans+Gurmukhi:wght@400;600&amp;family=Noto+Sans+Kannada:wght@400;600&amp;family=Noto+Sans+Malayalam:wght@400;600&amp;family=Noto+Sans+Tamil:wght@400;600&amp;family=Noto+Sans+Telugu:wght@400;600&amp;family=Noto+Sans+Ol+Chiki:wght@400;600&amp;family=Noto+Sans+Meetei+Mayek:wght@400;600&amp;family=Noto+Naskh+Arabic:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes lgL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes lgR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes lgIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes lgIn2{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes lgBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.lg-l{animation:lgL 48s linear infinite}.lg-r{animation:lgR 52s linear infinite}
+.lg-a{animation:lgIn .5s ease both}.lg-b{animation:lgIn2 .5s ease both}.lg-bob{animation:lgBob 4s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.lg-l,.lg-r,.lg-a,.lg-b,.lg-bob{animation:none}}
+</style>
+</helmet>
+<section id="languages" aria-labelledby="lg-h" lang="{{code}}" style="font-family: Inter, 'Noto Sans Devanagari', 'Noto Sans Oriya', 'Noto Sans Bengali', 'Noto Sans Gujarati', 'Noto Sans Gurmukhi', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Ol Chiki', 'Noto Sans Meetei Mayek', 'Noto Naskh Arabic', sans-serif; color: #FFFFFF; font-size: clamp(15px, 0.3vw + 12px, 20px); line-height: 1.55; background-color: #0B2726; background-image: radial-gradient(circle at 15% 20%, rgba(15,107,102,0.6) 0%, rgba(15,107,102,0) 45%), radial-gradient(circle at 90% 85%, rgba(180,68,29,0.4) 0%, rgba(180,68,29,0) 40%); padding: clamp(3.5rem, 7vw, 6rem) 0; overflow: hidden">
+<div style="max-width: 82rem; margin: 0 auto; padding: 0 clamp(1rem, 3vw, 2.5rem); display: flex; flex-wrap: wrap; gap: 2.5rem 3.5rem; align-items: center">
+<div style="flex: 1 1 26rem; min-width: 0">
+<p style="margin: 0 0 0.6rem; font-family: 'JetBrains Mono', Inter, 'Noto Sans Devanagari', 'Noto Sans Oriya', 'Noto Sans Bengali', 'Noto Sans Gujarati', 'Noto Sans Gurmukhi', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Ol Chiki', 'Noto Sans Meetei Mayek', 'Noto Naskh Arabic', sans-serif; font-size: 0.78em; letter-spacing: 0.14em; color: #F5B46A; font-weight: 600">{{t.kicker}}</p>
+<h2 id="lg-h" style="font-family: Fraunces, Inter, 'Noto Sans Devanagari', 'Noto Sans Oriya', 'Noto Sans Bengali', 'Noto Sans Gujarati', 'Noto Sans Gurmukhi', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Ol Chiki', 'Noto Sans Meetei Mayek', 'Noto Naskh Arabic', sans-serif; font-weight: 600; font-size: clamp(2.2rem, 4vw, 3.6rem); line-height: 1.06; letter-spacing: -0.025em; margin: 0 0 1rem">{{t.h2a}} <em style="color: #5EEAD4">{{t.h2b}}</em></h2>
+<p style="margin: 0 0 1.75rem; color: #CFE0D9; max-width: 34em">{{t.sub}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 0.8rem">
+<div style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: 1.1rem; padding: 0.8rem 1.1rem"><div style="font-family: Fraunces, serif; font-weight: 700; font-size: 2em; line-height: 1; color: #F5B46A">22 + 1</div><div style="font-size: 0.85em; color: #CFE0D9">{{t.st1}}</div></div>
+<div style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: 1.1rem; padding: 0.8rem 1.1rem"><div style="font-family: Fraunces, serif; font-weight: 700; font-size: 2em; line-height: 1; color: #5EEAD4">13</div><div style="font-size: 0.85em; color: #CFE0D9">{{t.st2}}</div></div>
+<div style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: 1.1rem; padding: 0.8rem 1.1rem; max-width: 14rem"><div style="font-family: Fraunces, serif; font-weight: 700; font-size: 2em; line-height: 1; color: #FFFFFF">↩</div><div style="font-size: 0.85em; color: #CFE0D9">{{t.st3}}</div></div>
+</div>
+</div>
+<div style="flex: 1 1 22rem; min-width: 0; display: flex; justify-content: center">
+<div style="position: relative; width: 100%; max-width: 22rem; padding-top: 3.5rem">
+<div style="position: absolute; top: 0; left: 0; display: flex; align-items: flex-end; gap: 0.4rem; z-index: 2">
+<img class="lg-bob" src="/_blob/b5e5a026f0eff4b9b676d7d3b877d956" alt="Revo" style="width: 4.8rem; height: 4.8rem; border-radius: 50%; object-fit: cover; object-position: center top; background: #E4EDE7; border: 3px solid #5EEAD4">
+<span class="{{anim}}" dir="{{cur.dir}}" style="background: #FFFFFF; color: #18211F; border-radius: 1rem 1rem 1rem 0.2rem; padding: 0.4rem 0.9rem; font-weight: 700; margin-bottom: 2.6rem; font-size: 1.05em">{{cur.greet}}!</span>
+</div>
+<div style="background: #FFFFFF; color: #18211F; border-radius: 2rem; border: 7px solid #18211F; padding: 1.4rem 1.2rem 1.2rem; box-shadow: 0 30px 60px rgba(0,0,0,0.35); text-align: center">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.9rem; font-size: 0.78em"><span style="background: #E4EDE7; color: #0B4744; border-radius: 999px; padding: 0.15rem 0.6rem; font-weight: 700">{{cur.native}}</span><span style="color: #8FA9A2">{{cur.en}}</span></div>
+<div class="{{anim}}" dir="{{cur.dir}}">
+<div style="font-weight: 700; font-size: 1.2em; line-height: 1.35; min-height: 3.2em; display: flex; align-items: center; justify-content: center">{{cur.q}}</div>
+<div style="color: #E9A320; font-size: 1.8rem; letter-spacing: 0.12em; margin: 0.3rem 0 0.7rem">★★★★★</div>
+<div style="border: 1px solid #D5E1D8; border-radius: 0.9rem; padding: 0.6rem 0.8rem; color: #8FA9A2; font-size: 0.85em; text-align: start; min-height: 2.8em">{{cur.write}}</div>
+<div style="margin-top: 0.8rem; background: #B4441D; color: #FFFFFF; border-radius: 0.9rem; padding: 0.65rem; font-weight: 700">{{cur.post}}</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p style="text-align: center; margin: 2.5rem 0 0.9rem; font-size: 0.85em; color: #A9C4BC">{{t.tap}}</p>
+<div style="overflow: hidden; padding: 0.3rem 0">
+<div class="lg-l" style="display: flex; gap: 0.6rem; width: max-content">
+<sc-for list="{{row1}}" as="l" hint-placeholder-count="24"><button type="button" onClick="{{l.pick}}" style="font: inherit; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: baseline; gap: 0.5rem; border-radius: 999px; padding: 0.55rem 1.05rem; border: 1px solid {{l.border}}; background: {{l.bg}}; color: {{l.fg}}; min-height: 44px"><span style="font-weight: 600; font-size: 1.05em">{{l.native}}</span><span style="font-size: 0.75em; opacity: 0.7">{{l.en}}</span></button></sc-for>
+</div>
+</div>
+<div style="overflow: hidden; padding: 0.3rem 0">
+<div class="lg-r" style="display: flex; gap: 0.6rem; width: max-content">
+<sc-for list="{{row2}}" as="l" hint-placeholder-count="22"><button type="button" onClick="{{l.pick}}" style="font: inherit; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: baseline; gap: 0.5rem; border-radius: 999px; padding: 0.55rem 1.05rem; border: 1px solid {{l.border}}; background: {{l.bg}}; color: {{l.fg}}; min-height: 44px"><span style="font-weight: 600; font-size: 1.05em" dir="{{l.dir}}">{{l.q}}</span><span style="font-size: 0.75em; opacity: 0.7">{{l.en}}</span></button></sc-for>
+</div>
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"uiLang":{"editor":"enum","options":["en","hi","or"],"default":"en"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { i: 0, paused: 0 };
+  }
+  componentDidMount() {
+    this.timer = setInterval(() => { if (Date.now() < this.state.paused) return; this.setState((s) => ({ i: (s.i + 1) % 23 })); }, 2200);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  langs() {
+    return [
+      ['en', 'English', 'English', 'How was your visit?', 'Write a few words about your visit…', 'Post on Google', 'Thank you for your review!', 'Hello'],
+      ['hi', 'Hindi', 'हिन्दी', 'आपका अनुभव कैसा रहा?', 'अपने अनुभव के बारे में कुछ शब्द लिखें…', 'Google पर पोस्ट करें', 'रिव्यू के लिए धन्यवाद!', 'नमस्ते'],
+      ['bn', 'Bengali', 'বাংলা', 'আপনার অভিজ্ঞতা কেমন ছিল?', 'আপনার অভিজ্ঞতা নিয়ে কয়েকটি কথা লিখুন…', 'Google-এ পোস্ট করুন', 'রিভিউয়ের জন্য ধন্যবাদ!', 'নমস্কার'],
+      ['or', 'Odia', 'ଓଡ଼ିଆ', 'ଆପଣଙ୍କ ଅନୁଭବ କିପରି ଥିଲା?', 'ଆପଣଙ୍କ ଅନୁଭବ ବିଷୟରେ କିଛି ଲେଖନ୍ତୁ…', 'Google ରେ ପୋଷ୍ଟ କରନ୍ତୁ', 'ରିଭ୍ୟୁ ପାଇଁ ଧନ୍ୟବାଦ!', 'ନମସ୍କାର'],
+      ['ta', 'Tamil', 'தமிழ்', 'உங்கள் அனுபவம் எப்படி இருந்தது?', 'உங்கள் அனுபவத்தைப் பற்றி சில வார்த்தைகள் எழுதுங்கள்…', 'Google-இல் பதிவிடுங்கள்', 'உங்கள் மதிப்புரைக்கு நன்றி!', 'வணக்கம்'],
+      ['te', 'Telugu', 'తెలుగు', 'మీ అనుభవం ఎలా ఉంది?', 'మీ అనుభవం గురించి కొన్ని మాటలు రాయండి…', 'Google లో పోస్ట్ చేయండి', 'మీ రివ్యూకి ధన్యవాదాలు!', 'నమస్కారం'],
+      ['mr', 'Marathi', 'मराठी', 'तुमचा अनुभव कसा होता?', 'तुमच्या अनुभवाबद्दल काही शब्द लिहा…', 'Google वर पोस्ट करा', 'रिव्ह्यूबद्दल धन्यवाद!', 'नमस्कार'],
+      ['gu', 'Gujarati', 'ગુજરાતી', 'તમારો અનુભવ કેવો રહ્યો?', 'તમારા અનુભવ વિશે થોડા શબ્દો લખો…', 'Google પર પોસ્ટ કરો', 'રિવ્યૂ બદલ આભાર!', 'નમસ્તે'],
+      ['kn', 'Kannada', 'ಕನ್ನಡ', 'ನಿಮ್ಮ ಅನುಭವ ಹೇಗಿತ್ತು?', 'ನಿಮ್ಮ ಅನುಭವದ ಬಗ್ಗೆ ಕೆಲವು ಪದಗಳನ್ನು ಬರೆಯಿರಿ…', 'Google ನಲ್ಲಿ ಪೋಸ್ಟ್ ಮಾಡಿ', 'ನಿಮ್ಮ ವಿಮರ್ಶೆಗೆ ಧನ್ಯವಾದಗಳು!', 'ನಮಸ್ಕಾರ'],
+      ['ml', 'Malayalam', 'മലയാളം', 'നിങ്ങളുടെ അനുഭവം എങ്ങനെയായിരുന്നു?', 'നിങ്ങളുടെ അനുഭവത്തെക്കുറിച്ച് കുറച്ച് വാക്കുകൾ എഴുതൂ…', 'Google-ൽ പോസ്റ്റ് ചെയ്യൂ', 'നിങ്ങളുടെ റിവ്യൂവിന് നന്ദി!', 'നമസ്കാരം'],
+      ['pa', 'Punjabi', 'ਪੰਜਾਬੀ', 'ਤੁਹਾਡਾ ਤਜਰਬਾ ਕਿਹੋ ਜਿਹਾ ਰਿਹਾ?', 'ਆਪਣੇ ਤਜਰਬੇ ਬਾਰੇ ਕੁਝ ਸ਼ਬਦ ਲਿਖੋ…', "Google 'ਤੇ ਪੋਸਟ ਕਰੋ", 'ਰਿਵਿਊ ਲਈ ਧੰਨਵਾਦ!', 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ'],
+      ['as', 'Assamese', 'অসমীয়া', 'আপোনাৰ অভিজ্ঞতা কেনে আছিল?', 'আপোনাৰ অভিজ্ঞতাৰ বিষয়ে দুটামান কথা লিখক…', 'Google-ত পোষ্ট কৰক', 'ৰিভিউৰ বাবে ধন্যবাদ!', 'নমস্কাৰ'],
+      ['ur', 'Urdu', 'اردو', 'آپ کا تجربہ کیسا رہا؟', 'اپنے تجربے کے بارے میں چند الفاظ لکھیں…', 'Google پر پوسٹ کریں', 'ریویو کا شکریہ!', 'آداب'],
+      ['ne', 'Nepali', 'नेपाली', 'तपाईंको अनुभव कस्तो रह्यो?', 'आफ्नो अनुभवबारे केही शब्द लेख्नुहोस्…', 'Google मा पोस्ट गर्नुहोस्', 'समीक्षाका लागि धन्यवाद!', 'नमस्ते'],
+      ['kok', 'Konkani', 'कोंकणी', 'तुमचो अणभव कसो आशिल्लो?', 'तुमच्या अणभवाविशीं थोडे उतर बरयात…', 'Google चेर पोस्ट करात', 'रिव्ह्यूखातीर देव बरें करूं!', 'नमस्कार'],
+      ['mai', 'Maithili', 'मैथिली', 'अहाँक अनुभव केहन रहल?', 'अपन अनुभवक बारेमे किछु शब्द लिखू…', 'Google पर पोस्ट करू', 'समीक्षाक लेल धन्यवाद!', 'प्रणाम'],
+      ['sa', 'Sanskrit', 'संस्कृतम्', 'भवतः अनुभवः कीदृशः आसीत्?', 'स्वानुभवविषये कतिचन शब्दान् लिखतु…', 'Google इत्यत्र प्रकाशयतु', 'समीक्षायै धन्यवादः!', 'नमस्ते'],
+      ['doi', 'Dogri', 'डोगरी', 'तुंदा तजरबा कनेहा रेहा?', 'अपने तजरबे बारै किश शब्द लिखो…', 'Google पर पोस्ट करो', 'रिव्यू आस्तै शुक्रिया!', 'नमस्ते'],
+      ['brx', 'Bodo', 'बड़ो', 'नोंथांनि अननाय माबोरै जादों?', 'नोंथांनि अननायनि सायाव खायसे सोदोब लिर…', 'Google आव पोस्ट खालाम', 'साबायखर!', 'खुलुमबाय'],
+      ['ks', 'Kashmiri', 'کٲشُر', 'تُہُنٛد تَجرُبہٕ کیٛاہ روٗد؟', 'پَنٕنِس تَجرُبَس مُتعلِق کینٛہہ لَفظ لیٚکھِو…', 'Google پؠٹھ پوسٹ کٔرِو', 'شُکریہ!', 'آداب'],
+      ['mni', 'Manipuri', 'ꯃꯤꯇꯩꯂꯣꯟ', 'ꯅꯍꯥꯛꯀꯤ ꯑꯦꯛꯁꯄꯤꯔꯤꯌꯦꯟꯁ ꯀꯔꯝꯅꯥ ꯂꯩꯔꯝꯂꯤꯕꯒꯦ?', 'ꯅꯍꯥꯛꯀꯤ ꯑꯦꯛꯁꯄꯤꯔꯤꯌꯦꯟꯁꯀꯤ ꯃꯔꯃꯗꯥ ꯋꯥꯍꯩ ꯈꯔꯥ ꯏꯕꯤꯌꯨ…', 'Google ꯗꯥ ꯄꯣꯁ꯭ꯠ ꯇꯧꯕꯤꯌꯨ', 'ꯊꯥꯒꯠꯆꯔꯤ!', 'ꯈꯨꯔꯨꯝꯖꯔꯤ'],
+      ['sat', 'Santali', 'ᱥᱟᱱᱛᱟᱲᱤ', 'ᱟᱢᱟᱜ ᱟᱹᱭᱩᱨ ᱫᱚ ᱪᱮᱫ ᱞᱮᱠᱟ ᱛᱟᱦᱮᱸ ᱠᱟᱱᱟ?', 'ᱟᱢᱟᱜ ᱟᱹᱭᱩᱨ ᱵᱟᱵᱚᱛ ᱦᱚᱲᱢᱚ ᱠᱟᱛᱷᱟ ᱚᱞ ᱢᱮ…', 'Google ᱨᱮ ᱯᱚᱥᱴ ᱢᱮ', 'ᱥᱟᱨᱦᱟᱣ!', 'ᱡᱚᱦᱟᱨ'],
+      ['sd', 'Sindhi', 'سنڌي', 'توهان جو تجربو ڪيئن رهيو؟', 'پنهنجي تجربي بابت ڪجهه لفظ لکو…', 'Google تي پوسٽ ڪريو', 'تبصري لاءِ مهرباني!', 'سلام']
+    ].map((x) => ({ code: x[0], en: x[1], native: x[2], q: x[3], write: x[4], post: x[5], thanks: x[6], greet: x[7], dir: ['ur', 'ks', 'sd'].indexOf(x[0]) >= 0 ? 'rtl' : 'ltr' }));
+  }
+  dict() {
+    return {
+      en: { kicker: 'EVERY INDIAN LANGUAGE', h2a: 'Customers can review you in', h2b: 'their own language.', sub: 'The Picreview review page works in all 22 official Indian languages plus English, so every customer can rate you comfortably. Revo then replies in the same language.', st1: 'languages', st2: 'scripts', st3: 'Revo replies in the same language', tap: 'Tap a language to preview it' },
+      hi: { kicker: 'हर भारतीय भाषा', h2a: 'ग्राहक आपको रिव्यू दे सकते हैं', h2b: 'अपनी भाषा में।', sub: 'Picreview का रिव्यू पेज सभी 22 आधिकारिक भारतीय भाषाओं और English में चलता है, ताकि हर ग्राहक आराम से रेटिंग दे सके। फिर Revo उसी भाषा में जवाब देता है।', st1: 'भाषाएँ', st2: 'लिपियाँ', st3: 'Revo उसी भाषा में जवाब देता है', tap: 'प्रीव्यू के लिए किसी भाषा पर टैप करें' },
+      or: { kicker: 'ପ୍ରତ୍ୟେକ ଭାରତୀୟ ଭାଷା', h2a: 'ଗ୍ରାହକ ଆପଣଙ୍କୁ ରିଭ୍ୟୁ ଦେଇପାରିବେ', h2b: 'ନିଜ ଭାଷାରେ।', sub: 'Picreview ର ରିଭ୍ୟୁ ପେଜ୍ ସମସ୍ତ 22ଟି ସରକାରୀ ଭାରତୀୟ ଭାଷା ଓ English ରେ ଚାଲେ, ଯାହାଦ୍ୱାରା ପ୍ରତ୍ୟେକ ଗ୍ରାହକ ସହଜରେ ରେଟିଂ ଦେଇପାରିବେ। ତା’ପରେ Revo ସେହି ଭାଷାରେ ଉତ୍ତର ଦିଏ।', st1: 'ଭାଷା', st2: 'ଲିପି', st3: 'Revo ସେହି ଭାଷାରେ ଉତ୍ତର ଦିଏ', tap: 'ପ୍ରିଭ୍ୟୁ ପାଇଁ ଏକ ଭାଷାରେ ଟ୍ୟାପ୍ କରନ୍ତୁ' }
+    };
+  }
+  renderVals() {
+    const D = this.dict();
+    const lang = D[this.props.uiLang] ? this.props.uiLang : 'en';
+    const L = this.langs();
+    const i = this.state.i % L.length;
+    const chip = (x, k) => ({ native: x.native, en: x.en, q: x.q, dir: x.dir, pick: () => this.setState({ i: k, paused: Date.now() + 9000 }),
+      bg: k === i ? '#F0A13A' : 'rgba(255,255,255,0.06)', fg: k === i ? '#18211F' : '#FFFFFF', border: k === i ? '#F0A13A' : 'rgba(255,255,255,0.16)' });
+    const chips = L.map(chip);
+    return { t: D[lang], code: lang, cur: L[i], anim: i % 2 ? 'lg-a' : 'lg-b', row1: chips.concat(chips), row2: chips.slice().reverse().concat(chips.slice().reverse()) };
+  }
+}
+</script>
+</body>
+</html>

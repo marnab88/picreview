@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Picreview contact section</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Noto+Sans+Oriya:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0F6B66}a:hover{color:#0B4744}
+@keyframes ctBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes ctPulse{0%,100%{box-shadow:0 0 0 0 rgba(94,234,212,0.6)}50%{box-shadow:0 0 0 7px rgba(94,234,212,0)}}
+.ct-bob{animation:ctBob 4s ease-in-out infinite}.ct-pulse{animation:ctPulse 2s ease-in-out infinite}
+.ct-in::placeholder{color:#8FA9A2}.ct-in:focus{outline:none;border-color:#F0A13A !important;box-shadow:0 0 0 3px rgba(240,161,58,0.25)}
+@media (prefers-reduced-motion: reduce){.ct-bob,.ct-pulse{animation:none}}
+</style>
+</helmet>
+<div lang="{{code}}" style="font-family: Inter, 'Noto Sans Devanagari', 'Noto Sans Oriya', sans-serif; color: #18211F; font-size: clamp(15px, 0.3vw + 12px, 20px); line-height: 1.6">
+<section id="contact" aria-labelledby="ct-h" style="padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1rem, 3vw, 2.5rem)">
+<div style="max-width: 90rem; margin: 0 auto; position: relative; border-radius: 2.5rem; overflow: hidden; color: #FFFFFF; background-color: #0B2726; background-image: radial-gradient(circle at 18% 22%, rgba(15,107,102,0.75) 0%, rgba(15,107,102,0) 45%), radial-gradient(circle at 92% 95%, rgba(180,68,29,0.6) 0%, rgba(180,68,29,0) 42%), radial-gradient(circle at 70% 10%, rgba(240,161,58,0.18) 0%, rgba(240,161,58,0) 35%)">
+<svg aria-hidden="true" viewBox="0 0 800 800" style="position: absolute; left: -14rem; top: 4rem; width: 46rem; opacity: 0.35"><g fill="none" stroke="#5EEAD4" stroke-opacity="0.25" stroke-width="1.5"><circle cx="400" cy="400" r="380"></circle><circle cx="400" cy="400" r="290"></circle><circle cx="400" cy="400" r="200"></circle><circle cx="400" cy="400" r="110"></circle></g></svg>
+<div style="position: relative; display: flex; flex-wrap: wrap; gap: 2.5rem 3.5rem; padding: clamp(2rem, 5vw, 4.5rem); align-items: flex-start">
+
+<!-- Left -->
+<div style="flex: 1 1 26rem; min-width: 0">
+<p style="display: inline-flex; align-items: center; gap: 0.55rem; margin: 0 0 1.5rem; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; padding: 0.35rem 0.95rem; font-size: 0.85em; font-weight: 500"><span class="ct-pulse" style="width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #5EEAD4"></span>{{t.pill}}</p>
+<sc-if value="{{isPage}}" hint-placeholder-val="{{false}}"><h1 id="ct-h" style="font-family: Fraunces, 'Noto Sans Devanagari', 'Noto Sans Oriya', serif; font-weight: 600; font-size: clamp(2.5rem, 5vw, 4.6rem); line-height: 1.04; letter-spacing: -0.025em; margin: 0 0 1.25rem">{{t.h1a}} <em style="font-style: italic; color: #F5B46A">{{t.h1b}}</em></h1></sc-if><sc-if value="{{notPage}}" hint-placeholder-val="{{true}}"><h2 id="ct-h" style="font-family: Fraunces, 'Noto Sans Devanagari', 'Noto Sans Oriya', serif; font-weight: 600; font-size: clamp(2.5rem, 5vw, 4.6rem); line-height: 1.04; letter-spacing: -0.025em; margin: 0 0 1.25rem">{{t.h1a}} <em style="font-style: italic; color: #F5B46A">{{t.h1b}}</em></h2></sc-if>
+<p style="margin: 0 0 2rem; color: #CFE0D9; font-size: 1.08em; max-width: 32em">{{t.sub}}</p>
+<ol style="list-style: none; margin: 0 0 2rem; padding: 0; display: grid; gap: 1.1rem">
+<sc-for list="{{promises}}" as="p" hint-placeholder-count="3">
+<li style="display: flex; gap: 1rem; align-items: flex-start"><span style="font-family: Fraunces, serif; font-size: 1.6em; font-weight: 600; color: #5EEAD4; line-height: 1; min-width: 2.2rem; opacity: 0.85">0{{p.n}}</span><div><div style="font-weight: 700">{{p.t}}</div><div style="color: #A9C4BC; font-size: 0.92em">{{p.d}}</div></div></li>
+</sc-for>
+</ol>
+<div style="display: flex; flex-wrap: wrap; gap: 0.7rem">
+<a href="#whatsapp" style="display: inline-flex; align-items: center; gap: 0.7rem; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; padding: 0.45rem 1.1rem 0.45rem 0.45rem; color: #FFFFFF; text-decoration: none"><span style="width: 2.3rem; height: 2.3rem; border-radius: 50%; background: #25A55F; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"></path></svg></span><span style="line-height: 1.25"><span style="display: block; font-size: 0.78em; color: #A9C4BC">{{t.waLabel}}</span><strong>+91 [YOUR NUMBER]</strong></span></a>
+<a href="mailto:hello@picreview.io" style="display: inline-flex; align-items: center; gap: 0.7rem; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; padding: 0.45rem 1.1rem 0.45rem 0.45rem; color: #FFFFFF; text-decoration: none"><span style="width: 2.3rem; height: 2.3rem; border-radius: 50%; background: #F0A13A; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#18211F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg></span><span style="line-height: 1.25"><span style="display: block; font-size: 0.78em; color: #A9C4BC">{{t.mailLabel}}</span><strong>hello@picreview.io</strong></span></a>
+</div>
+</div>
+
+<!-- Right: form with Revo -->
+<div style="flex: 1.1 1 28rem; min-width: 0; position: relative; padding-top: 4.5rem">
+<div style="position: absolute; top: 0; left: 1.25rem; display: flex; align-items: flex-end; gap: 0.4rem; z-index: 2">
+<img class="ct-bob" src="/_blob/78d3e8ec2d50cdbfcf294174fe2885a9" alt="Revo, the Picreview mascot, waving" style="width: 7.5rem; height: 9.6rem; object-fit: cover; object-position: center top">
+<div style="background: #FFFFFF; color: #18211F; border-radius: 1rem 1rem 1rem 0.2rem; padding: 0.45rem 0.85rem; font-weight: 600; font-size: 0.85em; margin-bottom: 4.8rem; box-shadow: 0 8px 20px rgba(0,0,0,0.25); max-width: 15rem">{{bubble}}</div>
+</div>
+<div style="position: relative; border-radius: 2rem; padding: 1.5px; background: linear-gradient(140deg, #5EEAD4 0%, #F0A13A 55%, #B4441D 100%)">
+<div style="border-radius: calc(2rem - 1.5px); background: rgba(13,35,34,0.96); padding: clamp(1.5rem, 3vw, 2.4rem); padding-top: clamp(4.5rem, 6vw, 5rem)">
+
+<sc-if value="{{notSent}}" hint-placeholder-val="{{true}}">
+<form onSubmit="{{submit}}" novalidate style="display: grid; gap: 1rem">
+<fieldset style="border: 0; margin: 0; padding: 0">
+<legend style="font-weight: 600; font-size: 0.92em; margin-bottom: 0.7rem; padding: 0">{{t.topicQ}} <span style="color: #8FA9A2; font-weight: 500">{{t.topicHint}}</span></legend>
+<div style="display: flex; flex-wrap: wrap; gap: 0.5rem">
+<sc-for list="{{topics}}" as="tp" hint-placeholder-count="5">
+<sc-if value="{{tp.on}}" hint-placeholder-val="{{false}}"><button type="button" aria-pressed="true" onClick="{{tp.toggle}}" style="border: 1px solid #F0A13A; background: #F0A13A; color: #18211F; font: inherit; font-size: 0.88em; font-weight: 600; padding: 0.5rem 1rem; border-radius: 999px; min-height: 40px; cursor: pointer">✓ {{tp.label}}</button></sc-if>
+<sc-if value="{{tp.off}}" hint-placeholder-val="{{true}}"><button type="button" aria-pressed="false" onClick="{{tp.toggle}}" style="border: 1px solid rgba(255,255,255,0.2); background: transparent; color: #E2EEE9; font: inherit; font-size: 0.88em; font-weight: 500; padding: 0.5rem 1rem; border-radius: 999px; min-height: 40px; cursor: pointer">{{tp.label}}</button></sc-if>
+</sc-for>
+</div>
+</fieldset>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.85rem">
+<label style="display: grid; gap: 0.3rem; font-size: 0.85em; color: #CFE0D9">{{t.name}} *<input class="ct-in" type="text" autocomplete="name" value="{{f.name}}" onInput="{{onName}}" placeholder="{{t.namePh}}" style="font: inherit; font-size: 1.05em; color: #FFFFFF; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.16); border-radius: 0.9rem; padding: 0.8rem 1rem; min-height: 44px; box-sizing: border-box"></label>
+<label style="display: grid; gap: 0.3rem; font-size: 0.85em; color: #CFE0D9">{{t.biz}}<input class="ct-in" type="text" autocomplete="organization" value="{{f.biz}}" onInput="{{onBiz}}" placeholder="{{t.bizPh}}" style="font: inherit; font-size: 1.05em; color: #FFFFFF; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.16); border-radius: 0.9rem; padding: 0.8rem 1rem; min-height: 44px; box-sizing: border-box"></label>
+<label style="display: grid; gap: 0.3rem; font-size: 0.85em; color: #CFE0D9">{{t.phone}} *<input class="ct-in" type="tel" autocomplete="tel" value="{{f.phone}}" onInput="{{onPhone}}" placeholder="+91 98765 43210" style="font: inherit; font-size: 1.05em; color: #FFFFFF; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.16); border-radius: 0.9rem; padding: 0.8rem 1rem; min-height: 44px; box-sizing: border-box"></label>
+<label style="display: grid; gap: 0.3rem; font-size: 0.85em; color: #CFE0D9">{{t.email}}<input class="ct-in" type="email" autocomplete="email" value="{{f.email}}" onInput="{{onEmail}}" placeholder="you@business.com" style="font: inherit; font-size: 1.05em; color: #FFFFFF; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.16); border-radius: 0.9rem; padding: 0.8rem 1rem; min-height: 44px; box-sizing: border-box"></label>
+<label style="display: grid; gap: 0.3rem; font-size: 0.85em; color: #CFE0D9">{{t.type}}<select class="ct-in" value="{{f.type}}" onChange="{{onType}}" style="font: inherit; font-size: 1.05em; color: #FFFFFF; background: #143534; border: 1px solid rgba(255,255,255,0.16); border-radius: 0.9rem; padding: 0.8rem 1rem; min-height: 44px; box-sizing: border-box"><sc-for list="{{types}}" as="o" hint-placeholder-count="8"><option value="{{o.v}}">{{o.label}}</option></sc-for></select></label>
+<label style="display: grid; gap: 0.3rem; font-size: 0.85em; color: #CFE0D9">{{t.city}}<input class="ct-in" type="text" autocomplete="address-level2" value="{{f.city}}" onInput="{{onCity}}" placeholder="{{t.cityPh}}" style="font: inherit; font-size: 1.05em; color: #FFFFFF; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.16); border-radius: 0.9rem; padding: 0.8rem 1rem; min-height: 44px; box-sizing: border-box"></label>
+</div>
+<label style="display: grid; gap: 0.3rem; font-size: 0.85em; color: #CFE0D9">{{t.msg}}<textarea class="ct-in" rows="4" value="{{f.msg}}" onInput="{{onMsg}}" placeholder="{{t.msgPh}}" style="font: inherit; font-size: 1.05em; color: #FFFFFF; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.16); border-radius: 0.9rem; padding: 0.8rem 1rem; resize: vertical; box-sizing: border-box"></textarea></label>
+<sc-if value="{{hasError}}" hint-placeholder-val="{{false}}"><p role="alert" style="margin: 0; color: #FDBA8C; font-size: 0.88em">{{t.err}}</p></sc-if>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem 1.2rem; margin-top: 0.3rem">
+<button type="submit" style="border: 0; background: #B4441D; color: #FFFFFF; font: inherit; font-weight: 700; padding: 0.95rem 1.8rem; border-radius: 999px; min-height: 48px; cursor: pointer; box-shadow: 0 10px 26px rgba(180,68,29,0.45); display: inline-flex; align-items: center; gap: 0.5rem">{{t.send}} <span aria-hidden="true">→</span></button>
+<span style="font-size: 0.8em; color: #8FA9A2; max-width: 18rem">{{t.privacy}}</span>
+</div>
+</form>
+</sc-if>
+
+<sc-if value="{{sent}}" hint-placeholder-val="{{false}}">
+<div role="status" style="text-align: center; padding: 1.5rem 0.5rem">
+<img src="/_blob/b5e5a026f0eff4b9b676d7d3b877d956" alt="" style="width: 7rem; height: 7rem; border-radius: 50%; object-fit: cover; object-position: center top; background: #E4EDE7; border: 3px solid #5EEAD4">
+<h2 style="font-family: Fraunces, 'Noto Sans Devanagari', 'Noto Sans Oriya', serif; font-weight: 600; font-size: 1.9em; margin: 1rem 0 0.5rem">{{thanks}}</h2>
+<p style="margin: 0 auto 1.5rem; color: #CFE0D9; max-width: 26em">{{t.okSub}}</p>
+<button type="button" onClick="{{reset}}" style="border: 1px solid rgba(255,255,255,0.3); background: transparent; color: #FFFFFF; font: inherit; font-weight: 600; padding: 0.7rem 1.4rem; border-radius: 999px; min-height: 44px; cursor: pointer">{{t.again}}</button>
+</div>
+</sc-if>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"uiLang":{"editor":"enum","options":["en","hi","or"],"default":"en"},"asPage":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { topics: [0], sent: false, err: false, f: { name: '', biz: '', phone: '', email: '', type: 'restaurant', city: '', msg: '' } };
+  }
+  dict() {
+    return {
+      en: {
+        home: 'Home', industries: 'Industries',
+        pill: 'Contact us · Revo is listening',
+        h1a: 'Let’s grow your', h1b: 'Google stars together.',
+        sub: 'Questions about reviews, QR stands, follow prompts or pricing? Send us a note and a real person from our team will reply within one business day.',
+        promises: [['A real person reads every note', 'Revo sorts your message, our team answers it.'], ['Reply within one business day', 'On WhatsApp or email, whichever you prefer.'], ['A free demo on your own listing', 'We show you how stands and follow prompts would work for your business.']],
+        waLabel: 'Chat on WhatsApp', mailLabel: 'Prefer email?',
+        bubbleIdle: 'Hi! Tell me about your business.', bubbleName: 'Nice to meet you, {n}!',
+        topicQ: 'What can we help with?', topicHint: 'Pick all that apply',
+        topics: ['Google reviews', 'QR stands & NFC cards', 'Instagram & Facebook', 'Pricing', 'Something else'],
+        name: 'Your name', namePh: 'e.g. Ritu Sharma', biz: 'Business name', bizPh: 'e.g. Ganesh Sweets', phone: 'WhatsApp / phone', email: 'Email (optional)',
+        type: 'Business type', city: 'City', cityPh: 'e.g. Bhubaneswar', msg: 'Message', msgPh: 'Tell us a little about your business and what you need…',
+        types: ['Restaurant / café', 'Salon / spa', 'Clinic / hospital', 'Retail store', 'Gym / fitness', 'Hotel / homestay', 'Other'],
+        err: 'Please add your name and a WhatsApp or phone number so we can reply.',
+        send: 'Send message', privacy: 'No spam. We only use your details to reply to you.',
+        thanksName: 'Thank you, {n}!', thanksAnon: 'Thank you!', okSub: 'Revo has passed your message to the team. Expect a reply on WhatsApp or email within one business day.', again: 'Send another message',
+        moreWays: 'More ways to reach us',
+        c1k: 'SALES & DEMOS', c1t: 'Book a 15-minute walkthrough', c1d: 'See Picreview working on your own Google listing, in any Indian language.',
+        c2k: 'EXISTING CUSTOMERS', c2t: 'Help with stands and reports', c2d: 'Already using Picreview? Message us on WhatsApp with your business name.',
+        c3k: 'REVO SAYS', c3t: '“I never sleep, but the team does.”', c3d: 'Messages sent after 7 pm are answered the next business morning.',
+        disc: 'Picreview is not affiliated with Google, Instagram or Facebook.'
+      },
+      hi: {
+        home: 'होम', industries: 'इंडस्ट्री',
+        pill: 'संपर्क करें · Revo सुन रहा है',
+        h1a: 'आइए मिलकर बढ़ाएँ आपके', h1b: 'Google स्टार्स।',
+        sub: 'रिव्यू, QR स्टैंड, फ़ॉलो प्रॉम्प्ट या कीमत के बारे में सवाल हैं? हमें मैसेज भेजें — हमारी टीम का कोई व्यक्ति एक कार्य-दिवस में जवाब देगा।',
+        promises: [['हर मैसेज एक असली व्यक्ति पढ़ता है', 'Revo मैसेज छाँटता है, हमारी टीम जवाब देती है।'], ['एक कार्य-दिवस में जवाब', 'WhatsApp या ईमेल पर, जैसा आप चाहें।'], ['आपकी लिस्टिंग पर मुफ़्त डेमो', 'हम दिखाएँगे कि स्टैंड और फ़ॉलो प्रॉम्प्ट आपके व्यवसाय में कैसे काम करेंगे।']],
+        waLabel: 'WhatsApp पर बात करें', mailLabel: 'ईमेल पसंद है?',
+        bubbleIdle: 'नमस्ते! अपने व्यवसाय के बारे में बताइए।', bubbleName: 'आपसे मिलकर खुशी हुई, {n}!',
+        topicQ: 'हम किसमें मदद करें?', topicHint: 'जितने चाहें चुनें',
+        topics: ['Google रिव्यू', 'QR स्टैंड और NFC कार्ड', 'Instagram और Facebook', 'कीमत', 'कुछ और'],
+        name: 'आपका नाम', namePh: 'जैसे रितु शर्मा', biz: 'व्यवसाय का नाम', bizPh: 'जैसे Ganesh Sweets', phone: 'WhatsApp / फ़ोन', email: 'ईमेल (वैकल्पिक)',
+        type: 'व्यवसाय का प्रकार', city: 'शहर', cityPh: 'जैसे भुवनेश्वर', msg: 'मैसेज', msgPh: 'अपने व्यवसाय और ज़रूरत के बारे में थोड़ा बताइए…',
+        types: ['रेस्टोरेंट / कैफ़े', 'सैलून / स्पा', 'क्लिनिक / अस्पताल', 'रिटेल स्टोर', 'जिम / फ़िटनेस', 'होटल / होमस्टे', 'अन्य'],
+        err: 'कृपया अपना नाम और WhatsApp या फ़ोन नंबर डालें ताकि हम जवाब दे सकें।',
+        send: 'मैसेज भेजें', privacy: 'कोई स्पैम नहीं। आपकी जानकारी सिर्फ़ जवाब देने के लिए।',
+        thanksName: 'धन्यवाद, {n}!', thanksAnon: 'धन्यवाद!', okSub: 'Revo ने आपका मैसेज टीम तक पहुँचा दिया है। एक कार्य-दिवस में WhatsApp या ईमेल पर जवाब मिलेगा।', again: 'एक और मैसेज भेजें',
+        moreWays: 'हमसे जुड़ने के और तरीके',
+        c1k: 'सेल्स और डेमो', c1t: '15 मिनट का डेमो बुक करें', c1d: 'अपनी Google लिस्टिंग पर Picreview को काम करते देखें — किसी भी भारतीय भाषा में।',
+        c2k: 'मौजूदा ग्राहक', c2t: 'स्टैंड और रिपोर्ट में मदद', c2d: 'पहले से Picreview इस्तेमाल कर रहे हैं? अपने व्यवसाय के नाम के साथ WhatsApp करें।',
+        c3k: 'Revo कहता है', c3t: '“मैं कभी नहीं सोता, पर टीम सोती है।”', c3d: 'शाम 7 बजे के बाद के मैसेज का जवाब अगले कार्य-दिवस की सुबह मिलेगा।',
+        disc: 'Picreview का Google, Instagram या Facebook से कोई संबंध नहीं है।'
+      },
+      or: {
+        home: 'ହୋମ୍', industries: 'ବ୍ୟବସାୟ',
+        pill: 'ଯୋଗାଯୋଗ କରନ୍ତୁ · Revo ଶୁଣୁଛି',
+        h1a: 'ଆସନ୍ତୁ ମିଳିକି ବଢ଼ାଇବା ଆପଣଙ୍କ', h1b: 'Google ଷ୍ଟାର୍ସ।',
+        sub: 'ରିଭ୍ୟୁ, QR ଷ୍ଟାଣ୍ଡ, ଫଲୋ ପ୍ରମ୍ପ୍ଟ କିମ୍ବା ମୂଲ୍ୟ ବିଷୟରେ ପ୍ରଶ୍ନ ଅଛି? ଆମକୁ ମେସେଜ୍ ପଠାନ୍ତୁ — ଆମ ଟିମ୍‌ର ଜଣେ ବ୍ୟକ୍ତି ଗୋଟିଏ କାର୍ଯ୍ୟ ଦିବସ ମଧ୍ୟରେ ଉତ୍ତର ଦେବେ।',
+        promises: [['ପ୍ରତ୍ୟେକ ମେସେଜ୍ ଜଣେ ପ୍ରକୃତ ବ୍ୟକ୍ତି ପଢ଼ନ୍ତି', 'Revo ମେସେଜ୍ ସଜାଏ, ଆମ ଟିମ୍ ଉତ୍ତର ଦିଏ।'], ['ଗୋଟିଏ କାର୍ଯ୍ୟ ଦିବସରେ ଉତ୍ତର', 'WhatsApp କିମ୍ବା ଇମେଲ୍‌ରେ, ଯାହା ଆପଣ ଚାହାଁନ୍ତି।'], ['ଆପଣଙ୍କ ଲିଷ୍ଟିଂରେ ମାଗଣା ଡେମୋ', 'ଷ୍ଟାଣ୍ଡ ଓ ଫଲୋ ପ୍ରମ୍ପ୍ଟ ଆପଣଙ୍କ ବ୍ୟବସାୟରେ କିପରି କାମ କରିବ ଆମେ ଦେଖାଇବୁ।']],
+        waLabel: 'WhatsApp ରେ କଥା ହୁଅନ୍ତୁ', mailLabel: 'ଇମେଲ୍ ପସନ୍ଦ?',
+        bubbleIdle: 'ନମସ୍କାର! ଆପଣଙ୍କ ବ୍ୟବସାୟ ବିଷୟରେ କୁହନ୍ତୁ।', bubbleName: 'ଆପଣଙ୍କୁ ଭେଟି ଖୁସି ଲାଗିଲା, {n}!',
+        topicQ: 'ଆମେ କେଉଁଥିରେ ସାହାଯ୍ୟ କରିବୁ?', topicHint: 'ଯେତେ ଚାହାଁନ୍ତି ବାଛନ୍ତୁ',
+        topics: ['Google ରିଭ୍ୟୁ', 'QR ଷ୍ଟାଣ୍ଡ ଓ NFC କାର୍ଡ', 'Instagram ଓ Facebook', 'ମୂଲ୍ୟ', 'ଅନ୍ୟ କିଛି'],
+        name: 'ଆପଣଙ୍କ ନାମ', namePh: 'ଯେପରି ରିତୁ ଶର୍ମା', biz: 'ବ୍ୟବସାୟର ନାମ', bizPh: 'ଯେପରି Ganesh Sweets', phone: 'WhatsApp / ଫୋନ୍', email: 'ଇମେଲ୍ (ଇଚ୍ଛାଧୀନ)',
+        type: 'ବ୍ୟବସାୟର ପ୍ରକାର', city: 'ସହର', cityPh: 'ଯେପରି ଭୁବନେଶ୍ୱର', msg: 'ମେସେଜ୍', msgPh: 'ଆପଣଙ୍କ ବ୍ୟବସାୟ ଓ ଆବଶ୍ୟକତା ବିଷୟରେ ଟିକେ କୁହନ୍ତୁ…',
+        types: ['ରେଷ୍ଟୁରାଣ୍ଟ / କାଫେ', 'ସେଲୁନ୍ / ସ୍ପା', 'କ୍ଲିନିକ୍ / ହସ୍ପିଟାଲ୍', 'ରିଟେଲ୍ ଷ୍ଟୋର୍', 'ଜିମ୍ / ଫିଟନେସ୍', 'ହୋଟେଲ୍ / ହୋମଷ୍ଟେ', 'ଅନ୍ୟ'],
+        err: 'ଦୟାକରି ଆପଣଙ୍କ ନାମ ଓ WhatsApp କିମ୍ବା ଫୋନ୍ ନମ୍ବର ଦିଅନ୍ତୁ ଯାହାଦ୍ୱାରା ଆମେ ଉତ୍ତର ଦେଇପାରିବୁ।',
+        send: 'ମେସେଜ୍ ପଠାନ୍ତୁ', privacy: 'କୌଣସି ସ୍ପାମ୍ ନାହିଁ। ଆପଣଙ୍କ ତଥ୍ୟ କେବଳ ଉତ୍ତର ଦେବା ପାଇଁ।',
+        thanksName: 'ଧନ୍ୟବାଦ, {n}!', thanksAnon: 'ଧନ୍ୟବାଦ!', okSub: 'Revo ଆପଣଙ୍କ ମେସେଜ୍ ଟିମ୍ ପାଖରେ ପହଞ୍ଚାଇଛି। ଗୋଟିଏ କାର୍ଯ୍ୟ ଦିବସରେ WhatsApp କିମ୍ବା ଇମେଲ୍‌ରେ ଉତ୍ତର ପାଇବେ।', again: 'ଆଉ ଏକ ମେସେଜ୍ ପଠାନ୍ତୁ',
+        moreWays: 'ଆମ ସହ ଯୋଗାଯୋଗର ଅନ୍ୟ ଉପାୟ',
+        c1k: 'ସେଲ୍ସ ଓ ଡେମୋ', c1t: '15 ମିନିଟର ଡେମୋ ବୁକ୍ କରନ୍ତୁ', c1d: 'ଆପଣଙ୍କ Google ଲିଷ୍ଟିଂରେ Picreview କାମ କରୁଥିବା ଦେଖନ୍ତୁ — ଯେକୌଣସି ଭାରତୀୟ ଭାଷାରେ।',
+        c2k: 'ବର୍ତ୍ତମାନର ଗ୍ରାହକ', c2t: 'ଷ୍ଟାଣ୍ଡ ଓ ରିପୋର୍ଟରେ ସାହାଯ୍ୟ', c2d: 'ପୂର୍ବରୁ Picreview ବ୍ୟବହାର କରୁଛନ୍ତି? ଆପଣଙ୍କ ବ୍ୟବସାୟ ନାମ ସହ WhatsApp କରନ୍ତୁ।',
+        c3k: 'Revo କହେ', c3t: '“ମୁଁ କେବେ ଶୋଏ ନାହିଁ, କିନ୍ତୁ ଟିମ୍ ଶୁଏ।”', c3d: 'ସନ୍ଧ୍ୟା 7ଟା ପରର ମେସେଜ୍‌ର ଉତ୍ତର ପରବର୍ତ୍ତୀ କାର୍ଯ୍ୟ ଦିବସ ସକାଳେ ମିଳିବ।',
+        disc: 'Picreview ର Google, Instagram କିମ୍ବା Facebook ସହ କୌଣସି ସମ୍ପର୍କ ନାହିଁ।'
+      }
+    };
+  }
+  setF(k, v) { this.setState((s) => ({ f: Object.assign({}, s.f, { [k]: v }), err: false })); }
+  renderVals() {
+    const D = this.dict();
+    const lang = D[this.props.uiLang] ? this.props.uiLang : 'en';
+    const t = D[lang];
+    const f = this.state.f;
+    const first = (f.name || '').trim().split(' ')[0];
+    const sel = this.state.topics;
+    const typeKeys = ['restaurant', 'salon', 'clinic', 'retail', 'gym', 'hotel', 'other'];
+    return {
+      t, f, code: lang, isPage: !!this.props.asPage, notPage: !this.props.asPage,
+      langs: [['en', 'EN'], ['hi', 'हिंदी'], ['or', 'ଓଡ଼ିଆ']].map(([c, label]) => ({ label, active: c === lang, inactive: c !== lang, pick: () => this.setState({ lang: c }) })),
+      promises: t.promises.map((p, i) => ({ n: i + 1, t: p[0], d: p[1] })),
+      topics: t.topics.map((label, i) => {
+        const on = sel.indexOf(i) >= 0;
+        return { label, on, off: !on, toggle: () => this.setState((s) => ({ topics: on ? s.topics.filter((x) => x !== i) : s.topics.concat([i]) })) };
+      }),
+      types: t.types.map((label, i) => ({ v: typeKeys[i], label })),
+      bubble: first ? t.bubbleName.replace('{n}', first) : t.bubbleIdle,
+      thanks: first ? t.thanksName.replace('{n}', first) : t.thanksAnon,
+      hasError: this.state.err,
+      sent: this.state.sent, notSent: !this.state.sent,
+      onName: (e) => this.setF('name', e.target.value),
+      onBiz: (e) => this.setF('biz', e.target.value),
+      onPhone: (e) => this.setF('phone', e.target.value),
+      onEmail: (e) => this.setF('email', e.target.value),
+      onType: (e) => this.setF('type', e.target.value),
+      onCity: (e) => this.setF('city', e.target.value),
+      onMsg: (e) => this.setF('msg', e.target.value),
+      submit: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        const ok = f.name.trim().length > 1 && f.phone.replace(/\D/g, '').length >= 10;
+        this.setState(ok ? { sent: true, err: false } : { err: true });
+      },
+      reset: () => this.setState({ sent: false, err: false, topics: [0], f: { name: '', biz: '', phone: '', email: '', type: 'restaurant', city: '', msg: '' } })
+    };
+  }
+}
+</script>
+</body>
+</html>

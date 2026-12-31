@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Picreview — Revo replies to every review</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Noto+Sans+Oriya:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes rfPop{from{opacity:0;transform:translateY(14px) scale(0.98)}to{opacity:1;transform:none}}
+@keyframes rfSpin{to{transform:rotate(360deg)}}
+@keyframes rfRing{0%{box-shadow:0 0 0 0 rgba(15,107,102,0.45)}100%{box-shadow:0 0 0 16px rgba(15,107,102,0)}}
+@keyframes rfBlink{50%{opacity:0}}
+@keyframes rfFlow{from{background-position:0 0}to{background-position:28px 0}}
+@keyframes rfPeek{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-7px)}}
+.rf-pop{animation:rfPop .55s ease both}.rf-spin{animation:rfSpin 1.1s linear infinite}.rf-ring{animation:rfRing 1.1s ease-out infinite}
+.rf-caret{animation:rfBlink .8s step-end infinite}.rf-flow{animation:rfFlow .8s linear infinite}.rf-peek{animation:rfPeek 3.5s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.rf-pop,.rf-spin,.rf-ring,.rf-caret,.rf-flow,.rf-peek{animation:none}}
+</style>
+</helmet>
+<section id="replies" aria-labelledby="rf-h" lang="{{code}}" style="font-family: Inter, 'Noto Sans Devanagari', 'Noto Sans Oriya', sans-serif; color: #18211F; font-size: clamp(15px, 0.3vw + 12px, 20px); line-height: 1.55; background-color: #EAF2ED; background-image: linear-gradient(rgba(15,107,102,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(15,107,102,0.06) 1px, transparent 1px); background-size: 36px 36px; padding: clamp(3.5rem, 7vw, 6rem) clamp(1rem, 3vw, 2.5rem); overflow: hidden">
+<div style="max-width: 82rem; margin: 0 auto">
+<div style="text-align: center; max-width: 48rem; margin: 0 auto 2.5rem">
+<p style="display: inline-flex; align-items: center; gap: 0.5rem; margin: 0 0 0.8rem; background: #FFFFFF; border: 1px solid #C9D8CD; border-radius: 999px; padding: 0.3rem 0.9rem; font-family: 'JetBrains Mono', 'Noto Sans Devanagari', 'Noto Sans Oriya', monospace; font-size: 0.75em; letter-spacing: 0.1em; color: #0F6B66; font-weight: 600"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B4441D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"></path></svg>{{t.kicker}}</p>
+<h2 id="rf-h" style="font-family: Fraunces, 'Noto Sans Devanagari', 'Noto Sans Oriya', serif; font-weight: 600; font-size: clamp(2.1rem, 3.8vw, 3.4rem); line-height: 1.08; letter-spacing: -0.025em; margin: 0 0 0.8rem">{{t.h2a}} <span style="color: #0F6B66">{{t.h2b}}</span></h2>
+<p style="margin: 0; color: #4E5B57">{{t.sub}}</p>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.5rem 0">
+
+<!-- STEP 1 -->
+<div style="flex: 1 1 17rem; max-width: 22rem; min-width: 0; align-self: flex-start; padding-top: 4.5rem">
+<div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.8rem; justify-content: center; background: #FFFFFF; border: 1px solid #D5E1D8; border-radius: 999px; padding: 0.35rem 1rem 0.35rem 0.35rem; width: fit-content; margin-left: auto; margin-right: auto"><span style="width: 1.9rem; height: 1.9rem; border-radius: 50%; background: {{s1.badge}}; color: #FFFFFF; font-weight: 700; display: flex; align-items: center; justify-content: center; transition: background 0.3s ease">1</span><span style="font-weight: 700">{{t.s1}}</span></div>
+<div style="background: #FFFFFF; border-radius: 1.5rem; padding: 1.1rem; border: 1px solid #D5E1D8; box-shadow: {{s1.ring}}; transition: box-shadow 0.4s ease">
+<div style="display: flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 0.92em; margin-bottom: 0.8rem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B4441D" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>{{t.gbp}}<span style="margin-left: auto; color: #A9BAB3; letter-spacing: 0.1em">⋮</span></div>
+<div style="display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.8rem"><span style="width: 2.8rem; height: 2.8rem; border-radius: 0.8rem; background: #E4EDE7; color: #0B4744; font-weight: 800; display: flex; align-items: center; justify-content: center">{{sm.initial}}</span><div style="line-height: 1.3"><div style="font-weight: 700">{{sm.biz}}</div><div style="font-size: 0.82em; color: #5F6B67">{{sm.city}}</div></div></div>
+<div class="{{popA}}" style="border: 1px solid #E3EBE5; border-radius: 1rem; padding: 0.85rem">
+<div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem"><span style="width: 1.8rem; height: 1.8rem; border-radius: 50%; background: #EEF4EF; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="#8FA9A2" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"></path></svg></span><span style="font-weight: 600; font-size: 0.9em">{{sm.name}}</span><span style="color: #E9A320; font-size: 0.9em; letter-spacing: 0.04em">{{sm.stars}}<span style="color: #D5E1D8">{{sm.empty}}</span></span><span style="margin-left: auto; font-size: 0.75em; color: #8FA9A2">{{t.now}}</span></div>
+<div style="font-size: 0.92em">{{sm.review}}</div>
+</div>
+<div style="display: flex; align-items: center; gap: 0.4rem; margin-top: 0.8rem; font-size: 0.75em"><span style="border: 1px solid #D5E1D8; border-radius: 999px; padding: 0.15rem 0.6rem; color: #5F6B67">{{t.helpful}}</span><span style="border: 1px solid #D5E1D8; border-radius: 999px; padding: 0.15rem 0.6rem; color: #5F6B67">{{t.share}}</span><span style="margin-left: auto; font-weight: 600; color: {{s1.statusColor}}">{{s1.status}}</span></div>
+</div>
+</div>
+
+<!-- CONNECTOR 1 -->
+<div style="flex: 0 0 6.5rem; display: flex; flex-direction: column; align-items: center; gap: 0.45rem; padding: 0.5rem 0">
+<span style="font-size: 0.75em; font-weight: 600; color: {{c1.labelColor}}; transition: color 0.3s ease; white-space: nowrap">{{t.c1}}</span>
+<span class="{{c1.ringCls}}" style="width: 3rem; height: 3rem; border-radius: 50%; background: {{c1.bg}}; border: 1px solid #C9D8CD; display: flex; align-items: center; justify-content: center; transition: background 0.3s ease"><svg class="{{c1.spinCls}}" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{c1.icon}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12A9 9 0 0 1 18.5 5.8"></path><path d="M21 4v5h-5M3 20v-5h5"></path></svg></span>
+<span class="{{c1.flowCls}}" style="width: 100%; height: 3px; border-radius: 3px; background-image: linear-gradient(90deg, {{c1.dash}} 50%, transparent 50%); background-size: 14px 3px"></span>
+</div>
+
+<!-- STEP 2 -->
+<div style="flex: 1.1 1 18rem; max-width: 24rem; min-width: 0; position: relative; padding-top: 4.5rem">
+<img class="rf-peek" src="/_blob/b5e5a026f0eff4b9b676d7d3b877d956" alt="Revo peeking over the reply card" style="position: absolute; left: 50%; top: -2.6rem; width: 8.5rem; transform: translateX(-50%); z-index: 0">
+<div style="position: absolute; left: calc(50% + 3.6rem); top: -0.6rem; z-index: 3; background: #18211F; color: #FFFFFF; border-radius: 0.9rem 0.9rem 0.9rem 0.2rem; padding: 0.3rem 0.7rem; font-size: 0.78em; font-weight: 600; white-space: nowrap; box-shadow: 0 8px 18px rgba(0,0,0,0.2)">{{bubble}}</div>
+<div style="position: relative; z-index: 1; display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.8rem; justify-content: center; background: #FFFFFF; border: 1px solid #D5E1D8; border-radius: 999px; padding: 0.35rem 1rem 0.35rem 0.35rem; width: fit-content; margin-left: auto; margin-right: auto"><span style="width: 1.9rem; height: 1.9rem; border-radius: 50%; background: {{s2.badge}}; color: #FFFFFF; font-weight: 700; display: flex; align-items: center; justify-content: center; transition: background 0.3s ease">2</span><span style="font-weight: 700">{{t.s2}}</span></div>
+<div style="position: relative; z-index: 2; background: #FFFFFF; border-radius: 1.5rem; padding: 1.1rem; border: 1px solid #D5E1D8; box-shadow: {{s2.ring}}; transition: box-shadow 0.4s ease">
+<div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.9rem"><svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0F6B66"></rect><path d="M22 50 V16 H35 a11 11 0 0 1 0 22 H22" fill="none" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M34 20.8 L35.53 24.9 L39.9 25.08 L36.47 27.8 L37.64 32.02 L34 29.6 L30.36 32.02 L31.53 27.8 L28.1 25.08 L32.47 24.9 Z" fill="#F0A13A"></path><circle cx="47" cy="48" r="5.5" fill="#B4441D" stroke="#FFFFFF" stroke-width="2"></circle></svg><span style="font-family: Fraunces, serif; font-weight: 600">Pic<span style="color: #0F6B66">review</span></span><span style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.68em; font-weight: 600; background: #0F6B66; color: #FFFFFF; border-radius: 999px; padding: 0.15rem 0.55rem">REVO AI</span></div>
+<div style="font-family: 'JetBrains Mono', 'Noto Sans Devanagari', 'Noto Sans Oriya', monospace; font-size: 0.7em; letter-spacing: 0.1em; color: #5F6B67; font-weight: 600; margin-bottom: 0.4rem">{{t.fetched}}</div>
+<sc-if value="{{hasFetched}}" hint-placeholder-val="{{true}}">
+<div class="{{popB}}" style="border: 1px solid #E3EBE5; border-radius: 1rem; padding: 0.7rem 0.8rem; font-size: 0.88em; margin-bottom: 0.9rem"><div style="display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.2rem"><strong>{{sm.name}}</strong><span style="color: #E9A320">{{sm.stars}}<span style="color: #D5E1D8">{{sm.empty}}</span></span></div>{{sm.review}}</div>
+</sc-if>
+<sc-if value="{{notFetched}}" hint-placeholder-val="{{false}}">
+<div style="border: 1px dashed #C9D8CD; border-radius: 1rem; padding: 0.9rem; font-size: 0.85em; color: #8FA9A2; margin-bottom: 0.9rem; display: grid; gap: 0.4rem">{{t.waiting}}<span style="height: 0.5rem; width: 80%; border-radius: 4px; background: #EEF4EF"></span><span style="height: 0.5rem; width: 55%; border-radius: 4px; background: #EEF4EF"></span></div>
+</sc-if>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.4rem"><span style="font-family: 'JetBrains Mono', 'Noto Sans Devanagari', 'Noto Sans Oriya', monospace; font-size: 0.7em; letter-spacing: 0.1em; color: #B4441D; font-weight: 600">✦ {{t.drafted}}</span><span style="font-size: 0.72em; background: #FFF3E0; color: #8A5A0A; border-radius: 999px; padding: 0.1rem 0.55rem; font-weight: 600">{{sm.langChip}}</span></div>
+<div style="border: 1.5px solid {{s2.draftBorder}}; background: #F8FBF9; border-radius: 1rem; padding: 0.8rem 0.9rem; min-height: 8.5rem; font-size: 0.9em; transition: border-color 0.3s ease">
+<span>{{typed}}</span><sc-if value="{{typing}}" hint-placeholder-val="{{false}}"><span class="rf-caret" style="display: inline-block; width: 2px; height: 1em; background: #0F6B66; vertical-align: -0.15em; margin-left: 1px"></span></sc-if>
+<div style="display: flex; align-items: center; justify-content: space-between; margin-top: 0.7rem; font-size: 0.78em; color: #5F6B67"><span style="border: 1px solid #D5E1D8; border-radius: 999px; padding: 0.15rem 0.6rem; background: #FFFFFF">{{t.tone}}: {{t.toneVal}} ▾</span><span>{{t.gbp}}</span></div>
+</div>
+<div style="margin-top: 0.9rem; border-radius: 999px; padding: 0.8rem; text-align: center; font-weight: 700; color: #FFFFFF; background: {{s2.btnBg}}; transform: {{s2.btnScale}}; box-shadow: {{s2.btnGlow}}; transition: transform 0.2s ease, box-shadow 0.3s ease, background 0.3s ease">{{s2.btnText}}</div>
+</div>
+</div>
+
+<!-- CONNECTOR 2 -->
+<div style="flex: 0 0 6.5rem; display: flex; flex-direction: column; align-items: center; gap: 0.45rem; padding: 0.5rem 0">
+<span style="font-size: 0.75em; font-weight: 600; color: {{c2.labelColor}}; transition: color 0.3s ease; white-space: nowrap">{{t.c2}}</span>
+<span class="{{c2.ringCls}}" style="width: 3rem; height: 3rem; border-radius: 50%; background: {{c2.bg}}; border: 1px solid #C9D8CD; display: flex; align-items: center; justify-content: center; transition: background 0.3s ease"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{c2.icon}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"></path></svg></span>
+<span class="{{c2.flowCls}}" style="width: 100%; height: 3px; border-radius: 3px; background-image: linear-gradient(90deg, {{c2.dash}} 50%, transparent 50%); background-size: 14px 3px"></span>
+</div>
+
+<!-- STEP 3 -->
+<div style="flex: 1 1 17rem; max-width: 22rem; min-width: 0; align-self: flex-start; padding-top: 4.5rem">
+<div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.8rem; justify-content: center; background: #FFFFFF; border: 1px solid #D5E1D8; border-radius: 999px; padding: 0.35rem 1rem 0.35rem 0.35rem; width: fit-content; margin-left: auto; margin-right: auto"><span style="width: 1.9rem; height: 1.9rem; border-radius: 50%; background: {{s3.badge}}; color: #FFFFFF; font-weight: 700; display: flex; align-items: center; justify-content: center; transition: background 0.3s ease">3</span><span style="font-weight: 700">{{t.s3}}</span></div>
+<div style="background: #FFFFFF; border-radius: 1.5rem; padding: 1.1rem; border: 1px solid #D5E1D8; box-shadow: {{s3.ring}}; transition: box-shadow 0.4s ease">
+<div style="display: flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 0.92em; margin-bottom: 0.8rem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B4441D" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>{{t.gbp}}<span style="margin-left: auto; color: #A9BAB3; letter-spacing: 0.1em">⋮</span></div>
+<div style="display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.8rem"><span style="width: 2.8rem; height: 2.8rem; border-radius: 0.8rem; background: #E4EDE7; color: #0B4744; font-weight: 800; display: flex; align-items: center; justify-content: center">{{sm.initial}}</span><div style="line-height: 1.3"><div style="font-weight: 700">{{sm.biz}}</div><div style="font-size: 0.82em; color: #5F6B67">{{sm.city}}</div></div></div>
+<div style="border: 1px solid #E3EBE5; border-radius: 1rem; padding: 0.85rem; font-size: 0.92em">
+<div style="display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.3rem"><strong style="font-size: 0.95em">{{sm.name}}</strong><span style="color: #E9A320">{{sm.stars}}<span style="color: #D5E1D8">{{sm.empty}}</span></span></div>{{sm.review}}
+</div>
+<sc-if value="{{published}}" hint-placeholder-val="{{true}}">
+<div class="rf-pop" style="margin-top: 0.8rem; border-radius: 1rem; padding: 0.85rem; background: #EEF6F2; border: 1px solid #B7D7CB; font-size: 0.9em">
+<div style="display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.3rem"><strong>{{t.ownerReply}}</strong><span style="width: 1rem; height: 1rem; border-radius: 50%; background: #0F6B66; color: #FFFFFF; font-size: 0.62em; display: inline-flex; align-items: center; justify-content: center">✓</span><span style="margin-left: auto; font-size: 0.78em; color: #5F6B67">{{t.now}}</span></div>
+{{sm.reply}}
+</div>
+</sc-if>
+<sc-if value="{{notPublished}}" hint-placeholder-val="{{false}}">
+<div style="margin-top: 0.8rem; border-radius: 1rem; padding: 0.85rem; border: 1px dashed #D5E1D8; color: #A9BAB3; font-size: 0.85em; text-align: center">{{t.awaiting}}</div>
+</sc-if>
+</div>
+</div>
+</div>
+
+<div style="display: flex; justify-content: center; margin-top: 2.25rem">
+<span style="display: inline-flex; align-items: center; gap: 0.55rem; background: #FFFFFF; border: 1px solid #C9D8CD; border-radius: 999px; padding: 0.55rem 1.1rem; font-size: 0.9em; color: #3E4B47; box-shadow: 0 6px 16px rgba(14,59,58,0.08)"><svg class="rf-spin" style="animation-duration: 4s" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F6B66" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12A9 9 0 0 1 18.5 5.8"></path><path d="M21 4v5h-5M3 20v-5h5"></path></svg>{{t.loop}}</span>
+</div>
+<p style="text-align: center; margin: 0.9rem 0 0; font-size: 0.8em; color: #6E807A">{{t.note}}</p>
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"uiLang":{"editor":"enum","options":["en","hi","or"],"default":"en"},"$preview":{"width":1440,"height":1150}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { t0: 0, ms: 0, sample: 0 };
+  }
+  componentDidMount() {
+    this.start = Date.now();
+    this.timer = setInterval(() => {
+      const el = Date.now() - this.start;
+      const CYCLE = 10500;
+      this.setState({ ms: el % CYCLE, sample: Math.floor(el / CYCLE) % 3 });
+    }, 70);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  samples() {
+    return [
+      { biz: 'Seva Clinic', city: 'Patna', name: 'Neha S.', stars: 3, lang: 'en', review: 'The doctor was great, but I waited almost 45 minutes past my appointment time.', reply: 'Thank you for the honest feedback, Neha. A 45-minute wait is not okay. We have started WhatsApp token reminders so you know exactly when to come in. Hope to see you again soon.' },
+      { biz: 'Heaven Inn Restaurants', city: 'Lucknow', name: 'Amit V.', stars: 5, lang: 'hi', review: 'खाना बहुत स्वादिष्ट था और स्टाफ़ ने बहुत अच्छे से सेवा की।', reply: 'बहुत-बहुत धन्यवाद, अमित जी! आपको खाना और सेवा पसंद आई, यह जानकर बहुत खुशी हुई। जल्द फिर मिलते हैं!' },
+      { biz: 'Style Parlour', city: 'Bhubaneswar', name: 'Sasmita P.', stars: 4, lang: 'or', review: 'ହେୟାର କଟ୍ ବହୁତ ଭଲ ହେଲା, କିନ୍ତୁ ଟିକେ ଅପେକ୍ଷା କରିବାକୁ ପଡ଼ିଲା।', reply: 'ଧନ୍ୟବାଦ, ସସ୍ମିତା! ଆପଣଙ୍କୁ ହେୟାର କଟ୍ ଭଲ ଲାଗିଲା ଜାଣି ଖୁସି ଲାଗିଲା। ଅପେକ୍ଷା କମାଇବା ପାଇଁ ଆମେ ଏବେ ଅନଲାଇନ୍ ବୁକିଂ ଆରମ୍ଭ କରିଛୁ।' }
+    ];
+  }
+  dict() {
+    return {
+      en: { kicker: 'AI REPLIES · NEW', h2a: 'Revo replies to every review.', h2b: 'You just approve.', sub: 'Every new Google review is fetched, a polite reply is drafted in the customer’s own language, and it goes live on your profile with one tap.',
+        s1: 'A review arrives', s2: 'Revo drafts the reply', s3: 'You approve, it goes live', c1: 'Auto-fetch', c2: 'One-tap publish', gbp: 'Google Business Profile', now: 'Just now', helpful: 'Helpful', share: 'Share',
+        noReply: 'No reply yet', replied: 'Replied ✓', fetched: 'NEW REVIEW FETCHED', waiting: 'Waiting for new reviews…', drafted: 'REVO’S DRAFT', tone: 'Tone', toneVal: 'Warm',
+        approve: 'Approve & publish', publishing: 'Publishing…', done: 'Published ✓', ownerReply: 'Reply from the owner', awaiting: 'Your reply will appear here',
+        loop: 'Revo repeats this for every new review', note: 'Sample reviews and replies. You can edit any draft before it goes live, and nothing posts without your approval.',
+        b0: 'Watching for reviews…', b1: 'New review!', b2: 'Drafting a reply…', b3: 'Ready for you', b4: 'Done!', langs: { en: 'Drafted in English', hi: 'Drafted in Hindi', or: 'Drafted in Odia' } },
+      hi: { kicker: 'AI जवाब · नया', h2a: 'Revo हर रिव्यू का जवाब लिखता है।', h2b: 'आप बस मंज़ूरी दें।', sub: 'हर नया Google रिव्यू अपने-आप आता है, ग्राहक की अपनी भाषा में एक विनम्र जवाब तैयार होता है, और एक टैप में आपकी प्रोफ़ाइल पर लाइव हो जाता है।',
+        s1: 'रिव्यू आता है', s2: 'Revo जवाब लिखता है', s3: 'आप मंज़ूरी दें, जवाब लाइव', c1: 'ऑटो-फ़ेच', c2: 'एक टैप में पब्लिश', gbp: 'Google Business Profile', now: 'अभी', helpful: 'उपयोगी', share: 'शेयर',
+        noReply: 'अभी जवाब नहीं', replied: 'जवाब दिया ✓', fetched: 'नया रिव्यू आया', waiting: 'नए रिव्यू का इंतज़ार…', drafted: 'Revo का ड्राफ़्ट', tone: 'टोन', toneVal: 'आत्मीय',
+        approve: 'मंज़ूर करें और पब्लिश करें', publishing: 'पब्लिश हो रहा है…', done: 'पब्लिश हुआ ✓', ownerReply: 'मालिक का जवाब', awaiting: 'आपका जवाब यहाँ दिखेगा',
+        loop: 'Revo हर नए रिव्यू के लिए यही दोहराता है', note: 'सैंपल रिव्यू और जवाब। लाइव होने से पहले आप कोई भी ड्राफ़्ट बदल सकते हैं, और आपकी मंज़ूरी के बिना कुछ पोस्ट नहीं होता।',
+        b0: 'रिव्यू पर नज़र…', b1: 'नया रिव्यू!', b2: 'जवाब लिख रहा हूँ…', b3: 'आपके लिए तैयार', b4: 'हो गया!', langs: { en: 'अंग्रेज़ी में ड्राफ़्ट', hi: 'हिंदी में ड्राफ़्ट', or: 'ओड़िया में ड्राफ़्ट' } },
+      or: { kicker: 'AI ଉତ୍ତର · ନୂଆ', h2a: 'Revo ପ୍ରତ୍ୟେକ ରିଭ୍ୟୁର ଉତ୍ତର ଲେଖେ।', h2b: 'ଆପଣ କେବଳ ଅନୁମୋଦନ ଦିଅନ୍ତୁ।', sub: 'ପ୍ରତ୍ୟେକ ନୂଆ Google ରିଭ୍ୟୁ ଆପେ ଆସେ, ଗ୍ରାହକଙ୍କ ନିଜ ଭାଷାରେ ଏକ ବିନମ୍ର ଉତ୍ତର ତିଆରି ହୁଏ, ଓ ଗୋଟିଏ ଟ୍ୟାପ୍‌ରେ ଆପଣଙ୍କ ପ୍ରୋଫାଇଲ୍‌ରେ ଲାଇଭ୍ ହୁଏ।',
+        s1: 'ରିଭ୍ୟୁ ଆସେ', s2: 'Revo ଉତ୍ତର ଲେଖେ', s3: 'ଆପଣ ଅନୁମୋଦନ କରନ୍ତୁ, ଉତ୍ତର ଲାଇଭ୍', c1: 'ଅଟୋ-ଫେଚ୍', c2: 'ଗୋଟିଏ ଟ୍ୟାପ୍‌ରେ ପବ୍ଲିସ୍', gbp: 'Google Business Profile', now: 'ଏବେ', helpful: 'ଉପଯୋଗୀ', share: 'ସେୟାର୍',
+        noReply: 'ଏପର୍ଯ୍ୟନ୍ତ ଉତ୍ତର ନାହିଁ', replied: 'ଉତ୍ତର ଦିଆଗଲା ✓', fetched: 'ନୂଆ ରିଭ୍ୟୁ ଆସିଲା', waiting: 'ନୂଆ ରିଭ୍ୟୁକୁ ଅପେକ୍ଷା…', drafted: 'Revo ର ଡ୍ରାଫ୍ଟ', tone: 'ଟୋନ୍', toneVal: 'ଆନ୍ତରିକ',
+        approve: 'ଅନୁମୋଦନ ଓ ପବ୍ଲିସ୍', publishing: 'ପବ୍ଲିସ୍ ହେଉଛି…', done: 'ପବ୍ଲିସ୍ ହେଲା ✓', ownerReply: 'ମାଲିକଙ୍କ ଉତ୍ତର', awaiting: 'ଆପଣଙ୍କ ଉତ୍ତର ଏଠାରେ ଦେଖାଯିବ',
+        loop: 'Revo ପ୍ରତ୍ୟେକ ନୂଆ ରିଭ୍ୟୁ ପାଇଁ ଏହା ଦୋହରାଏ', note: 'ନମୁନା ରିଭ୍ୟୁ ଓ ଉତ୍ତର। ଲାଇଭ୍ ହେବା ପୂର୍ବରୁ ଆପଣ ଯେକୌଣସି ଡ୍ରାଫ୍ଟ ବଦଳାଇପାରିବେ, ଓ ଆପଣଙ୍କ ଅନୁମୋଦନ ବିନା କିଛି ପୋଷ୍ଟ ହୁଏ ନାହିଁ।',
+        b0: 'ରିଭ୍ୟୁ ଉପରେ ନଜର…', b1: 'ନୂଆ ରିଭ୍ୟୁ!', b2: 'ଉତ୍ତର ଲେଖୁଛି…', b3: 'ଆପଣଙ୍କ ପାଇଁ ପ୍ରସ୍ତୁତ', b4: 'ହୋଇଗଲା!', langs: { en: 'ଇଂରାଜୀରେ ଡ୍ରାଫ୍ଟ', hi: 'ହିନ୍ଦୀରେ ଡ୍ରାଫ୍ଟ', or: 'ଓଡ଼ିଆରେ ଡ୍ରାଫ୍ଟ' } }
+    };
+  }
+  renderVals() {
+    const D = this.dict();
+    const lang = D[this.props.uiLang] ? this.props.uiLang : 'en';
+    const t = D[lang];
+    const S = this.samples()[this.state.sample || 0];
+    const ms = this.state.ms || 0;
+    const ph = ms < 1300 ? 0 : ms < 2400 ? 1 : ms < 5600 ? 2 : ms < 6700 ? 3 : 4;
+    const prog = ph < 2 ? 0 : ph > 2 ? 1 : (ms - 2400) / 3200;
+    const chars = Array.from(S.reply);
+    const typed = chars.slice(0, Math.round(chars.length * prog)).join('');
+    const TEAL = '#0F6B66', IDLE = '#A9BAB3';
+    const ring = (on) => (on ? '0 0 0 2px #0F6B66, 0 22px 44px rgba(14,59,58,0.18)' : '0 14px 34px rgba(14,59,58,0.08)');
+    const conn = (on, done) => ({ labelColor: on || done ? TEAL : IDLE, bg: on ? '#0F6B66' : done ? '#E4EDE7' : '#FFFFFF', icon: on ? '#FFFFFF' : done ? TEAL : IDLE,
+      ringCls: on ? 'rf-ring' : '', spinCls: on ? 'rf-spin' : '', flowCls: on ? 'rf-flow' : '', dash: on || done ? TEAL : '#C9D8CD' });
+    return {
+      t, code: lang, typed,
+      sm: { biz: S.biz, city: S.city, name: S.name, initial: S.biz.charAt(0), review: S.review, reply: S.reply, stars: '★'.repeat(S.stars), empty: '★'.repeat(5 - S.stars), langChip: t.langs[S.lang] },
+      popA: ph === 0 ? 'rf-pop' : '', popB: ph === 1 ? 'rf-pop' : '',
+      hasFetched: ph >= 1, notFetched: ph < 1, typing: ph === 2, published: ph === 4, notPublished: ph < 4,
+      bubble: [t.b0, t.b1, t.b2, t.b3, t.b4][ph],
+      s1: { badge: ph === 0 ? TEAL : '#6E807A', ring: ring(ph === 0), status: ph === 4 ? t.replied : t.noReply, statusColor: ph === 4 ? TEAL : '#8FA9A2' },
+      s2: { badge: ph >= 1 && ph <= 3 ? TEAL : '#6E807A', ring: ring(ph >= 1 && ph <= 3), draftBorder: ph === 2 ? '#F0A13A' : '#D5E1D8',
+        btnBg: ph === 4 ? '#0F6B66' : '#B4441D', btnScale: ph === 3 ? 'scale(0.96)' : 'scale(1)', btnGlow: ph === 3 ? '0 0 0 6px rgba(180,68,29,0.25), 0 12px 26px rgba(180,68,29,0.45)' : '0 10px 22px rgba(180,68,29,0.3)',
+        btnText: ph === 3 ? t.publishing : ph === 4 ? t.done : '✦ ' + t.approve },
+      s3: { badge: ph === 4 ? TEAL : '#6E807A', ring: ring(ph === 4) },
+      c1: conn(ph === 1, ph > 1), c2: conn(ph === 3, ph > 3)
+    };
+  }
+}
+</script>
+</body>
+</html>

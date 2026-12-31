@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Picreview — Google reviews by industry</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Noto+Sans+Devanagari:wght@400;500;600&amp;family=Noto+Sans+Oriya:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0F6B66}a:hover{color:#0B4744}
+@keyframes prTick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes prFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.pr-tick{animation:prTick 36s linear infinite}.pr-float{animation:prFloat 4s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.pr-tick,.pr-float{animation:none}}
+</style>
+</helmet>
+<div style="font-family: Inter, 'Noto Sans Devanagari', 'Noto Sans Oriya', sans-serif; color: #18211F; background: #F3F6F1; font-size: clamp(15px, 0.3vw + 12px, 20px); line-height: 1.6; overflow-x: hidden">
+
+<header style="position: sticky; top: 0; z-index: 30; background: rgba(243,246,241,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid #D5E1D8">
+<nav aria-label="Main" style="max-width: 78rem; margin: 0 auto; padding: 0.8rem clamp(1.25rem, 4vw, 3rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem">
+<a href="Home.dc.html" aria-label="Picreview home" style="display: flex; align-items: center; gap: 0.55rem; text-decoration: none">
+<svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0F6B66"></rect><path d="M22 50 V16 H35 a11 11 0 0 1 0 22 H22" fill="none" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M34 20.8 L35.53 24.9 L39.9 25.08 L36.47 27.8 L37.64 32.02 L34 29.6 L30.36 32.02 L31.53 27.8 L28.1 25.08 L32.47 24.9 Z" fill="#F0A13A"></path><circle cx="47" cy="48" r="5.5" fill="#B4441D" stroke="#FFFFFF" stroke-width="2"></circle></svg>
+<span style="font-family: Fraunces, serif; font-weight: 600; font-size: 1.4em; color: #18211F">Pic<span style="color: #0F6B66">review</span></span>
+</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.3rem; font-weight: 500; font-size: 0.95em">
+<a href="Home.dc.html" style="color: #18211F; text-decoration: none">Home</a>
+<a href="#how" style="color: #18211F; text-decoration: none">How it works</a>
+<a href="#reviews" style="color: #18211F; text-decoration: none">Sample reviews</a>
+<a href="#faq" style="color: #18211F; text-decoration: none">FAQ</a>
+<a href="Simulator.dc.html" style="background: #F0A13A; color: #18211F; text-decoration: none; font-weight: 700; padding: 0.5rem 0.95rem; border-radius: 999px">▶ Try demo</a>
+<a href="#start" style="background: #B4441D; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 0.6rem 1.15rem; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Start free</a>
+</div>
+</nav>
+</header>
+
+<main>
+<!-- HERO -->
+<section aria-labelledby="ip-h" style="background: linear-gradient(180deg, #D7EAE3 0%, #E9F1EC 55%, #F3F6F1 100%); padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem)">
+<div style="max-width: 78rem; margin: 0 auto">
+<nav aria-label="Breadcrumb" style="font-size: 0.85em; color: #4E5B57; margin-bottom: 2rem"><a href="Home.dc.html" style="color: #4E5B57">Home</a> › <a href="Home.dc.html" style="color: #4E5B57">Industries</a> › <span style="color: #18211F; font-weight: 600">{{d.name}}</span></nav>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 2.5rem 3.5rem">
+<div style="flex: 1 1 27rem; min-width: 0">
+<p style="margin: 0 0 1rem; font-family: 'JetBrains Mono', monospace; font-size: 0.78em; letter-spacing: 0.12em; text-transform: uppercase; color: #0F6B66; font-weight: 600">Google reviews for {{d.lower}}</p>
+<h1 id="ip-h" style="font-family: Fraunces, serif; font-weight: 600; font-size: clamp(2.3rem, 4.4vw, 4.2rem); line-height: 1.07; letter-spacing: -0.025em; margin: 0 0 1.2rem">{{d.h1}}</h1>
+<p style="font-size: 1.1em; color: #4E5B57; margin: 0 0 1.8rem; max-width: 34em">{{d.sub}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.6rem">
+<a href="#start" style="background: #B4441D; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 0.9rem 1.6rem; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; box-shadow: 0 4px 0 #7E2D10">Get your free review QR</a>
+<a href="#reviews" style="background: #FFFFFF; color: #18211F; text-decoration: none; font-weight: 600; padding: 0.9rem 1.5rem; border-radius: 999px; border: 1px solid #C9D8CD; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">See sample reviews</a>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; font-size: 0.92em; color: #3E4B47">
+<li>✓ Free to start</li><li>✓ Set up in 10 minutes</li><li>✓ 22 Indian languages + English</li>
+</ul>
+</div>
+<div style="flex: 1 1 26rem; min-width: 0">
+<div style="background: #0E3B3A; border-radius: 2rem; padding: 1.5rem; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 1rem; position: relative; overflow: hidden">
+<span style="position: absolute; top: 1.1rem; left: 1.3rem; font-family: 'JetBrains Mono', monospace; font-size: 0.72em; color: #F5B46A; letter-spacing: 0.1em; font-weight: 600">REVO · {{d.role}}</span>
+<div class="pr-float" style="flex: 0 0 12rem; height: 13.85rem; margin-top: 2rem"><dc-import name="Mascot" outfit="{{d.outfit}}" mood="calm" hint-size="100%,100%"></dc-import></div>
+<div style="flex: 1 1 13rem; max-width: 16rem; background: #FFFFFF; border-radius: 1.6rem; border: 6px solid #18211F; padding: 1rem; font-size: 0.85em">
+<div style="display: flex; align-items: center; gap: 0.55rem; margin-bottom: 0.7rem"><span style="width: 2.1rem; height: 2.1rem; border-radius: 0.7rem; background: #0F6B66; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700">{{d.bizInitial}}</span><div><div style="font-weight: 700; line-height: 1.2">{{d.biz}}</div><div style="color: #5F6B67; font-size: 0.85em">{{d.city}}</div></div></div>
+<div style="text-align: center; font-weight: 700; margin-bottom: 0.2rem">How was your visit?</div>
+<div style="text-align: center; color: #E9A320; font-size: 1.6rem; letter-spacing: 0.1em; line-height: 1.2">★★★★★</div>
+<div style="background: #B4441D; color: #FFFFFF; border-radius: 0.7rem; padding: 0.55rem; text-align: center; font-weight: 600; margin: 0.6rem 0">Post on Google</div>
+<div style="border-top: 1px dashed #C9D8CD; padding-top: 0.6rem; text-align: center; color: #4E5B57; font-size: 0.9em">{{d.follow}}</div>
+</div>
+</div>
+<div style="overflow: hidden; margin-top: 1rem; border-radius: 999px; background: #FFFFFF; border: 1px solid #D5E1D8; padding: 0.55rem 0">
+<div class="pr-tick" style="display: flex; gap: 0.6rem; width: max-content">
+<sc-for list="{{tick}}" as="e" hint-placeholder-count="12"><span style="white-space: nowrap; background: #EEF4EF; border-radius: 999px; padding: 0.25rem 0.8rem; font-size: 0.82em; font-weight: 500"><span style="color: #0F6B66">●</span> {{e}}</span></sc-for>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PAINS -->
+<section aria-labelledby="pain-h" style="padding: clamp(3rem, 6vw, 5.5rem) clamp(1.25rem, 4vw, 3rem)">
+<div style="max-width: 78rem; margin: 0 auto">
+<h2 id="pain-h" style="font-family: Fraunces, serif; font-weight: 600; font-size: clamp(1.9rem, 3.3vw, 3rem); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 0.7rem; max-width: 20em">Why {{d.lower}} miss out on Google reviews</h2>
+<p style="margin: 0 0 2.25rem; color: #4E5B57; max-width: 38em">Three things we hear again and again from {{d.lower}} across India.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.1rem">
+<sc-for list="{{pains}}" as="p" hint-placeholder-count="3">
+<article style="background: #FFFFFF; border: 1px solid #D5E1D8; border-radius: 1.4rem; padding: 1.6rem">
+<div style="font-family: Fraunces, serif; font-size: 2.2em; font-weight: 600; color: #B4441D; line-height: 1">0{{p.n}}</div>
+<h3 style="font-size: 1.15em; margin: 0.8rem 0 0.4rem">{{p.t}}</h3>
+<p style="margin: 0; color: #4E5B57; font-size: 0.95em">{{p.d}}</p>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section id="how" aria-labelledby="ba-h" style="background: #E4EDE7; padding: clamp(3rem, 6vw, 5.5rem) clamp(1.25rem, 4vw, 3rem)">
+<div style="max-width: 78rem; margin: 0 auto">
+<h2 id="ba-h" style="font-family: Fraunces, serif; font-weight: 600; font-size: clamp(1.9rem, 3.3vw, 3rem); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 2.25rem; text-align: center">Your week, before and after Picreview</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 1.25rem">
+<div style="flex: 1 1 20rem; min-width: 0; background: #FFFFFF; border: 1px solid #D5E1D8; border-radius: 1.5rem; padding: 1.75rem">
+<h3 style="margin: 0 0 1rem; font-size: 1.1em; color: #5F6B67">Without Picreview</h3>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; gap: 0.8rem"><sc-for list="{{d.before}}" as="b" hint-placeholder-count="4"><li style="display: flex; gap: 0.6rem; color: #3E4B47"><span aria-hidden="true" style="color: #B4441D; font-weight: 700">✕</span>{{b}}</li></sc-for></ul>
+</div>
+<div style="flex: 1 1 20rem; min-width: 0; background: #0F6B66; color: #FFFFFF; border-radius: 1.5rem; padding: 1.75rem">
+<h3 style="margin: 0 0 1rem; font-size: 1.1em; color: #F5B46A">With Picreview and Revo</h3>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; gap: 0.8rem"><sc-for list="{{d.after}}" as="a" hint-placeholder-count="4"><li style="display: flex; gap: 0.6rem"><span aria-hidden="true" style="color: #F5B46A; font-weight: 700">✓</span>{{a}}</li></sc-for></ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SAMPLE REVIEWS -->
+<section id="reviews" aria-labelledby="rv-h" style="padding: clamp(3rem, 6vw, 5.5rem) clamp(1.25rem, 4vw, 3rem)">
+<div style="max-width: 78rem; margin: 0 auto">
+<h2 id="rv-h" style="font-family: Fraunces, serif; font-weight: 600; font-size: clamp(1.9rem, 3.3vw, 3rem); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 0.7rem">What your Google page looks like when every customer is asked</h2>
+<p style="margin: 0 0 2.25rem; color: #4E5B57">Sample reviews for {{d.biz}}, {{d.city}}. Illustrative only — names and numbers are examples.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: flex-start">
+<div style="flex: 1 1 17rem; min-width: 0; background: #18211F; color: #FFFFFF; border-radius: 1.5rem; padding: 1.75rem">
+<div style="font-size: 0.85em; color: #A9BAB3">{{d.biz}} · Google rating</div>
+<div style="display: flex; align-items: baseline; gap: 0.6rem; margin: 0.4rem 0 1rem"><span style="font-family: Fraunces, serif; font-size: 3.4em; font-weight: 600; line-height: 1">{{d.rating}}</span><span style="color: #F0A13A; letter-spacing: 0.08em">★★★★★</span></div>
+<sc-for list="{{bars}}" as="bar" hint-placeholder-count="5">
+<div style="display: flex; align-items: center; gap: 0.6rem; font-size: 0.85em; margin-bottom: 0.4rem"><span style="width: 1rem">{{bar.s}}</span><span style="flex: 1; height: 0.45rem; border-radius: 999px; background: #2E3B38; overflow: hidden; display: block"><span style="display: block; height: 100%; width: {{bar.w}}; background: #F0A13A"></span></span></div>
+</sc-for>
+<div style="margin-top: 1rem; font-size: 0.85em; color: #A9BAB3">Sample distribution after 3 months of asking every customer.</div>
+</div>
+<div style="flex: 3 1 30rem; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem">
+<sc-for list="{{reviews}}" as="r" hint-placeholder-count="5">
+<article style="background: #FFFFFF; border: 1px solid #D5E1D8; border-radius: 1.25rem; padding: 1.2rem 1.3rem">
+<div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem">
+<span style="width: 2.1rem; height: 2.1rem; border-radius: 50%; background: #E4EDE7; color: #0B4744; display: flex; align-items: center; justify-content: center; font-weight: 700">{{r.initial}}</span>
+<div style="line-height: 1.25"><div style="font-weight: 700">{{r.name}}</div><div style="font-size: 0.8em; color: #5F6B67">{{r.when}} · Google</div></div>
+</div>
+<div style="color: #E9A320; letter-spacing: 0.06em; margin-bottom: 0.3rem">{{r.stars}}<span style="color: #D5E1D8">{{r.empty}}</span></div>
+<p style="margin: 0; color: #3E4B47; font-size: 0.95em">{{r.text}}</p>
+<sc-if value="{{r.followed}}" hint-placeholder-val="{{false}}"><div style="margin-top: 0.7rem; display: inline-block; background: #EEF4EF; color: #0B4744; font-size: 0.78em; font-weight: 600; padding: 0.2rem 0.65rem; border-radius: 999px">+ then followed on social</div></sc-if>
+</article>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<!-- STANDS -->
+<section aria-labelledby="st-h" style="background: #0E3B3A; color: #FFFFFF; padding: clamp(3rem, 6vw, 5.5rem) clamp(1.25rem, 4vw, 3rem)">
+<div style="max-width: 78rem; margin: 0 auto">
+<p style="margin: 0 0 0.5rem; font-family: 'JetBrains Mono', monospace; font-size: 0.78em; letter-spacing: 0.12em; color: #F5B46A; font-weight: 600">QR STANDS &amp; TAP CARDS</p>
+<h2 id="st-h" style="font-family: Fraunces, serif; font-weight: 600; font-size: clamp(1.9rem, 3.3vw, 3rem); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 0.7rem">Your stand, in your customer’s language</h2>
+<p style="margin: 0 0 2.25rem; color: #CFE0D9; max-width: 38em">Print your stand in any of 22 Indian languages, here are three of them. Each one opens your Google review box in one scan, then suggests following you.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.25rem">
+<sc-for list="{{stands}}" as="s" hint-placeholder-count="3">
+<div style="background: #FFFDF8; color: #18211F; border-radius: 1.25rem 1.25rem 0.5rem 0.5rem; padding: 1.4rem 1.3rem 1.2rem; text-align: center; box-shadow: 0 14px 0 -6px #0A2C2B">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 0.72em; color: #0F6B66; font-weight: 600; letter-spacing: 0.1em">{{s.lang}}</div>
+<div style="font-family: Fraunces, 'Noto Sans Devanagari', 'Noto Sans Oriya', serif; font-weight: 600; font-size: 1.25em; line-height: 1.3; margin: 0.6rem 0 0.9rem; min-height: 3.2em">{{s.text}}</div>
+<svg width="96" height="96" viewBox="0 0 21 21" role="img" aria-label="Sample QR code" style="display: block; margin: 0 auto"><rect width="21" height="21" fill="#FFFFFF"></rect><g fill="#18211F"><rect x="0" y="0" width="7" height="7"></rect><rect x="14" y="0" width="7" height="7"></rect><rect x="0" y="14" width="7" height="7"></rect><rect x="9" y="1" width="2" height="2"></rect><rect x="9" y="5" width="3" height="2"></rect><rect x="8" y="9" width="2" height="3"></rect><rect x="12" y="8" width="3" height="2"></rect><rect x="16" y="9" width="3" height="2"></rect><rect x="9" y="14" width="2" height="3"></rect><rect x="13" y="13" width="2" height="2"></rect><rect x="16" y="15" width="3" height="2"></rect><rect x="12" y="18" width="4" height="2"></rect><rect x="1" y="9" width="3" height="2"></rect></g><g fill="#FFFFFF"><rect x="1" y="1" width="5" height="5"></rect><rect x="15" y="1" width="5" height="5"></rect><rect x="1" y="15" width="5" height="5"></rect></g><g fill="#B4441D"><rect x="2" y="2" width="3" height="3"></rect><rect x="16" y="2" width="3" height="3"></rect><rect x="2" y="16" width="3" height="3"></rect></g></svg>
+<div style="color: #E9A320; letter-spacing: 0.12em; margin: 0.6rem 0 0.2rem">★★★★★</div>
+<div style="font-size: 0.8em; color: #5F6B67">{{d.biz}} · Picreview</div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- CALCULATOR -->
+<section aria-labelledby="calc-h" style="padding: clamp(3rem, 6vw, 5.5rem) clamp(1.25rem, 4vw, 3rem)">
+<div style="max-width: 60rem; margin: 0 auto; background: #FFFFFF; border: 1px solid #D5E1D8; border-radius: 1.75rem; padding: clamp(1.5rem, 4vw, 3rem)">
+<h2 id="calc-h" style="font-family: Fraunces, serif; font-weight: 600; font-size: clamp(1.7rem, 3vw, 2.6rem); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.5rem">How many reviews could you collect?</h2>
+<p style="margin: 0 0 1.75rem; color: #4E5B57">Move the sliders to match your {{d.single}}. The result uses only your own numbers.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: center">
+<div style="flex: 2 1 20rem; min-width: 0; display: grid; gap: 1.3rem">
+<label style="display: grid; gap: 0.35rem"><span style="display: flex; justify-content: space-between; font-weight: 600"><span>Customers per day</span><span style="color: #B4441D">{{cust}}</span></span><input type="range" min="5" max="300" step="5" value="{{cust}}" onChange="{{onCust}}" style="width: 100%; accent-color: #B4441D"></label>
+<label style="display: grid; gap: 0.35rem"><span style="display: flex; justify-content: space-between; font-weight: 600"><span>Customers who see your stand or link</span><span style="color: #B4441D">{{ask}}%</span></span><input type="range" min="10" max="100" step="5" value="{{ask}}" onChange="{{onAsk}}" style="width: 100%; accent-color: #B4441D"></label>
+<label style="display: grid; gap: 0.35rem"><span style="display: flex; justify-content: space-between; font-weight: 600"><span>Of those, how many post a review</span><span style="color: #B4441D">{{post}}%</span></span><input type="range" min="2" max="40" step="1" value="{{post}}" onChange="{{onPost}}" style="width: 100%; accent-color: #B4441D"></label>
+</div>
+<div style="flex: 1 1 13rem; background: #0F6B66; color: #FFFFFF; border-radius: 1.3rem; padding: 1.5rem; text-align: center">
+<div style="font-size: 0.9em; color: #CFE0D9">New Google reviews a month</div>
+<div style="font-family: Fraunces, serif; font-weight: 600; font-size: 3.4em; line-height: 1.1">{{monthly}}</div>
+<div style="font-size: 0.85em; color: #CFE0D9">≈ {{yearly}} a year (26 open days a month)</div>
+</div>
+</div>
+<p style="margin: 1.25rem 0 0; font-size: 0.82em; color: #5F6B67">An estimate from the numbers you enter, not a promise. Real results depend on your service and how often customers are asked.</p>
+</div>
+</section>
+
+<!-- STEPS -->
+<section aria-labelledby="s3-h" style="background: #E4EDE7; padding: clamp(3rem, 6vw, 5.5rem) clamp(1.25rem, 4vw, 3rem)">
+<div style="max-width: 78rem; margin: 0 auto">
+<h2 id="s3-h" style="font-family: Fraunces, serif; font-weight: 600; font-size: clamp(1.9rem, 3.3vw, 3rem); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 2.25rem">Live in three steps</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem">
+<div><div style="font-family: Fraunces, serif; font-size: 3.2em; font-weight: 600; color: #0F6B66; line-height: 1">01</div><h3 style="margin: 0.6rem 0 0.3rem; font-size: 1.15em">Share your Google listing</h3><p style="margin: 0; color: #4E5B57">Paste your Google Business Profile link and your Instagram and Facebook pages.</p></div>
+<div><div style="font-family: Fraunces, serif; font-size: 3.2em; font-weight: 600; color: #0F6B66; line-height: 1">02</div><h3 style="margin: 0.6rem 0 0.3rem; font-size: 1.15em">Place stands and tap cards</h3><p style="margin: 0; color: #4E5B57">Pick a design and language. We ship printed stands and NFC cards to your door.</p></div>
+<div><div style="font-family: Fraunces, serif; font-size: 3.2em; font-weight: 600; color: #0F6B66; line-height: 1">03</div><h3 style="margin: 0.6rem 0 0.3rem; font-size: 1.15em">Watch reviews and followers grow</h3><p style="margin: 0; color: #4E5B57">Get WhatsApp alerts for every new review and a weekly report from Revo.</p></div>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" aria-labelledby="fq-h" style="padding: clamp(3rem, 6vw, 5.5rem) clamp(1.25rem, 4vw, 3rem)">
+<div style="max-width: 52rem; margin: 0 auto">
+<h2 id="fq-h" style="font-family: Fraunces, serif; font-weight: 600; font-size: clamp(1.9rem, 3.3vw, 2.8rem); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 1.75rem; text-align: center">Questions from {{d.lower}}</h2>
+<div style="display: grid; gap: 0.7rem">
+<sc-for list="{{faqs}}" as="f" hint-placeholder-count="4">
+<div style="border: 1px solid #D5E1D8; border-radius: 1rem; background: #FFFFFF">
+<button type="button" onClick="{{f.toggle}}" aria-expanded="{{f.expanded}}" style="width: 100%; background: none; border: 0; padding: 1.1rem 1.3rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; font: inherit; font-weight: 600; color: #18211F; text-align: left; cursor: pointer; min-height: 44px"><span>{{f.q}}</span><span aria-hidden="true" style="color: #B4441D; font-size: 1.4em; line-height: 1">{{f.sign}}</span></button>
+<sc-if value="{{f.open}}" hint-placeholder-val="{{false}}"><p style="margin: 0; padding: 0 1.3rem 1.2rem; color: #4E5B57">{{f.a}}</p></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+<section id="start" aria-labelledby="ct-h" style="padding: 0 clamp(1.25rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem)">
+<div style="max-width: 78rem; margin: 0 auto; background: #B4441D; color: #FFFFFF; border-radius: 2rem; padding: clamp(2rem, 4vw, 3.5rem); display: flex; flex-wrap: wrap; align-items: center; gap: 2rem">
+<div style="flex: 1 1 24rem; min-width: 0">
+<h2 id="ct-h" style="font-family: Fraunces, serif; font-weight: 600; font-size: clamp(1.9rem, 3.3vw, 3rem); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 0.8rem">Let Revo start collecting reviews for your {{d.single}}</h2>
+<p style="margin: 0 0 1.5rem; color: #FBE3D6">Free to start. Stands and review pages in every Indian language. Every review written by a real customer.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 0.8rem">
+<a href="#signup" style="background: #FFFFFF; color: #B4441D; text-decoration: none; font-weight: 700; padding: 0.9rem 1.6rem; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Get your free review QR</a>
+<a href="Home.dc.html" style="color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 0.9rem 1.5rem; border-radius: 999px; border: 1.5px solid rgba(255,255,255,0.6); min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">See pricing</a>
+</div>
+</div>
+<div style="flex: 0 0 11rem; height: 12.7rem; margin: 0 auto"><dc-import name="Mascot" outfit="{{d.outfit}}" mood="happy" hint-size="100%,100%"></dc-import></div>
+</div>
+</section>
+
+<!-- OTHER INDUSTRIES -->
+<section aria-labelledby="oi-h" style="padding: 0 clamp(1.25rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem)">
+<div style="max-width: 78rem; margin: 0 auto">
+<h2 id="oi-h" style="font-size: 1.1em; margin: 0 0 1rem">Picreview for other businesses</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 0.6rem">
+<sc-for list="{{others}}" as="o" hint-placeholder-count="6"><a href="{{o.href}}" style="background: #FFFFFF; border: 1px solid #D5E1D8; border-radius: 999px; padding: 0.55rem 1.1rem; color: #18211F; text-decoration: none; font-weight: 600; font-size: 0.92em">{{o.name}} →</a></sc-for>
+</div>
+</div>
+</section>
+</main>
+
+<footer style="background: #18211F; color: #C9D6D0; padding: 2.5rem clamp(1.25rem, 4vw, 3rem); font-size: 0.88em">
+<div style="max-width: 78rem; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem">
+<span>© 2026 Picreview · More Google reviews. More followers.</span>
+<span>Picreview is not affiliated with Google, Instagram or Facebook.</span>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"industry":{"editor":"enum","options":["restaurants","salons","clinics","retail","gyms","hotels","others"],"default":"restaurants"},"$preview":{"width":1440,"height":6400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { cust: 60, ask: 60, post: 15, open: 0 };
+  }
+  data() {
+    return {
+      restaurants: { name: 'Restaurants', lower: 'restaurants', single: 'restaurant', role: 'CHEF', outfit: 'chef', biz: 'Heaven Inn Restaurants', city: 'Bhubaneswar', rating: '4.7', href: 'Industry-Restaurants.dc.html',
+        h1: 'More Google reviews for your restaurant, from every happy table.',
+        sub: 'Put a QR stand on every table and a tap card at the billing counter. Diners rate you in seconds, post on Google, and follow your Instagram for weekend specials.',
+        follow: 'Follow us on Instagram for weekend specials',
+        pains: [['Happy diners leave quietly', 'Most satisfied guests never think of writing a review, while one bad night gets posted straight away.'], ['Your rating lags behind your food', 'A 3.9 next to a 4.5 down the street decides where hungry people walk in tonight.'], ['Social pages stay small', 'Guests love the food but never find your Instagram, so they miss your specials.']],
+        before: ['Staff forget to ask for reviews on busy nights', 'Guests search for your listing and give up', 'No idea which table or shift brings reviews', 'Instagram followers grow only from paid ads'],
+        after: ['A QR stand on every table asks for you', 'One tap opens your Google review box', 'Scans and reviews tracked by table and shift', 'Every reviewer is invited to follow on Instagram'],
+        reviews: [['Sneha M.', 5, 'Butter chicken was rich and the naan came hot. Quick service even on a Sunday.', '2 days ago'], ['Ravi K.', 5, 'Lovely family place. The kids loved the mango lassi!', '1 week ago'], ['Ankita P.', 4, 'Great biryani. Parking is a bit tight but worth it.', '1 week ago'], ['Manoj D.', 5, 'Dalma and chhena poda just like home. Will come again.', '2 weeks ago'], ['Farah S.', 5, 'Warm staff and a spotless dining hall.', '3 weeks ago']],
+        stand: { en: 'Enjoyed your meal? Tell Google in 10 seconds.', hi: 'खाना पसंद आया? 10 सेकंड में Google को बताइए।', or: 'ଖାଦ୍ୟ ଭଲ ଲାଗିଲା? 10 ସେକେଣ୍ଡରେ Google ରେ କୁହନ୍ତୁ।' },
+        ticker: ['Table 4 scanned the QR', 'New 5★ review: “Biryani was perfect”', '@foodie.bbsr followed on Instagram', 'Billing counter NFC tap', 'New 4★ review: “Great family place”', 'WhatsApp alert sent to owner'],
+        faqs: [['Can I put a different QR on each table?', 'Yes. Each table or counter can have its own QR, so you can see which spots bring the most reviews.'], ['Will it work for delivery customers?', 'Yes. Send the review link on WhatsApp after delivery, or print the QR on your packaging.'], ['Can I give a discount for reviews?', 'No. Google does not allow rewards for reviews, so Picreview only makes reviewing easy, never paid.'], ['Can the stand message be in Odia or Hindi?', 'Yes. Choose any of the 22 official Indian languages or English for each stand.']] },
+      salons: { name: 'Salons & spas', lower: 'salons and spas', single: 'salon', role: 'STYLIST', outfit: 'salon', biz: 'Style Parlour', city: 'Bengaluru', rating: '4.9', href: 'Industry-Salons.dc.html',
+        h1: 'Turn every new look into a 5-star Google review.',
+        sub: 'A review stand at the mirror and a tap card at the billing desk. Clients rate you while they still love their hair, then follow you on Instagram for offers.',
+        follow: 'Follow us on Instagram for new looks and offers',
+        pains: [['The best moment passes at the door', 'Clients are happiest at the mirror, but by the time they reach home the review is forgotten.'], ['New clients choose by stars', 'People pick salons on Google Maps by rating and the number of reviews.'], ['Your best work goes unseen', 'Your Instagram has great before-and-after photos, but walk-in clients rarely find it.']],
+        before: ['Stylists feel awkward asking for reviews', 'Clients promise to review later and forget', 'No record of which stylist earns reviews', 'Offers reach only existing followers'],
+        after: ['A mirror stand asks politely for you', 'Clients review before they leave the chair', 'Reviews tracked per stylist on a leaderboard', 'Every reviewer invited to follow for offers'],
+        reviews: [['Priya S.', 5, 'Best haircut I have had in years. Very hygienic and relaxed.', '3 days ago'], ['Meghna R.', 5, 'Loved my hair spa. Gentle staff and a spotless studio.', '1 week ago'], ['Kavya R.', 5, 'The aroma massage was so calming. Booking again!', '1 week ago'], ['Divya T.', 4, 'Great colour work. A short wait, but worth it.', '2 weeks ago'], ['Aarti N.', 5, 'Bridal makeup trial was perfect. Thank you, team!', '1 month ago']],
+        stand: { en: 'Love your new look? Rate us on Google and follow for offers.', hi: 'नया लुक पसंद आया? Google पर रेटिंग दें और ऑफ़र के लिए फ़ॉलो करें।', or: 'ନୂଆ ଲୁକ୍ ଭଲ ଲାଗିଲା? Google ରେ ରେଟିଂ ଦିଅନ୍ତୁ ଓ ଅଫର୍ ପାଇଁ ଫଲୋ କରନ୍ତୁ।' },
+        ticker: ['Mirror 2 QR scanned', 'New 5★ review: “Best haircut in years”', '@priya.styles followed on Instagram', 'Stylist Ritu: 3 reviews today', 'New 5★ review: “So relaxing”', 'WhatsApp alert sent to owner'],
+        faqs: [['Can I track reviews for each stylist?', 'Yes. Give each stylist their own QR or tap card and see a simple leaderboard of scans and reviews.'], ['Does it work for spas and beauty studios too?', 'Yes. Salons, spas, beauty and nail studios can all use the same stands and follow prompts.'], ['Can I offer a discount for a review?', 'No. Google does not allow rewards for reviews. You can share offers with people who follow you instead.'], ['Which languages can the stand show?', 'All 22 official Indian languages plus English, and Revo replies in the customer’s language.']] },
+      clinics: { name: 'Clinics', lower: 'clinics', single: 'clinic', role: 'DOCTOR', outfit: 'doctor', biz: 'Seva Clinic', city: 'Patna', rating: '4.9', href: 'Industry-Clinics.dc.html',
+        h1: 'Help new patients find a clinic they can trust.',
+        sub: 'A calm review stand at reception and a WhatsApp link after each visit. Happy patients share their experience on Google and like your page for health-camp updates.',
+        follow: 'Like our Facebook page for health-camp updates',
+        pains: [['Patients choose by reviews', 'Before booking, most patients check the stars and read what others say.'], ['Satisfied patients stay silent', 'People who had a good visit rarely post, while a long wait gets written about.'], ['Health updates do not reach people', 'Camps, new timings and specialist visits go unnoticed without followers.']],
+        before: ['Reception is too busy to ask for reviews', 'Patients cannot find the right listing', 'No view of reviews per doctor or branch', 'Health-camp news shared only on posters'],
+        after: ['A reception stand asks every patient', 'One tap opens the correct Google listing', 'Reviews tracked per doctor and branch', 'Followers get health-camp updates on Facebook'],
+        reviews: [['Ramesh K.', 5, 'The doctor explained everything patiently. Very little waiting.', '2 days ago'], ['Sunita P.', 5, 'Clean clinic and friendly staff. Reports were on time.', '5 days ago'], ['Abdul H.', 4, 'Good treatment. The pharmacy queue was a little long.', '2 weeks ago'], ['Neelam V.', 5, 'The child specialist was so gentle with my son.', '3 weeks ago'], ['Prakash S.', 5, 'Booked on WhatsApp and was seen on time.', '1 month ago']],
+        stand: { en: 'Happy with your visit? Help other patients find us on Google.', hi: 'विज़िट से संतुष्ट? Google पर रिव्यू देकर दूसरे मरीज़ों की मदद करें।', or: 'ଆପଣଙ୍କ ଭିଜିଟ୍‌ରେ ସନ୍ତୁଷ୍ଟ? Google ରେ ଅନ୍ୟ ରୋଗୀଙ୍କୁ ସାହାଯ୍ୟ କରନ୍ତୁ।' },
+        ticker: ['Reception QR scanned', 'New 5★ review: “Explained everything”', 'Facebook page liked by a patient', 'WhatsApp review link sent after visit', 'New 5★ review: “Seen on time”', 'Weekly report ready'],
+        faqs: [['Is any patient information collected?', 'No. Picreview only opens your Google review page. Patients write their own review, and no medical details are collected.'], ['Can each doctor have a QR?', 'Yes. Each doctor or branch can have its own QR so you can see where reviews come from.'], ['Can we send the link after a teleconsultation?', 'Yes. Send the review link on WhatsApp after any visit, in person or online.'], ['Which languages are supported?', 'All 22 official Indian languages plus English, and Revo replies in the customer’s language.']] },
+      retail: { name: 'Retail stores', lower: 'retail stores', single: 'store', role: 'SHOP ASSISTANT', outfit: 'retail', biz: 'Laxmi Saree Emporium', city: 'Cuttack', rating: '4.8', href: 'Industry-Retail.dc.html',
+        h1: 'Turn happy shoppers into Google reviews and Instagram followers.',
+        sub: 'A QR stand at the billing counter and a tap card on every bag. Shoppers rate you in seconds, then follow you for new arrivals and festive sales.',
+        follow: 'Follow us on Instagram for new arrivals',
+        pains: [['Shoppers compare stores on Maps', 'Before visiting, people check which nearby store has the best rating.'], ['Festive rush, few reviews', 'Your busiest days bring the most happy customers, and the fewest reviews.'], ['New arrivals go unseen', 'Without followers, new stock and sales reach only walk-ins.']],
+        before: ['Billing staff too busy to ask', 'Customers forget by the time they get home', 'No idea which counter brings reviews', 'Sale announcements only on banners'],
+        after: ['A counter stand asks while they pay', 'One tap opens your Google review box', 'Scans tracked per counter and branch', 'Shoppers follow you for new arrivals'],
+        reviews: [['Lipsa M.', 5, 'Lovely range of sarees at fair prices. Billing was quick.', '1 day ago'], ['Suresh B.', 5, 'Helpful staff showed me many options patiently.', '4 days ago'], ['Tanvi G.', 4, 'Good collection. The store gets crowded on weekends.', '1 week ago'], ['Anil J.', 5, 'Bought wedding sarees here. Great quality.', '2 weeks ago'], ['Reema D.', 5, 'Found a beautiful Sambalpuri saree. Will visit again.', '1 month ago']],
+        stand: { en: 'Found what you needed? Rate us on Google.', hi: 'जो चाहिए था, मिला? Google पर रेटिंग दें।', or: 'ଯାହା ଦରକାର ଥିଲା ମିଳିଲା? Google ରେ ରେଟିଂ ଦିଅନ୍ତୁ।' },
+        ticker: ['Counter 1 QR scanned', 'New 5★ review: “Great collection”', '@lipsa.m followed on Instagram', 'Tap card on a shopping bag used', 'New 5★ review: “Patient staff”', 'WhatsApp alert sent to owner'],
+        faqs: [['Can I print the QR on bills and bags?', 'Yes. Download your QR in print size for bills, bags, tags and counter stands.'], ['Will it work for multiple branches?', 'Yes. Each branch gets its own review link and report, managed from one login.'], ['Can I reward customers for reviews?', 'No. Google does not allow that. Share offers with your Instagram followers instead.'], ['Which languages can the stand show?', 'All 22 official Indian languages plus English.']] },
+      gyms: { name: 'Gyms', lower: 'gyms', single: 'gym', role: 'TRAINER', outfit: 'gym', biz: 'Iron Pulse Gym', city: 'Delhi', rating: '4.8', href: 'Industry-Gyms.dc.html',
+        h1: 'Get more Google reviews from members who love your gym.',
+        sub: 'A QR stand at the front desk and a WhatsApp link after milestones. Members rate you, post on Google and follow you on Instagram for workout tips.',
+        follow: 'Follow us on Instagram for workout tips',
+        pains: [['People join the gym with the best stars', 'New members compare nearby gyms by rating and recent reviews.'], ['Loyal members never review', 'Regulars love your trainers, but nobody asks them at the right moment.'], ['Your content reaches too few', 'Workout tips and challenges get little reach without local followers.']],
+        before: ['The front desk forgets to ask', 'Members say “later” and never review', 'No view of which trainer earns reviews', 'Challenges promoted only on posters'],
+        after: ['A front-desk stand asks every member', 'Milestone messages on WhatsApp ask at the right time', 'Reviews tracked per trainer', 'Members follow you for tips and challenges'],
+        reviews: [['Karan S.', 5, 'Trainers actually track your progress. Clean machines, great energy.', '2 days ago'], ['Pooja A.', 5, 'Lost 6 kg in 3 months with Coach Vikram. Thank you!', '1 week ago'], ['Imran Q.', 4, 'Good equipment. The evening rush is heavy.', '2 weeks ago'], ['Neha J.', 5, 'The women’s batch timing is perfect for me.', '3 weeks ago'], ['Rohan T.', 5, 'Best gym in the area for strength training.', '1 month ago']],
+        stand: { en: 'Crushing your goals? Leave us a review.', hi: 'गोल्स पूरे हो रहे हैं? Google पर हमें रिव्यू दें।', or: 'ଲକ୍ଷ୍ୟ ପୂରଣ ହେଉଛି? ଆମକୁ ରିଭ୍ୟୁ ଦିଅନ୍ତୁ।' },
+        ticker: ['Front desk QR scanned', 'New 5★ review: “Great trainers”', '@karan.lifts followed on Instagram', 'Milestone WhatsApp sent', 'New 5★ review: “Clean machines”', 'Weekly report ready'],
+        faqs: [['When is the best time to ask members?', 'Right after a milestone, like a month completed or a personal best. Picreview can send the WhatsApp link at those moments.'], ['Can each trainer have a QR?', 'Yes, and a leaderboard shows which trainers get the most reviews.'], ['Can I give free sessions for reviews?', 'No. Google does not allow rewards. Run challenges for your Instagram followers instead.'], ['Which languages are supported?', 'All 22 official Indian languages plus English, and Revo replies in the customer’s language.']] },
+      hotels: { name: 'Hotels', lower: 'hotels', single: 'hotel', role: 'CONCIERGE', outfit: 'hotel', biz: 'Sea Breeze Inn', city: 'Puri', rating: '4.7', href: 'Industry-Hotels.dc.html',
+        h1: 'Fill more rooms with fresh 5-star Google reviews.',
+        sub: 'A QR card in every room and a WhatsApp link at checkout. Happy guests review your stay on Google and like your page for seasonal deals.',
+        follow: 'Like our Facebook page for seasonal deals',
+        pains: [['Travellers book by recent reviews', 'Guests compare hotels by rating and how recent the reviews are.'], ['Checkout is rushed', 'Guests leave in a hurry, and the review request is forgotten.'], ['Past guests never hear from you', 'Without followers, festival and season offers do not reach past guests.']],
+        before: ['The front desk asks only sometimes', 'Guests promise to review after the trip', 'No idea which room type gets praise', 'Offers shared only with travel agents'],
+        after: ['A QR card in every room asks politely', 'A WhatsApp link at checkout reaches every guest', 'Reviews tracked per property and room type', 'Guests like your page for seasonal deals'],
+        reviews: [['Ayesha K.', 5, 'Sea-facing room, warm staff and a superb breakfast. Will return!', '3 days ago'], ['Vikram P.', 5, 'Walking distance to the temple. Very clean rooms.', '1 week ago'], ['Shalini R.', 4, 'Great location. Wi-Fi was a little slow.', '2 weeks ago'], ['Debasis M.', 5, 'Helpful staff arranged our darshan and taxi.', '3 weeks ago'], ['Joseph L.', 5, 'Perfect family stay during the holidays.', '1 month ago']],
+        stand: { en: 'Enjoyed your stay? Share it on Google.', hi: 'ठहरना अच्छा लगा? Google पर बताइए।', or: 'ରହଣି ଭଲ ଲାଗିଲା? Google ରେ ଜଣାନ୍ତୁ।' },
+        ticker: ['Room 204 QR scanned', 'New 5★ review: “Superb breakfast”', 'Facebook page liked by a guest', 'Checkout WhatsApp link sent', 'New 5★ review: “Very clean rooms”', 'WhatsApp alert sent to manager'],
+        faqs: [['Can we send the link after checkout?', 'Yes. A WhatsApp message with the review link can go out when the guest checks out.'], ['Does it work for homestays and resorts?', 'Yes. Hotels, resorts, homestays and guest houses can all use it.'], ['Can we offer a discount for reviews?', 'No. Google does not allow rewards for reviews. Share seasonal offers with followers instead.'], ['Which languages are supported?', 'All 22 official Indian languages plus English, and Revo replies in the customer’s language.']] },
+      others: { name: 'Other businesses', lower: 'local businesses', single: 'business', role: 'ASSISTANT', outfit: 'suit', biz: 'Your business', city: 'Anywhere in India', rating: '4.8', href: 'Industry-Others.dc.html',
+        h1: 'Any business people find on Google can grow with Picreview.',
+        sub: 'Coaching centres, car service, pet clinics, travel agents, bakeries, opticians: if customers search for you on Google, Revo can help you collect reviews and followers.',
+        follow: 'Follow us on Instagram for offers and news',
+        pains: [['Customers check stars first', 'Whatever you sell, people compare ratings on Google before they call or visit.'], ['Happy customers forget to review', 'Good experiences go unwritten unless someone makes it easy.'], ['Social pages grow slowly', 'Customers rarely find your Instagram or Facebook on their own.']],
+        before: ['Asking for reviews depends on staff memory', 'Customers cannot find your listing', 'No numbers on what is working', 'Followers come only from paid ads'],
+        after: ['A QR stand or tap card asks every customer', 'One tap opens your Google review box', 'Scans, reviews and followers in one report', 'Every reviewer is invited to follow you'],
+        reviews: [['Arjun M.', 5, 'Car service was done on time and explained clearly.', '2 days ago'], ['Sana F.', 5, 'Our dog was treated with so much care. Thank you!', '1 week ago'], ['Rahul V.', 5, 'Best maths coaching centre in the city.', '2 weeks ago'], ['Meera L.', 4, 'Fresh cakes and friendly staff. Slightly pricey.', '3 weeks ago'], ['Tarun B.', 5, 'Our travel agent sorted the whole trip in one call.', '1 month ago']],
+        stand: { en: 'Happy with us? Rate us on Google in 10 seconds.', hi: 'हमसे खुश हैं? 10 सेकंड में Google पर रेटिंग दें।', or: 'ଆମ ସହ ଖୁସି? 10 ସେକେଣ୍ଡରେ Google ରେ ରେଟିଂ ଦିଅନ୍ତୁ।' },
+        ticker: ['Counter QR scanned', 'New 5★ review: “Explained clearly”', '@sana.pets followed on Instagram', 'NFC card tapped', 'New 5★ review: “Best coaching centre”', 'Weekly report ready'],
+        faqs: [['My business type is not listed. Can I still use it?', 'Yes. If your business has a Google Business Profile, Picreview can help you collect reviews and followers.'], ['Do I need a shop or counter?', 'No. You can send the review link on WhatsApp or SMS after any service.'], ['Can I reward customers for reviews?', 'No. Google does not allow rewards for reviews. Share offers with your followers instead.'], ['Which languages are supported?', 'All 22 official Indian languages plus English, and Revo replies in the customer’s language.']] }
+    };
+  }
+  renderVals() {
+    const all = this.data();
+    const key = all[this.props.industry] ? this.props.industry : 'restaurants';
+    const d = Object.assign({}, all[key], { bizInitial: all[key].biz.charAt(0) });
+    const pains = d.pains.map((p, i) => ({ n: i + 1, t: p[0], d: p[1] }));
+    const reviews = d.reviews.map((r, i) => ({ name: r[0], initial: r[0].charAt(0), stars: '★'.repeat(r[1]), empty: '★'.repeat(5 - r[1]), text: r[2], when: r[3], followed: i % 2 === 0 }));
+    const stands = [{ lang: 'ENGLISH', text: d.stand.en }, { lang: 'हिंदी · HINDI', text: d.stand.hi }, { lang: 'ଓଡ଼ିଆ · ODIA', text: d.stand.or }];
+    const tick = d.ticker.concat(d.ticker);
+    const bars = [['5', '78%'], ['4', '15%'], ['3', '4%'], ['2', '2%'], ['1', '1%']].map((b) => ({ s: b[0], w: b[1] }));
+    const faqs = d.faqs.map((f, i) => {
+      const open = this.state.open === i;
+      return { q: f[0], a: f[1], open: open, expanded: open ? 'true' : 'false', sign: open ? '−' : '+', toggle: () => this.setState({ open: open ? -1 : i }) };
+    });
+    const others = Object.keys(all).filter((k) => k !== key).map((k) => ({ name: all[k].name, href: all[k].href }));
+    const { cust, ask, post } = this.state;
+    const monthly = Math.round(cust * 26 * (ask / 100) * (post / 100));
+    return {
+      d, pains, reviews, stands, tick, bars, faqs, others, cust, ask, post, monthly, yearly: monthly * 12,
+      onCust: (e) => this.setState({ cust: +e.target.value }),
+      onAsk: (e) => this.setState({ ask: +e.target.value }),
+      onPost: (e) => this.setState({ post: +e.target.value })
+    };
+  }
+}
+</script>
+</body>
+</html>

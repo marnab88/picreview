@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Picreview — Grow your Google stars with Revo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Noto+Sans+Oriya:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#B4441D}a:hover{color:#8F3414}
+@keyframes prInA{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes prInB{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes prBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes prPulse{0%,100%{box-shadow:0 0 0 0 rgba(240,161,58,0.55)}50%{box-shadow:0 0 0 8px rgba(240,161,58,0)}}
+.pr-a{animation:prInA .6s ease both}.pr-b{animation:prInB .6s ease both}
+@keyframes prFillA{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes prFillB{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.pr-fa{animation:prFillA 4.5s linear both}.pr-fb{animation:prFillB 4.5s linear both}.pr-fstop{transform:scaleX(1);opacity:.35}
+.pr-bob{animation:prBob 4s ease-in-out infinite}.pr-pulse{animation:prPulse 2s ease-in-out infinite}
+.faq-side{position:sticky;top:6rem}
+.pr-burger{display:none !important}.pr-panel{display:none}
+.pr-nl:hover{background:#EEF4EF}
+@media (max-width: 1240px){.pr-links,.pr-login{display:none !important}.pr-burger{display:inline-flex !important}.pr-panel{display:block}}
+@media (max-width: 640px){.pr-demo,.pr-start{display:none !important}.pr-lname{display:none}}@media (max-width: 900px){.faq-side{position:static}}
+@media (prefers-reduced-motion: reduce){.pr-fa,.pr-fb,.pr-a,.pr-b,.pr-bob,.pr-pulse{animation:none}}
+</style>
+</helmet>
+<div lang="{{code}}" style="font-family: Inter, 'Noto Sans Devanagari', 'Noto Sans Oriya', sans-serif; color: #18211F; background: #FFFFFF; font-size: clamp(15px, 0.3vw + 12px, 20px); line-height: 1.6; overflow-x: hidden">
+
+<div style="background: #18211F; color: #E9E6FF; text-align: center; padding: 0.55rem 1.25rem; font-size: 0.85em"><span style="color: #F0A13A; font-weight: 700">●</span> {{t.announce}} <a href="#pricing" style="color: #F5B46A; font-weight: 600">→</a></div>
+
+<header style="position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid #D5E1D8">
+<nav aria-label="Main" style="position: relative; max-width: 90rem; margin: 0 auto; padding: 0.65rem clamp(1rem, 3vw, 2.5rem); display: flex; flex-wrap: nowrap; align-items: center; gap: 0.75rem">
+<a href="#top" aria-label="Picreview home" style="flex: none; display: flex; align-items: center; gap: 0.55rem; text-decoration: none">
+<svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0F6B66"></rect><path d="M22 50 V16 H35 a11 11 0 0 1 0 22 H22" fill="none" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M34 20.8 L35.53 24.9 L39.9 25.08 L36.47 27.8 L37.64 32.02 L34 29.6 L30.36 32.02 L31.53 27.8 L28.1 25.08 L32.47 24.9 Z" fill="#F0A13A"></path><circle cx="47" cy="48" r="5.5" fill="#B4441D" stroke="#FFFFFF" stroke-width="2"></circle></svg>
+<span style="font-family: Fraunces, serif; font-weight: 700; font-size: 1.35em; letter-spacing: -0.03em; color: #18211F">Pic<span style="color: #0F6B66">review</span></span>
+</a>
+<div class="pr-links" style="flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; gap: 0.1rem; font-size: 0.93em">
+<a class="pr-nl" href="#how" style="color: #18211F; text-decoration: none; white-space: nowrap; padding: 0.5rem 0.75rem; border-radius: 999px; font-weight: 500">{{t.navHow}}</a><a class="pr-nl" href="#features" style="color: #18211F; text-decoration: none; white-space: nowrap; padding: 0.5rem 0.75rem; border-radius: 999px; font-weight: 500">{{t.navFeat}}</a><a class="pr-nl" href="#industries" style="color: #18211F; text-decoration: none; white-space: nowrap; padding: 0.5rem 0.75rem; border-radius: 999px; font-weight: 500">{{t.navInd}}</a><a class="pr-nl" href="#pricing" style="color: #18211F; text-decoration: none; white-space: nowrap; padding: 0.5rem 0.75rem; border-radius: 999px; font-weight: 500">{{t.navPrice}}</a><a class="pr-nl" href="#faq" style="color: #18211F; text-decoration: none; white-space: nowrap; padding: 0.5rem 0.75rem; border-radius: 999px; font-weight: 500">{{t.navFaq}}</a>
+</div>
+<div style="flex: none; margin-left: auto; display: flex; flex-wrap: nowrap; align-items: center; gap: 0.5rem">
+<div style="position: relative">
+<button type="button" aria-haspopup="listbox" aria-expanded="{{langExpanded}}" aria-label="Language: {{curLang}}" onClick="{{toggleLang}}" style="display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; border: 1px solid #D5E1D8; background: #FFFFFF; color: #18211F; font: inherit; font-size: 0.88em; font-weight: 600; padding: 0.45rem 0.8rem; border-radius: 999px; min-height: 42px; cursor: pointer">
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0F6B66" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"></path></svg><span class="pr-lname">{{curLang}}</span><span aria-hidden="true" style="font-size: 0.7em; color: #6E807A">▼</span>
+</button>
+<sc-if value="{{langOpen}}" hint-placeholder-val="{{false}}">
+<div role="listbox" aria-label="Language" style="position: absolute; right: 0; top: calc(100% + 0.45rem); z-index: 60; min-width: 12rem; background: #FFFFFF; border: 1px solid #D5E1D8; border-radius: 1rem; padding: 0.35rem; box-shadow: 0 18px 40px rgba(14,59,58,0.16)">
+<sc-for list="{{langs}}" as="l" hint-placeholder-count="3"><button type="button" role="option" aria-selected="{{l.sel}}" onClick="{{l.pick}}" style="display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1rem; border: 0; background: {{l.bg}}; color: #18211F; font: inherit; font-size: 0.92em; font-weight: {{l.fw}}; padding: 0.6rem 0.8rem; border-radius: 0.7rem; min-height: 44px; cursor: pointer; text-align: left"><span>{{l.label}}</span><span style="font-size: 0.78em; color: #6E807A">{{l.mark}}</span></button></sc-for>
+</div>
+</sc-if>
+</div>
+<a class="pr-demo" href="Simulator.dc.html" style="background: #F0A13A; color: #18211F; text-decoration: none; font-weight: 700; font-size: 0.92em; white-space: nowrap; padding: 0.55rem 1rem; border-radius: 999px; min-height: 42px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 0.35rem"><span aria-hidden="true" style="font-size: 0.75em">▶</span>{{t.navDemo}}</a>
+<a class="pr-login" href="#login" style="color: #18211F; text-decoration: none; font-weight: 600; font-size: 0.92em; white-space: nowrap; padding: 0.5rem 0.4rem">{{t.login}}</a>
+<a class="pr-start" href="#start" style="background: #B4441D; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 0.92em; white-space: nowrap; padding: 0.6rem 1.1rem; border-radius: 999px; min-height: 42px; box-sizing: border-box; display: inline-flex; align-items: center">{{t.start}}</a>
+<button type="button" class="pr-burger" aria-label="Menu" aria-expanded="{{menuExpanded}}" onClick="{{toggleMenu}}" style="align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid #D5E1D8; background: #FFFFFF; border-radius: 0.8rem; cursor: pointer; color: #18211F; font-size: 1.2em">{{burgerIcon}}</button>
+</div>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}">
+<div class="pr-panel" style="position: absolute; left: 0; right: 0; top: 100%; background: #FFFFFF; border-bottom: 1px solid #D5E1D8; box-shadow: 0 20px 40px rgba(14,59,58,0.12); padding: 0.5rem clamp(1rem, 3vw, 2.5rem) 1.1rem">
+<div style="display: flex; flex-direction: column">
+<a href="#how" onClick="{{closeMenu}}" style="color: #18211F; text-decoration: none; padding: 0.85rem 0.5rem; border-bottom: 1px solid #EEF4EF; font-weight: 600">{{t.navHow}}</a><a href="#features" onClick="{{closeMenu}}" style="color: #18211F; text-decoration: none; padding: 0.85rem 0.5rem; border-bottom: 1px solid #EEF4EF; font-weight: 600">{{t.navFeat}}</a><a href="#industries" onClick="{{closeMenu}}" style="color: #18211F; text-decoration: none; padding: 0.85rem 0.5rem; border-bottom: 1px solid #EEF4EF; font-weight: 600">{{t.navInd}}</a><a href="#pricing" onClick="{{closeMenu}}" style="color: #18211F; text-decoration: none; padding: 0.85rem 0.5rem; border-bottom: 1px solid #EEF4EF; font-weight: 600">{{t.navPrice}}</a><a href="#faq" onClick="{{closeMenu}}" style="color: #18211F; text-decoration: none; padding: 0.85rem 0.5rem; border-bottom: 1px solid #EEF4EF; font-weight: 600">{{t.navFaq}}</a>
+<a href="#login" onClick="{{closeMenu}}" style="color: #18211F; text-decoration: none; padding: 0.85rem 0.5rem; font-weight: 600">{{t.login}}</a>
+</div>
+<div style="display: flex; gap: 0.6rem; margin-top: 0.6rem; flex-wrap: wrap">
+<a href="Simulator.dc.html" style="flex: 1 1 10rem; text-align: center; background: #F0A13A; color: #18211F; text-decoration: none; font-weight: 700; padding: 0.8rem 1rem; border-radius: 999px">▶ {{t.navDemo}}</a>
+<a href="#start" style="flex: 1 1 10rem; text-align: center; background: #B4441D; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 0.8rem 1rem; border-radius: 999px">{{t.start}}</a>
+</div>
+</div>
+</sc-if>
+</nav>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section aria-labelledby="hero-h" style="position: relative; background: linear-gradient(180deg, #CFE6DF 0%, #E6F0EA 48%, #F3F6F1 100%); padding: clamp(2rem, 4vw, 3.5rem) clamp(1.25rem, 3.5vw, 4rem) 0; overflow: hidden">
+<svg aria-hidden="true" viewBox="0 0 2400 180" preserveAspectRatio="xMidYMax slice" style="position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(6rem, 9vw, 9.5rem); display: block"><path d="M0 166 V94.5 Q0 55.5 14.7 36 Q29.4 55.5 29.4 94.5 V166 Z" fill="#CFE2DA"></path><ellipse cx="14.7" cy="33" rx="6.5" ry="4" fill="#CFE2DA"></ellipse><rect x="13.2" y="18" width="3" height="14" fill="#CFE2DA"></rect><rect x="69" y="48" width="44" height="118" fill="#CFE2DA"></rect><path d="M116 166 V118.15 Q116 92.05 139.1 79 Q162.2 92.05 162.2 118.15 V166 Z" fill="#CFE2DA"></path><ellipse cx="139.1" cy="76" rx="10.2" ry="4" fill="#CFE2DA"></ellipse><rect x="137.6" y="61" width="3" height="14" fill="#CFE2DA"></rect><rect x="222" y="112" width="53" height="54" fill="#CFE2DA"></rect><rect x="277" y="134.1" width="66" height="31.900000000000002" fill="#CFE2DA"></rect><path d="M273 134.1 Q310.0 93.5 347 134.1 Z" fill="#CFE2DA"></path><rect x="350" y="62" width="75" height="104" fill="#CFE2DA"></rect><rect x="426" y="88" width="47" height="78" fill="#CFE2DA"></rect><rect x="493" y="66" width="43" height="100" fill="#CFE2DA"></rect><rect x="537" y="99" width="42" height="67" fill="#CFE2DA"></rect><rect x="588" y="100.55" width="49" height="65.45" fill="#CFE2DA"></rect><path d="M584 100.55 Q612.5 17.25 641 100.55 Z" fill="#CFE2DA"></path><rect x="640" y="93" width="59" height="73" fill="#CFE2DA"></rect><rect x="702" y="92" width="76" height="74" fill="#CFE2DA"></rect><rect x="789" y="108" width="75" height="58" fill="#CFE2DA"></rect><rect x="882" y="90" width="79" height="76" fill="#CFE2DA"></rect><rect x="976" y="76" width="67" height="90" fill="#CFE2DA"></rect><rect x="1057" y="70" width="69" height="96" fill="#CFE2DA"></rect><rect x="1135" y="93" width="90" height="73" fill="#CFE2DA"></rect><rect x="1247" y="78" width="45" height="88" fill="#CFE2DA"></rect><rect x="1308" y="107.15" width="61" height="58.85" fill="#CFE2DA"></rect><path d="M1304 107.15 Q1338.5 32.25 1373 107.15 Z" fill="#CFE2DA"></path><rect x="1378" y="101" width="44" height="65" fill="#CFE2DA"></rect><rect x="1438" y="114.85" width="50" height="51.150000000000006" fill="#CFE2DA"></rect><path d="M1434 114.85 Q1463.0 49.75 1492 114.85 Z" fill="#CFE2DA"></path><rect x="1492" y="135.75" width="66" height="30.250000000000004" fill="#CFE2DA"></rect><path d="M1488 135.75 Q1525.0 97.25 1562 135.75 Z" fill="#CFE2DA"></path><rect x="1588" y="76" width="88" height="90" fill="#CFE2DA"></rect><path d="M1686 166 V87.35 Q1686 44.45 1709.4 23 Q1732.8 44.45 1732.8 87.35 V166 Z" fill="#CFE2DA"></path><ellipse cx="1709.4" cy="20" rx="10.3" ry="4" fill="#CFE2DA"></ellipse><rect x="1707.9" y="5" width="3" height="14" fill="#CFE2DA"></rect><rect x="1782" y="132.45" width="44" height="33.550000000000004" fill="#CFE2DA"></rect><path d="M1778 132.45 Q1804.0 89.75 1830 132.45 Z" fill="#CFE2DA"></path><path d="M1856 166 V117.6 Q1856 91.2 1877.0 78 Q1898.0 91.2 1898.0 117.6 V166 Z" fill="#CFE2DA"></path><ellipse cx="1877.0" cy="75" rx="9.2" ry="4" fill="#CFE2DA"></ellipse><rect x="1875.5" y="60" width="3" height="14" fill="#CFE2DA"></rect><path d="M1927 166 V90.64999999999999 Q1927 49.55 1951.3 29 Q1975.6 49.55 1975.6 90.64999999999999 V166 Z" fill="#CFE2DA"></path><ellipse cx="1951.3" cy="26" rx="10.7" ry="4" fill="#CFE2DA"></ellipse><rect x="1949.8" y="11" width="3" height="14" fill="#CFE2DA"></rect><rect x="2017" y="114.3" width="82" height="51.7" fill="#CFE2DA"></rect><path d="M2013 114.3 Q2058.0 48.5 2103 114.3 Z" fill="#CFE2DA"></path><rect x="2099" y="126.94999999999999" width="62" height="39.050000000000004" fill="#CFE2DA"></rect><path d="M2095 126.94999999999999 Q2130.0 77.25 2165 126.94999999999999 Z" fill="#CFE2DA"></path><rect x="2180" y="109" width="71" height="57" fill="#CFE2DA"></rect><path d="M2257 166 V104.94999999999999 Q2257 71.65 2271.4 55 Q2285.8 71.65 2285.8 104.94999999999999 V166 Z" fill="#CFE2DA"></path><ellipse cx="2271.4" cy="52" rx="6.3" ry="4" fill="#CFE2DA"></ellipse><rect x="2269.9" y="37" width="3" height="14" fill="#CFE2DA"></rect><rect x="2317" y="133.0" width="71" height="33.0" fill="#CFE2DA"></rect><path d="M2313 133.0 Q2352.5 91.0 2392 133.0 Z" fill="#CFE2DA"></path><rect x="2393" y="100.0" width="65" height="66.0" fill="#CFE2DA"></rect><path d="M2389 100.0 Q2425.5 16.0 2462 100.0 Z" fill="#CFE2DA"></path><path d="M10 166 V97.25 Q10 59.75 33.5 41 Q57 59.75 57 97.25 V166 Z" fill="#9FBDB1"></path><ellipse cx="33.5" cy="38" rx="10.3" ry="4" fill="#9FBDB1"></ellipse><rect x="32.0" y="23" width="3" height="14" fill="#9FBDB1"></rect><rect x="88" y="83" width="58" height="83" fill="#B3CCC2"></rect><rect x="118" y="93" width="5" height="7" fill="#C9DDD5"></rect><rect x="130" y="93" width="5" height="7" fill="#C9DDD5"></rect><rect x="94" y="109" width="5" height="7" fill="#C9DDD5"></rect><rect x="106" y="109" width="5" height="7" fill="#C9DDD5"></rect><rect x="118" y="109" width="5" height="7" fill="#C9DDD5"></rect><rect x="130" y="109" width="5" height="7" fill="#C9DDD5"></rect><rect x="94" y="125" width="5" height="7" fill="#C9DDD5"></rect><rect x="106" y="125" width="5" height="7" fill="#C9DDD5"></rect><rect x="118" y="125" width="5" height="7" fill="#C9DDD5"></rect><rect x="130" y="125" width="5" height="7" fill="#C9DDD5"></rect><rect x="94" y="141" width="5" height="7" fill="#C9DDD5"></rect><rect x="130" y="141" width="5" height="7" fill="#C9DDD5"></rect><rect x="199" y="77" width="65" height="89" fill="#B3CCC2"></rect><rect x="229" y="87" width="5" height="7" fill="#C9DDD5"></rect><rect x="241" y="87" width="5" height="7" fill="#C9DDD5"></rect><rect x="253" y="87" width="5" height="7" fill="#C9DDD5"></rect><rect x="205" y="103" width="5" height="7" fill="#C9DDD5"></rect><rect x="217" y="103" width="5" height="7" fill="#C9DDD5"></rect><rect x="229" y="103" width="5" height="7" fill="#C9DDD5"></rect><rect x="253" y="103" width="5" height="7" fill="#C9DDD5"></rect><rect x="205" y="119" width="5" height="7" fill="#C9DDD5"></rect><rect x="229" y="119" width="5" height="7" fill="#C9DDD5"></rect><rect x="241" y="119" width="5" height="7" fill="#C9DDD5"></rect><rect x="253" y="119" width="5" height="7" fill="#C9DDD5"></rect><rect x="229" y="135" width="5" height="7" fill="#C9DDD5"></rect><rect x="241" y="135" width="5" height="7" fill="#C9DDD5"></rect><rect x="253" y="135" width="5" height="7" fill="#C9DDD5"></rect><rect x="241" y="151" width="5" height="7" fill="#C9DDD5"></rect><rect x="253" y="151" width="5" height="7" fill="#C9DDD5"></rect><rect x="328" y="132.4" width="4" height="33.6" fill="#7A9C8F"></rect><circle cx="330" cy="130.3" r="21" fill="#8FB4A6"></circle><circle cx="317.4" cy="138.7" r="14.7" fill="#8FB4A6"></circle><circle cx="342.6" cy="138.7" r="14.7" fill="#8FB4A6"></circle><path d="M405 166 Q411 135.0 407 104" stroke="#8FB4A6" stroke-width="4" fill="none"></path><path d="M407 104 q-22 -4 -30 10 M407 104 q22 -4 30 10 M407 104 q-10 -16 -26 -14 M407 104 q12 -16 26 -12" stroke="#8FB4A6" stroke-width="5" stroke-linecap="round" fill="none"></path><rect x="448" y="79" width="57" height="87" fill="#B3CCC2"></rect><rect x="454" y="89" width="5" height="7" fill="#C9DDD5"></rect><rect x="478" y="89" width="5" height="7" fill="#C9DDD5"></rect><rect x="490" y="89" width="5" height="7" fill="#C9DDD5"></rect><rect x="466" y="105" width="5" height="7" fill="#C9DDD5"></rect><rect x="478" y="105" width="5" height="7" fill="#C9DDD5"></rect><rect x="490" y="105" width="5" height="7" fill="#C9DDD5"></rect><rect x="454" y="121" width="5" height="7" fill="#C9DDD5"></rect><rect x="466" y="121" width="5" height="7" fill="#C9DDD5"></rect><rect x="466" y="137" width="5" height="7" fill="#C9DDD5"></rect><rect x="478" y="137" width="5" height="7" fill="#C9DDD5"></rect><rect x="490" y="137" width="5" height="7" fill="#C9DDD5"></rect><rect x="533" y="134.65" width="60" height="31.35" fill="#B3CCC2"></rect><path d="M529 134.65 Q563.0 94.75 597 134.65 Z" fill="#B3CCC2"></path><rect x="661" y="138.8" width="4" height="27.200000000000003" fill="#7A9C8F"></rect><circle cx="663" cy="137.1" r="17" fill="#8FB4A6"></circle><circle cx="652.8" cy="143.9" r="11.899999999999999" fill="#8FB4A6"></circle><circle cx="673.2" cy="143.9" r="11.899999999999999" fill="#8FB4A6"></circle><rect x="734" y="138.8" width="4" height="27.200000000000003" fill="#7A9C8F"></rect><circle cx="736" cy="137.1" r="17" fill="#8FB4A6"></circle><circle cx="725.8" cy="143.9" r="11.899999999999999" fill="#8FB4A6"></circle><circle cx="746.2" cy="143.9" r="11.899999999999999" fill="#8FB4A6"></circle><rect x="817" y="135.6" width="4" height="30.400000000000002" fill="#7A9C8F"></rect><circle cx="819" cy="133.7" r="19" fill="#8FB4A6"></circle><circle cx="807.6" cy="141.3" r="13.299999999999999" fill="#8FB4A6"></circle><circle cx="830.4" cy="141.3" r="13.299999999999999" fill="#8FB4A6"></circle><rect x="898" y="76" width="37" height="90" fill="#B3CCC2"></rect><rect x="904" y="86" width="5" height="7" fill="#C9DDD5"></rect><rect x="916" y="86" width="5" height="7" fill="#C9DDD5"></rect><rect x="904" y="118" width="5" height="7" fill="#C9DDD5"></rect><rect x="904" y="150" width="5" height="7" fill="#C9DDD5"></rect><rect x="916" y="150" width="5" height="7" fill="#C9DDD5"></rect><rect x="978" y="138.8" width="4" height="27.200000000000003" fill="#7A9C8F"></rect><circle cx="980" cy="137.1" r="17" fill="#8FB4A6"></circle><circle cx="969.8" cy="143.9" r="11.899999999999999" fill="#8FB4A6"></circle><circle cx="990.2" cy="143.9" r="11.899999999999999" fill="#8FB4A6"></circle><rect x="1051" y="132.4" width="4" height="33.6" fill="#7A9C8F"></rect><circle cx="1053" cy="130.3" r="21" fill="#8FB4A6"></circle><circle cx="1040.4" cy="138.7" r="14.7" fill="#8FB4A6"></circle><circle cx="1065.6" cy="138.7" r="14.7" fill="#8FB4A6"></circle><rect x="1127" y="85" width="66" height="81" fill="#B3CCC2"></rect><rect x="1133" y="95" width="5" height="7" fill="#C9DDD5"></rect><rect x="1169" y="95" width="5" height="7" fill="#C9DDD5"></rect><rect x="1181" y="95" width="5" height="7" fill="#C9DDD5"></rect><rect x="1145" y="111" width="5" height="7" fill="#C9DDD5"></rect><rect x="1169" y="111" width="5" height="7" fill="#C9DDD5"></rect><rect x="1133" y="127" width="5" height="7" fill="#C9DDD5"></rect><rect x="1169" y="127" width="5" height="7" fill="#C9DDD5"></rect><rect x="1133" y="143" width="5" height="7" fill="#C9DDD5"></rect><rect x="1145" y="143" width="5" height="7" fill="#C9DDD5"></rect><rect x="1169" y="143" width="5" height="7" fill="#C9DDD5"></rect><rect x="1181" y="143" width="5" height="7" fill="#C9DDD5"></rect><path d="M1236 166 V104.39999999999999 Q1236 70.8 1260.5 54 Q1285 70.8 1285 104.39999999999999 V166 Z" fill="#9FBDB1"></path><ellipse cx="1260.5" cy="51" rx="10.8" ry="4" fill="#9FBDB1"></ellipse><rect x="1259.0" y="36" width="3" height="14" fill="#9FBDB1"></rect><path d="M1308 166 V116.5 Q1308 89.5 1325.0 76 Q1342 89.5 1342 116.5 V166 Z" fill="#9FBDB1"></path><ellipse cx="1325.0" cy="73" rx="7.5" ry="4" fill="#9FBDB1"></ellipse><rect x="1323.5" y="58" width="3" height="14" fill="#9FBDB1"></rect><rect x="1402" y="79" width="69" height="87" fill="#B3CCC2"></rect><rect x="1420" y="89" width="5" height="7" fill="#C9DDD5"></rect><rect x="1456" y="89" width="5" height="7" fill="#C9DDD5"></rect><rect x="1408" y="105" width="5" height="7" fill="#C9DDD5"></rect><rect x="1420" y="105" width="5" height="7" fill="#C9DDD5"></rect><rect x="1432" y="105" width="5" height="7" fill="#C9DDD5"></rect><rect x="1444" y="105" width="5" height="7" fill="#C9DDD5"></rect><rect x="1456" y="105" width="5" height="7" fill="#C9DDD5"></rect><rect x="1408" y="121" width="5" height="7" fill="#C9DDD5"></rect><rect x="1420" y="121" width="5" height="7" fill="#C9DDD5"></rect><rect x="1444" y="121" width="5" height="7" fill="#C9DDD5"></rect><rect x="1456" y="121" width="5" height="7" fill="#C9DDD5"></rect><rect x="1408" y="137" width="5" height="7" fill="#C9DDD5"></rect><rect x="1432" y="137" width="5" height="7" fill="#C9DDD5"></rect><rect x="1456" y="137" width="5" height="7" fill="#C9DDD5"></rect><path d="M1519 166 V98.89999999999999 Q1519 62.3 1544.0 44 Q1569 62.3 1569 98.89999999999999 V166 Z" fill="#9FBDB1"></path><ellipse cx="1544.0" cy="41" rx="11.0" ry="4" fill="#9FBDB1"></ellipse><rect x="1542.5" y="26" width="3" height="14" fill="#9FBDB1"></rect><rect x="1598" y="140.4" width="4" height="25.6" fill="#7A9C8F"></rect><circle cx="1600" cy="138.8" r="16" fill="#8FB4A6"></circle><circle cx="1590.4" cy="145.2" r="11.2" fill="#8FB4A6"></circle><circle cx="1609.6" cy="145.2" r="11.2" fill="#8FB4A6"></circle><rect x="1668" y="115" width="45" height="51" fill="#B3CCC2"></rect><rect x="1674" y="125" width="5" height="7" fill="#C9DDD5"></rect><rect x="1698" y="125" width="5" height="7" fill="#C9DDD5"></rect><rect x="1674" y="141" width="5" height="7" fill="#C9DDD5"></rect><rect x="1698" y="141" width="5" height="7" fill="#C9DDD5"></rect><rect x="1757" y="111" width="39" height="55" fill="#B3CCC2"></rect><rect x="1763" y="121" width="5" height="7" fill="#C9DDD5"></rect><rect x="1775" y="121" width="5" height="7" fill="#C9DDD5"></rect><rect x="1787" y="121" width="5" height="7" fill="#C9DDD5"></rect><rect x="1763" y="137" width="5" height="7" fill="#C9DDD5"></rect><rect x="1775" y="137" width="5" height="7" fill="#C9DDD5"></rect><rect x="1831" y="135.6" width="4" height="30.400000000000002" fill="#7A9C8F"></rect><circle cx="1833" cy="133.7" r="19" fill="#8FB4A6"></circle><circle cx="1821.6" cy="141.3" r="13.299999999999999" fill="#8FB4A6"></circle><circle cx="1844.4" cy="141.3" r="13.299999999999999" fill="#8FB4A6"></circle><rect x="1921" y="137.2" width="4" height="28.8" fill="#7A9C8F"></rect><circle cx="1923" cy="135.4" r="18" fill="#8FB4A6"></circle><circle cx="1912.2" cy="142.6" r="12.6" fill="#8FB4A6"></circle><circle cx="1933.8" cy="142.6" r="12.6" fill="#8FB4A6"></circle><rect x="2003" y="130.8" width="4" height="35.2" fill="#7A9C8F"></rect><circle cx="2005" cy="128.6" r="22" fill="#8FB4A6"></circle><circle cx="1991.8" cy="137.4" r="15.399999999999999" fill="#8FB4A6"></circle><circle cx="2018.2" cy="137.4" r="15.399999999999999" fill="#8FB4A6"></circle><path d="M2066 166 Q2072 121.5 2068 77" stroke="#8FB4A6" stroke-width="4" fill="none"></path><path d="M2068 77 q-22 -4 -30 10 M2068 77 q22 -4 30 10 M2068 77 q-10 -16 -26 -14 M2068 77 q12 -16 26 -12" stroke="#8FB4A6" stroke-width="5" stroke-linecap="round" fill="none"></path><rect x="2154" y="132.4" width="4" height="33.6" fill="#7A9C8F"></rect><circle cx="2156" cy="130.3" r="21" fill="#8FB4A6"></circle><circle cx="2143.4" cy="138.7" r="14.7" fill="#8FB4A6"></circle><circle cx="2168.6" cy="138.7" r="14.7" fill="#8FB4A6"></circle><rect x="2199" y="101" width="43" height="65" fill="#B3CCC2"></rect><rect x="2205" y="111" width="5" height="7" fill="#C9DDD5"></rect><rect x="2217" y="111" width="5" height="7" fill="#C9DDD5"></rect><rect x="2229" y="111" width="5" height="7" fill="#C9DDD5"></rect><rect x="2205" y="127" width="5" height="7" fill="#C9DDD5"></rect><rect x="2217" y="143" width="5" height="7" fill="#C9DDD5"></rect><rect x="2298" y="134.1" width="44" height="31.900000000000002" fill="#B3CCC2"></rect><path d="M2294 134.1 Q2320.0 93.5 2346 134.1 Z" fill="#B3CCC2"></path><rect x="2379" y="138.8" width="4" height="27.200000000000003" fill="#7A9C8F"></rect><circle cx="2381" cy="137.1" r="17" fill="#8FB4A6"></circle><circle cx="2370.8" cy="143.9" r="11.899999999999999" fill="#8FB4A6"></circle><circle cx="2391.2" cy="143.9" r="11.899999999999999" fill="#8FB4A6"></circle><rect x="0" y="166" width="2400" height="14" fill="#C7DACF"></rect><rect x="0" y="166" width="2400" height="3" fill="#B3CCC2"></rect></svg>
+<div style="position: relative; z-index: 1; max-width: 118rem; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.5rem 3rem">
+<div style="flex: 1 1 30rem; min-width: 0; padding-bottom: clamp(6.5rem, 10vw, 10.5rem); align-self: center">
+<p style="display: inline-flex; align-items: center; gap: 0.55rem; margin: 0 0 1.4rem; background: rgba(255,255,255,0.7); border: 1px solid #C9D8CD; border-radius: 999px; padding: 0.3rem 0.95rem 0.3rem 0.3rem; font-family: 'JetBrains Mono', 'Noto Sans Devanagari', 'Noto Sans Oriya', monospace; font-size: 0.75em; letter-spacing: 0.08em; text-transform: uppercase; color: #8F3414; font-weight: 600">
+<img src="/_blob/b5e5a026f0eff4b9b676d7d3b877d956" alt="" style="width: 1.9rem; height: 1.9rem; border-radius: 50%; object-fit: cover; object-position: center top; background: #F3E1C8">{{t.eyebrow}}</p>
+<h1 id="hero-h" style="font-family: Fraunces, 'Noto Sans Devanagari', 'Noto Sans Oriya', serif; font-weight: 600; font-size: clamp(2.7rem, 5.6vw, 5.6rem); line-height: 1.03; letter-spacing: -0.025em; margin: 0 0 1.5rem">
+<span style="display: block">{{t.h1a}}</span>
+<em style="display: inline-block; font-style: italic; color: #0B4744; text-decoration: underline; text-decoration-color: #E07A2E; text-decoration-thickness: 0.06em; text-underline-offset: 0.14em">{{t.h1b}}</em>
+</h1>
+<p style="font-size: 1.12em; color: #4E5B57; margin: 0 0 2rem; max-width: 33em"><strong style="color: #18211F">{{t.lead}}</strong> {{t.sub}}</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.85rem 1.25rem; margin-bottom: 1.8rem">
+<a href="#start" style="background: #B4441D; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 0.95rem 1.7rem; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; box-shadow: 0 4px 0 #7E2D10">{{t.cta1}}</a>
+<a href="#features" style="background: rgba(255,255,255,0.8); color: #18211F; text-decoration: none; font-weight: 600; padding: 0.95rem 1.6rem; border-radius: 999px; border: 1px solid #C9D8CD; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">{{t.cta2}}</a>
+<a href="#how" style="color: #18211F; text-decoration: none; font-weight: 600">{{t.cta3}}</a>
+</div>
+</div>
+
+<!-- Animated scene -->
+<div style="flex: 1.15 1 30rem; min-width: 0; max-width: 58rem; margin: 0 auto 0.4rem; width: 100%; position: relative; aspect-ratio: 600 / 612">
+<svg viewBox="0 0 600 612" width="100%" height="100%" preserveAspectRatio="xMidYMax meet" aria-hidden="true" style="position: absolute; inset: 0">
+<g stroke="#EFAE55" stroke-width="5" stroke-linecap="round"><path d="M330 22 V8 M378 40 L388 30 M282 40 L272 30 M392 88 H406 M268 88 H254"></path></g>
+<circle cx="330" cy="88" r="40" fill="#F3B657"></circle><circle cx="318" cy="76" r="11" fill="#F8D08C"></circle>
+<ellipse cx="120" cy="120" rx="78" ry="20" fill="#FFFFFF" opacity="0.5"></ellipse><ellipse cx="160" cy="108" rx="44" ry="18" fill="#FFFFFF" opacity="0.5"></ellipse>
+
+<rect x="296" y="300" width="236" height="300" fill="#F3E1C8"></rect>
+<rect x="286" y="288" width="256" height="18" rx="4" fill="#7A3E1E"></rect>
+<path d="M300 398 Q414 420 528 398" stroke="#3A2A24" stroke-width="1.5" fill="none"></path>
+<circle cx="322" cy="403" r="4" fill="#F0A13A"></circle><circle cx="350" cy="407" r="4" fill="#D9472B"></circle><circle cx="378" cy="410" r="4" fill="#0F6B66"></circle><circle cx="406" cy="411" r="4" fill="#F0A13A"></circle><circle cx="434" cy="411" r="4" fill="#D9472B"></circle><circle cx="462" cy="410" r="4" fill="#0F6B66"></circle><circle cx="490" cy="407" r="4" fill="#F0A13A"></circle><circle cx="510" cy="404" r="4" fill="#D9472B"></circle>
+<g fill="#B4441D"><rect x="296" y="420" width="29.5" height="30"></rect><rect x="355" y="420" width="29.5" height="30"></rect><rect x="414" y="420" width="29.5" height="30"></rect><rect x="473" y="420" width="29.5" height="30"></rect></g>
+<g fill="#FBF3E6"><rect x="325.5" y="420" width="29.5" height="30"></rect><rect x="384.5" y="420" width="29.5" height="30"></rect><rect x="443.5" y="420" width="29.5" height="30"></rect><rect x="502.5" y="420" width="29.5" height="30"></rect></g>
+<rect x="320" y="470" width="70" height="64" fill="#A9CFC9" stroke="#7A3E1E" stroke-width="4"></rect>
+<rect x="420" y="476" width="60" height="122" fill="#7FB0AA" stroke="#7A3E1E" stroke-width="4"></rect>
+<circle cx="468" cy="540" r="3.5" fill="#7A3E1E"></circle>
+<rect x="334" y="484" width="22" height="30" rx="3" fill="#FFFFFF"></rect><g fill="#18211F"><rect x="337" y="487" width="6" height="6"></rect><rect x="347" y="487" width="6" height="6"></rect><rect x="337" y="497" width="6" height="6"></rect></g><rect x="339" y="507" width="12" height="3" fill="#B4441D"></rect>
+</svg>
+<!-- hanging signboard -->
+<div style="position: absolute; left: 51.5%; top: 52%; width: 38%; height: 13%; background: #0F4C4A; border: 2px solid #F0A13A; border-radius: 0.6rem; color: #FFF6EA; text-align: center; display: flex; flex-direction: column; justify-content: center; padding: 0 0.4rem; box-shadow: 0 8px 18px rgba(24,33,31,0.25); overflow: hidden">
+<div style="display: flex; align-items: center; justify-content: center; gap: 0.35rem; font-family: 'JetBrains Mono', 'Noto Sans Devanagari', 'Noto Sans Oriya', monospace; font-size: clamp(0.5rem, 0.8vw, 0.66rem); letter-spacing: 0.1em; text-transform: uppercase; color: #F5C27A"><span class="pr-pulse" style="width: 0.42rem; height: 0.42rem; border-radius: 50%; background: #F0A13A"></span>{{t.nowGrowing}}</div>
+<div class="{{anim}}" style="font-family: Fraunces, serif; font-weight: 600; font-size: clamp(0.8rem, 1.45vw, 1.2rem); line-height: 1.15">{{biz.name}}</div>
+</div>
+<div style="position: absolute; left: 51.5%; top: 66.5%; width: 38%; text-align: center; font-size: clamp(0.55rem, 0.85vw, 0.72rem); font-weight: 600; color: #7A3E1E"><span class="{{anim}}">{{biz.cat}} · ★ {{biz.rating}}</span></div>
+<!-- Revo -->
+<div aria-hidden="true" style="position: absolute; left: 6%; bottom: 1.2%; width: 38%; height: 3%; border-radius: 50%; background: rgba(24,33,31,0.2)"></div>
+<img class="pr-bob" src="/_blob/78d3e8ec2d50cdbfcf294174fe2885a9" alt="Revo, the Picreview robot mascot in a suit, waving" style="position: absolute; left: 1%; bottom: 2%; width: 47%">
+<div style="position: absolute; left: 37%; top: 29%; background: #FFFFFF; border: 1.5px solid #18211F; border-radius: 1rem 1rem 1rem 0.2rem; padding: 0.35rem 0.75rem; font-weight: 700; font-size: clamp(0.65rem, 1.05vw, 0.9rem); white-space: nowrap">{{t.bubble}}</div>
+<!-- review note -->
+<div style="position: absolute; top: 1%; left: 0; width: 46%; background: #FBF5E9; padding: 0.85rem 1rem 0.75rem; transform: rotate(-3deg); box-shadow: 0 12px 26px rgba(90,50,20,0.18); font-size: clamp(0.66rem, 1.02vw, 0.9rem); line-height: 1.4">
+<span aria-hidden="true" style="position: absolute; top: -0.6rem; left: 38%; width: 3.6rem; height: 1.1rem; background: rgba(214,190,150,0.8); transform: rotate(3deg)"></span>
+<div style="display: flex; justify-content: space-between; gap: 0.4rem"><span style="color: #D98A0B; letter-spacing: 0.08em">★★★★★</span><span style="font-family: 'JetBrains Mono', 'Noto Sans Devanagari', 'Noto Sans Oriya', monospace; font-size: 0.78em; color: #8F3414; font-weight: 600">{{t.newReview}}</span></div>
+<div class="{{anim}}">
+<div style="font-weight: 500; margin: 0.3rem 0 0.35rem">“{{biz.review}}”</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 0.78em; color: #5F6B67">{{biz.reviewer}} · {{biz.name}}</div>
+</div>
+</div>
+<!-- follower note -->
+<div style="position: absolute; top: 20%; right: 0; width: 40%; background: #E2EFEA; padding: 0.85rem 1rem 0.75rem; transform: rotate(2.5deg); box-shadow: 0 12px 26px rgba(90,50,20,0.18); font-size: clamp(0.66rem, 1.02vw, 0.9rem); line-height: 1.4">
+<span aria-hidden="true" style="position: absolute; top: -0.6rem; left: 30%; width: 3.6rem; height: 1.1rem; background: rgba(214,190,150,0.8); transform: rotate(-4deg)"></span>
+<div style="font-family: 'JetBrains Mono', 'Noto Sans Devanagari', 'Noto Sans Oriya', monospace; font-size: 0.8em; color: #0F5E59; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em">{{t.newFollower}}</div>
+<div class="{{anim}}" style="margin-top: 0.3rem"><strong>{{biz.handle}}</strong> {{biz.followMsg}}</div>
+</div>
+<div style="position: absolute; bottom: 0.6%; right: 3%; display: flex; gap: 0.3rem">
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="5">
+<sc-if value="{{d.on}}" hint-placeholder-val="{{false}}"><span style="width: 1.3rem; height: 0.35rem; border-radius: 999px; background: #B4441D"></span></sc-if>
+<sc-if value="{{d.off}}" hint-placeholder-val="{{true}}"><span style="width: 0.35rem; height: 0.35rem; border-radius: 999px; background: rgba(180,68,29,0.35)"></span></sc-if>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<!-- STEPS -->
+<section id="how" aria-labelledby="how-h" style="padding: clamp(3.5rem, 7vw, 6rem) clamp(1.25rem, 4vw, 3rem)">
+<div style="max-width: 78rem; margin: 0 auto">
+<p style="margin: 0 0 0.5rem; font-family: 'JetBrains Mono', 'Noto Sans Devanagari', 'Noto Sans Oriya', monospace; font-size: 0.78em; letter-spacing: 0.14em; text-transform: uppercase; color: #B4441D; font-weight: 600">{{t.stepsKicker}}</p>
+<h2 id="how-h" style="font-family: Fraunces, 'Noto Sans Devanagari', 'Noto Sans Oriya', serif; font-weight: 700; font-size: clamp(2rem, 3.6vw, 3.3rem); line-height: 1.12; letter-spacing: -0.03em; margin: 0 0 2rem; max-width: 20em">{{t.stepsTitle}}</h2>
+<div role="tablist" aria-label="{{t.stepsKicker}}" style="display: inline-flex; flex-wrap: wrap; gap: 0.25rem; background: #E4EDE7; border-radius: 1.6rem; padding: 0.35rem; margin-bottom: 1.5rem">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="6">
+<sc-if value="{{s.active}}" hint-placeholder-val="{{false}}">
+<button type="button" role="tab" aria-selected="true" onClick="{{s.pick}}" style="position: relative; overflow: hidden; border: 0; background: #18211F; font: inherit; font-weight: 600; color: #FFFFFF; padding: 0.6rem 1.15rem; border-radius: 999px; min-height: 44px; cursor: pointer">{{s.tab}}<span aria-hidden="true" class="{{fillCls}}" style="position: absolute; left: 0.9rem; right: 0.9rem; bottom: 0.35rem; height: 3px; border-radius: 999px; background: #F0A13A; transform-origin: left center"></span></button>
+</sc-if>
+<sc-if value="{{s.inactive}}" hint-placeholder-val="{{true}}">
+<button type="button" role="tab" aria-selected="false" onClick="{{s.pick}}" style="border: 0; background: transparent; font: inherit; font-weight: 500; color: #4E5B57; padding: 0.6rem 1.15rem; border-radius: 999px; min-height: 44px; cursor: pointer">{{s.tab}}</button>
+</sc-if>
+</sc-for>
+</div>
+<div role="tabpanel" onMouseEnter="{{hoverOn}}" onMouseLeave="{{hoverOff}}" style="border: 1px solid #D5E1D8; border-radius: 2rem; background-color: #E4EDE7; padding: clamp(1.75rem, 4vw, 4rem); display: flex; flex-wrap: wrap; align-items: center; gap: 2.5rem">
+<div class="{{stepAnim}}" style="flex: 1 1 22rem; min-width: 0">
+<p style="margin: 0 0 0.8rem; font-family: 'JetBrains Mono', 'Noto Sans Devanagari', 'Noto Sans Oriya', monospace; font-size: 0.8em; letter-spacing: 0.1em; color: #B4441D; font-weight: 600">{{cur.label}}</p>
+<h3 style="font-family: Fraunces, 'Noto Sans Devanagari', 'Noto Sans Oriya', serif; font-weight: 700; font-size: clamp(1.7rem, 2.8vw, 2.6rem); line-height: 1.15; margin: 0 0 1rem; letter-spacing: -0.025em">{{cur.title}}</h3>
+<p style="margin: 0 0 1.5rem; color: #4E5B57; max-width: 28em; font-size: 1.05em">{{cur.text}}</p>
+<a href="#features" style="color: #B4441D; font-weight: 600; text-decoration: none">{{t.actLink}}</a>
+</div>
+<div class="{{stepAnim}}" style="flex: 1 1 22rem; min-width: 0; position: relative; height: 22rem">
+<img class="pr-bob" src="/_blob/b5e5a026f0eff4b9b676d7d3b877d956" alt="Revo smiling" style="position: absolute; left: 0; bottom: 0; width: 13rem; max-width: 56%">
+<div style="position: absolute; right: 0; bottom: 1rem; width: 15.5rem; max-width: 64%; background: #FFFFFF; border: 1px solid #D5E1D8; border-radius: 1.2rem; padding: 1rem 1.1rem; box-shadow: 0 18px 40px rgba(24,33,31,0.16); text-align: center; font-size: 0.9em">
+<sc-if value="{{s1}}" hint-placeholder-val="{{true}}">
+<div style="font-weight: 700">{{cur.vTitle}}</div>
+<div style="font-family: 'JetBrains Mono', 'Noto Sans Devanagari', 'Noto Sans Oriya', monospace; font-size: 0.76em; color: #5F6B67; margin: 0.2rem 0 0.7rem">{{cur.vSub}}</div>
+<svg width="84" height="84" viewBox="0 0 21 21" role="img" aria-label="Sample QR code" style="display: block; margin: 0 auto"><rect width="21" height="21" fill="#FFFFFF"></rect><g fill="#18211F"><rect x="0" y="0" width="7" height="7"></rect><rect x="14" y="0" width="7" height="7"></rect><rect x="0" y="14" width="7" height="7"></rect><rect x="9" y="1" width="2" height="2"></rect><rect x="9" y="5" width="3" height="2"></rect><rect x="8" y="9" width="2" height="3"></rect><rect x="12" y="8" width="3" height="2"></rect><rect x="16" y="9" width="3" height="2"></rect><rect x="9" y="14" width="2" height="3"></rect><rect x="13" y="13" width="2" height="2"></rect><rect x="16" y="15" width="3" height="2"></rect><rect x="12" y="18" width="4" height="2"></rect><rect x="1" y="9" width="3" height="2"></rect><rect x="19" y="19" width="2" height="2"></rect></g><g fill="#FFFFFF"><rect x="1" y="1" width="5" height="5"></rect><rect x="15" y="1" width="5" height="5"></rect><rect x="1" y="15" width="5" height="5"></rect></g><g fill="#B4441D"><rect x="2" y="2" width="3" height="3"></rect><rect x="16" y="2" width="3" height="3"></rect><rect x="2" y="16" width="3" height="3"></rect></g></svg>
+</sc-if>
+<sc-if value="{{s2}}" hint-placeholder-val="{{false}}">
+<div style="font-weight: 700; margin-bottom: 0.4rem">{{cur.vTitle}}</div>
+<div style="color: #E9A320; font-size: 2rem; letter-spacing: 0.12em; line-height: 1.2">★★★★★</div>
+<div style="font-family: 'JetBrains Mono', 'Noto Sans Devanagari', 'Noto Sans Oriya', monospace; font-size: 0.76em; color: #5F6B67; margin-top: 0.3rem">{{cur.vSub}}</div>
+</sc-if>
+<sc-if value="{{s3}}" hint-placeholder-val="{{false}}">
+<div style="color: #E9A320; letter-spacing: 0.12em; font-size: 1.2rem">★★★★★</div>
+<div style="height: 0.5rem; background: #E3EBE5; border-radius: 4px; margin: 0.5rem 0 0.35rem"></div>
+<div style="height: 0.5rem; width: 70%; background: #E3EBE5; border-radius: 4px; margin-bottom: 0.8rem"></div>
+<div style="background: #B4441D; color: #FFFFFF; border-radius: 0.7rem; padding: 0.6rem; font-weight: 600">{{cur.vTitle}}</div>
+<div style="font-family: 'JetBrains Mono', 'Noto Sans Devanagari', 'Noto Sans Oriya', monospace; font-size: 0.76em; color: #5F6B67; margin-top: 0.45rem">{{cur.vSub}}</div>
+</sc-if>
+<sc-if value="{{s4}}" hint-placeholder-val="{{false}}">
+<div style="font-weight: 700; margin-bottom: 0.7rem">{{cur.vTitle}}</div>
+<div style="display: flex; gap: 0.5rem">
+<div style="flex: 1; border: 1px solid #D5E1D8; border-radius: 0.7rem; padding: 0.55rem 0.3rem; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 0.3rem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B4235F" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle></svg>Instagram</div>
+<div style="flex: 1; border: 1px solid #D5E1D8; border-radius: 0.7rem; padding: 0.55rem 0.3rem; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 0.3rem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D5FC1" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.8c0-.8.3-1.4 1.5-1.4h1.5V4.9c-.3 0-1.2-.1-2.2-.1-2.2 0-3.6 1.3-3.6 3.7v2h-2.5v3h2.5V21"></path></svg>Facebook</div>
+</div>
+<div style="font-family: 'JetBrains Mono', 'Noto Sans Devanagari', 'Noto Sans Oriya', monospace; font-size: 0.76em; color: #5F6B67; margin-top: 0.6rem">{{cur.vSub}}</div>
+</sc-if>
+<sc-if value="{{s5}}" hint-placeholder-val="{{false}}">
+<div style="background: #DCF8E6; border-radius: 0.9rem 0.9rem 0.9rem 0.2rem; padding: 0.7rem 0.8rem; text-align: left">
+<div style="font-weight: 700">{{cur.vTitle}}</div>
+<div style="color: #D99A00; letter-spacing: 0.08em">★★★★★</div>
+<div style="font-family: 'JetBrains Mono', 'Noto Sans Devanagari', 'Noto Sans Oriya', monospace; font-size: 0.74em; color: #2F5A3F; text-align: right">{{cur.vSub}} ✓✓</div>
+</div>
+</sc-if>
+<sc-if value="{{s6}}" hint-placeholder-val="{{false}}">
+<div style="font-weight: 700">{{cur.vTitle}}</div>
+<div style="font-family: Fraunces, serif; font-size: 1.8rem; font-weight: 700; margin: 0.1rem 0 0.4rem">4.2 → <span style="color: #B4441D">4.8</span> <span style="color: #E9A320; font-size: 0.7em">★</span></div>
+<div style="display: flex; align-items: flex-end; gap: 0.35rem; height: 3.2rem"><div style="flex: 1; height: 30%; background: #C9D8CD; border-radius: 3px"></div><div style="flex: 1; height: 42%; background: #F6C9A8; border-radius: 3px"></div><div style="flex: 1; height: 55%; background: #F5B46A; border-radius: 3px"></div><div style="flex: 1; height: 70%; background: #D2733F; border-radius: 3px"></div><div style="flex: 1; height: 84%; background: #C25A2C; border-radius: 3px"></div><div style="flex: 1; height: 100%; background: #B4441D; border-radius: 3px"></div></div>
+<div style="font-family: 'JetBrains Mono', 'Noto Sans Devanagari', 'Noto Sans Oriya', monospace; font-size: 0.74em; color: #5F6B67; margin-top: 0.45rem">{{cur.vSub}}</div>
+</sc-if>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ACTIVITY + FEATURES -->
+<section id="features" aria-labelledby="feat-h" style="background: #F3F6F1; padding: clamp(3.5rem, 7vw, 6rem) clamp(1.25rem, 4vw, 3rem)">
+<div style="max-width: 78rem; margin: 0 auto">
+<div style="text-align: center; max-width: 46rem; margin: 0 auto 3rem">
+<p style="margin: 0 0 0.5rem; font-family: 'JetBrains Mono', 'Noto Sans Devanagari', 'Noto Sans Oriya', monospace; font-size: 0.78em; letter-spacing: 0.14em; text-transform: uppercase; color: #0F6B66; font-weight: 600">{{t.navFeat}}</p>
+<h2 id="feat-h" style="font-family: Fraunces, 'Noto Sans Devanagari', 'Noto Sans Oriya', serif; font-weight: 600; font-size: clamp(2.1rem, 3.8vw, 3.5rem); line-height: 1.08; letter-spacing: -0.025em; margin: 0 0 0.9rem">{{t.act1}} <span style="color: #0F6B66">{{t.act2}}</span></h2>
+<p style="margin: 0; color: #4E5B57">{{t.actSub}}</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; justify-content: center">
+<div style="flex: 1 1 15rem; min-width: 0; display: grid; gap: 1rem">
+<div style="background: #FFFFFF; border: 1px solid #D5E1D8; border-radius: 1.25rem; padding: 1.2rem 1.3rem"><span style="width: 2.5rem; height: 2.5rem; border-radius: 0.8rem; background: #E4EDE7; display: flex; align-items: center; justify-content: center; margin-bottom: 0.7rem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F6B66" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9z"></path></svg></span><h3 style="margin: 0 0 0.2rem; font-size: 1.02em">{{t.f1t}}</h3><p style="margin: 0; color: #4E5B57; font-size: 0.92em">{{t.f1d}}</p></div>
+<div style="background: #FFFFFF; border: 1px solid #D5E1D8; border-radius: 1.25rem; padding: 1.2rem 1.3rem"><span style="width: 2.5rem; height: 2.5rem; border-radius: 0.8rem; background: #FBE6DA; display: flex; align-items: center; justify-content: center; margin-bottom: 0.7rem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B4441D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg></span><h3 style="margin: 0 0 0.2rem; font-size: 1.02em">{{t.f2t}}</h3><p style="margin: 0; color: #4E5B57; font-size: 0.92em">{{t.f2d}}</p></div>
+<div style="background: #FFFFFF; border: 1px solid #D5E1D8; border-radius: 1.25rem; padding: 1.2rem 1.3rem"><span style="width: 2.5rem; height: 2.5rem; border-radius: 0.8rem; background: #FDEBC8; display: flex; align-items: center; justify-content: center; margin-bottom: 0.7rem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A5A0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3zM20 20h1"></path></svg></span><h3 style="margin: 0 0 0.2rem; font-size: 1.02em">{{t.f3t}}</h3><p style="margin: 0; color: #4E5B57; font-size: 0.92em">{{t.f3d}}</p></div>
+</div>
+<div style="flex: 0 1 22rem; min-width: 0; width: 100%; max-width: 23rem; background: #18211F; border-radius: 2.4rem; padding: 0.65rem; box-shadow: 0 30px 60px rgba(14,59,58,0.22)">
+<div style="background: #FFFFFF; border-radius: 1.9rem; overflow: hidden">
+<div style="background: #0F6B66; color: #FFFFFF; padding: 1.1rem 1.2rem; display: flex; align-items: center; gap: 0.75rem">
+<img src="/_blob/b5e5a026f0eff4b9b676d7d3b877d956" alt="" style="width: 2.8rem; height: 2.8rem; border-radius: 50%; object-fit: cover; object-position: center top; background: #E4EDE7">
+<div style="min-width: 0; line-height: 1.3"><div class="{{anim}}" style="font-weight: 700">{{biz.name}} · {{actToday}}</div><div style="font-family: 'JetBrains Mono', 'Noto Sans Devanagari', 'Noto Sans Oriya', monospace; font-size: 0.75em; color: #CFE0D9">{{t.actMeta}}</div></div>
+</div>
+<div style="padding: 0.95rem 1.1rem; border-bottom: 1px solid #E3EBE5; display: flex; gap: 0.75rem"><span style="flex: none; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: #FDEBC8; color: #8A5A0A; display: flex; align-items: center; justify-content: center; font-weight: 700">5★</span><div><span style="background: #E0F2EA; color: #17613A; font-weight: 600; font-size: 0.74em; padding: 0.12rem 0.55rem; border-radius: 999px">{{t.r1b}}</span><div class="{{anim}}"><div style="font-size: 0.76em; color: #5F6B67; margin: 0.25rem 0 0.1rem">{{biz.reviewer}} · Google · ★★★★★</div><div style="font-size: 0.93em">“{{biz.review}}”</div></div></div></div>
+<div style="padding: 0.95rem 1.1rem; border-bottom: 1px solid #E3EBE5; display: flex; gap: 0.75rem"><span style="flex: none; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: #FBE4EE; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9D174D" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle></svg></span><div><span style="background: #FBE4EE; color: #8E1C4B; font-weight: 600; font-size: 0.74em; padding: 0.12rem 0.55rem; border-radius: 999px">{{t.r2b}}</span><div class="{{anim}}"><div style="font-size: 0.76em; color: #5F6B67; margin: 0.25rem 0 0.1rem">{{biz.cat}}</div><div style="font-size: 0.93em"><strong>{{biz.handle}}</strong> {{biz.followMsg}}</div></div></div></div>
+<div style="padding: 0.95rem 1.1rem; display: flex; gap: 0.75rem"><span style="flex: none; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: #E4EDE7; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F6B66" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 8.5a6 6 0 0 1 0 7M9.5 6a10 10 0 0 1 0 12M13 3.5a14 14 0 0 1 0 17"></path></svg></span><div><span style="background: #E4EDE7; color: #0B4744; font-weight: 600; font-size: 0.74em; padding: 0.12rem 0.55rem; border-radius: 999px">{{t.r3b}}</span><div style="font-size: 0.76em; color: #5F6B67; margin: 0.25rem 0 0.1rem">{{t.r3m}}</div><div style="font-size: 0.93em">{{t.r3t}}</div></div></div>
+<div style="background: #F3F6F1; text-align: center; padding: 0.6rem; font-family: 'JetBrains Mono', monospace; font-size: 0.72em; color: #0F6B66"><span class="pr-pulse" style="display: inline-block; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: #0F6B66; margin-right: 0.35rem"></span>LIVE</div>
+</div>
+</div>
+<div style="flex: 1 1 15rem; min-width: 0; display: grid; gap: 1rem">
+<div style="background: #FFFFFF; border: 1px solid #D5E1D8; border-radius: 1.25rem; padding: 1.2rem 1.3rem"><span style="width: 2.5rem; height: 2.5rem; border-radius: 0.8rem; background: #FBE4EE; display: flex; align-items: center; justify-content: center; margin-bottom: 0.7rem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9D174D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M19 8v6M22 11h-6"></path></svg></span><h3 style="margin: 0 0 0.2rem; font-size: 1.02em">{{t.f4t}}</h3><p style="margin: 0; color: #4E5B57; font-size: 0.92em">{{t.f4d}}</p></div>
+<div style="background: #FFFFFF; border: 1px solid #D5E1D8; border-radius: 1.25rem; padding: 1.2rem 1.3rem"><span style="width: 2.5rem; height: 2.5rem; border-radius: 0.8rem; background: #E0F2EA; display: flex; align-items: center; justify-content: center; margin-bottom: 0.7rem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17613A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"></path></svg></span><h3 style="margin: 0 0 0.2rem; font-size: 1.02em">{{t.f5t}}</h3><p style="margin: 0; color: #4E5B57; font-size: 0.92em">{{t.f5d}}</p></div>
+<div style="background: #FFFFFF; border: 1px solid #D5E1D8; border-radius: 1.25rem; padding: 1.2rem 1.3rem"><span style="width: 2.5rem; height: 2.5rem; border-radius: 0.8rem; background: #E4EDE7; display: flex; align-items: center; justify-content: center; margin-bottom: 0.7rem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F6B66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M7 15l4-4 3 3 5-6"></path></svg></span><h3 style="margin: 0 0 0.2rem; font-size: 1.02em">{{t.f6t}}</h3><p style="margin: 0; color: #4E5B57; font-size: 0.92em">{{t.f6d}}</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- AI REPLIES -->
+<dc-import name="ReplyFlow" ui-lang="{{code}}" hint-size="100%,1150px"></dc-import>
+
+<!-- LANGUAGES -->
+<dc-import name="LanguagesSection" ui-lang="{{code}}" hint-size="100%,1000px"></dc-import>
+
+<!-- INDUSTRIES -->
+<section id="industries" aria-labelledby="ind-h" style="background: #E4EDE7; padding: clamp(3.5rem, 7vw, 6rem) clamp(1.25rem, 4vw, 3rem)">
+<div style="max-width: 78rem; margin: 0 auto">
+<div style="text-align: center; max-width: 48rem; margin: 0 auto 2.5rem">
+<p style="margin: 0 0 0.5rem; font-family: 'JetBrains Mono', 'Noto Sans Devanagari', 'Noto Sans Oriya', monospace; font-size: 0.78em; letter-spacing: 0.14em; text-transform: uppercase; color: #B4441D; font-weight: 600">{{t.indK}}</p>
+<h2 id="ind-h" style="font-family: Fraunces, 'Noto Sans Devanagari', 'Noto Sans Oriya', serif; font-weight: 600; font-size: clamp(2.1rem, 3.8vw, 3.4rem); line-height: 1.1; letter-spacing: -0.025em; margin: 0 0 0.9rem">{{t.indT1}} <span style="color: #0F6B66">{{t.indT2}}</span></h2>
+<p style="margin: 0; color: #4E5B57">{{t.indS}}</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: stretch">
+<div role="tablist" aria-label="{{t.indK}}" aria-orientation="vertical" style="flex: 1 1 15rem; min-width: 0; display: flex; flex-wrap: wrap; gap: 0.55rem; align-content: flex-start">
+<sc-for list="{{indTabs}}" as="it" hint-placeholder-count="7">
+<sc-if value="{{it.active}}" hint-placeholder-val="{{false}}">
+<button type="button" role="tab" aria-selected="true" onClick="{{it.pick}}" style="flex: 1 1 12rem; border: 0; background: #0F6B66; color: #FFFFFF; font: inherit; font-weight: 600; padding: 0.85rem 1.1rem; border-radius: 1rem; min-height: 48px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; text-align: left; box-shadow: 0 8px 20px rgba(15,107,102,0.28)"><span>{{it.name}}</span><span aria-hidden="true">→</span></button>
+</sc-if>
+<sc-if value="{{it.inactive}}" hint-placeholder-val="{{true}}">
+<button type="button" role="tab" aria-selected="false" onClick="{{it.pick}}" style="flex: 1 1 12rem; border: 1px solid #C9D8CD; background: #FFFFFF; color: #18211F; font: inherit; font-weight: 500; padding: 0.85rem 1.1rem; border-radius: 1rem; min-height: 48px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; text-align: left"><span>{{it.name}}</span><span aria-hidden="true" style="color: #A9BAB3">→</span></button>
+</sc-if>
+</sc-for>
+</div>
+<div role="tabpanel" style="flex: 3 1 36rem; min-width: 0; background: #FFFFFF; border: 1px solid #C9D8CD; border-radius: 1.75rem; overflow: hidden; display: flex; flex-wrap: wrap">
+<div style="flex: 1 1 15rem; min-width: 0; position: relative; background-color: #0B2E2D; background-image: radial-gradient(circle at 50% 42%, rgba(94,234,212,0.32) 0%, rgba(15,107,102,0.25) 32%, rgba(11,46,45,0) 62%), linear-gradient(180deg, #0E3B3A 0%, #0A2625 100%); display: flex; align-items: flex-end; justify-content: center; padding: 2.6rem 0 0.4rem; min-height: 24rem; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; left: 12%; right: 12%; bottom: 1.4rem; height: 1.4rem; border-radius: 50%; background: rgba(240,161,58,0.35); filter: blur(6px)"></div>
+<span style="position: absolute; top: 1.1rem; left: 1.2rem; background: #F0A13A; color: #18211F; font-family: 'JetBrains Mono', monospace; font-size: 0.7em; letter-spacing: 0.1em; font-weight: 600; padding: 0.25rem 0.7rem; border-radius: 999px">REVO · {{ind.role}}</span>
+<div class="pr-bob" style="width: 23rem; max-width: 108%; aspect-ratio: 260 / 300; margin: 0 -4%"><dc-import name="Mascot" outfit="{{ind.outfit}}" mood="calm" hint-size="100%,100%"></dc-import></div>
+</div>
+<div class="{{indAnim}}" style="flex: 1.4 1 20rem; min-width: 0; padding: clamp(1.4rem, 3vw, 2.4rem); display: flex; flex-direction: column; gap: 1rem">
+<div style="border: 1px solid #D5E1D8; border-radius: 1rem; padding: 1rem 1.1rem">
+<div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.45rem">
+<span style="width: 2.1rem; height: 2.1rem; border-radius: 50%; background: #E4EDE7; color: #0B4744; display: flex; align-items: center; justify-content: center; font-weight: 700">{{ind.initial}}</span>
+<div style="flex: 1; min-width: 0; line-height: 1.25"><div style="font-weight: 700">{{ind.reviewer}}</div><div style="font-size: 0.8em; color: #5F6B67">Google · {{ind.type}}, {{ind.city}}</div></div>
+<span style="color: #E9A320; letter-spacing: 0.05em">★★★★★</span>
+</div>
+<p style="margin: 0; font-size: 1.05em">“{{ind.review}}”</p>
+</div>
+<div style="background: #FFF7EA; border: 1.5px dashed #F0A13A; border-radius: 1rem; padding: 0.9rem 1.1rem">
+<div style="font-family: 'JetBrains Mono', 'Noto Sans Devanagari', 'Noto Sans Oriya', monospace; font-size: 0.72em; letter-spacing: 0.1em; color: #8F3414; font-weight: 600; text-transform: uppercase">{{t.standLabel}} · {{ind.langName}}</div>
+<div style="font-family: Fraunces, 'Noto Sans Devanagari', 'Noto Sans Oriya', serif; font-weight: 600; font-size: 1.15em; margin-top: 0.25rem">{{ind.stand}}</div>
+</div>
+<div style="display: flex; align-items: center; gap: 0.6rem; background: #E4EDE7; border-radius: 999px; padding: 0.55rem 1rem; font-size: 0.92em"><span style="font-weight: 700; color: #0F6B66">{{t.thenLabel}}</span><span>{{ind.follow}}</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem; margin-top: auto">
+<span style="font-size: 0.85em; color: #5F6B67">{{t.exampleNote}}</span>
+<a href="{{ind.href}}" style="background: #B4441D; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 0.75rem 1.3rem; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">{{ind.link}}</a>
+</div>
+</div>
+</div>
+</div>
+<div style="margin-top: 1.75rem; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0.4rem 1.2rem">
+<span style="color: #5F6B67; font-size: 0.92em">{{t.worksWith}}</span>
+<span style="font-weight: 700">Google</span><span style="font-weight: 700">Instagram</span><span style="font-weight: 700">Facebook</span><span style="font-weight: 700">WhatsApp</span>
+</div>
+</div>
+</section>
+
+<!-- SCALE: ONE SHOP TO EVERY BRANCH -->
+<dc-import name="ScaleSection" ui-lang="{{code}}" hint-size="100%,900px"></dc-import>
+
+<!-- AI WEBSITE CHECK (features only) -->
+<dc-import name="SeoFeatures" ui-lang="{{code}}" hint-size="100%,1250px"></dc-import>
+
+<!-- PLAN PLANNER -->
+<section id="plans" aria-labelledby="plan-h" style="background: #F3F6F1; padding: clamp(3.5rem, 7vw, 6rem) clamp(1.25rem, 4vw, 3rem) 1rem">
+<div style="max-width: 82rem; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 3rem; margin-bottom: 2.25rem">
+<div style="flex: 1 1 30rem; min-width: 0">
+<p style="margin: 0 0 0.5rem; font-family: 'JetBrains Mono', 'Noto Sans Devanagari', 'Noto Sans Oriya', monospace; font-size: 0.78em; letter-spacing: 0.14em; text-transform: uppercase; color: #B4441D; font-weight: 600">{{t.plK}}</p>
+<h2 id="plan-h" style="font-family: Fraunces, 'Noto Sans Devanagari', 'Noto Sans Oriya', serif; font-weight: 600; font-size: clamp(2.3rem, 4.4vw, 4rem); line-height: 1.04; letter-spacing: -0.03em; margin: 0">{{t.plT}}</h2>
+</div>
+<p style="flex: 0 1 24rem; margin: 0; color: #4E5B57">{{t.plS}}</p>
+</div>
+<div style="background-color: #0B2726; background-image: radial-gradient(circle at 85% 15%, rgba(15,107,102,0.55) 0%, rgba(15,107,102,0) 45%), radial-gradient(#173C3A 1px, transparent 1px); background-size: auto, 18px 18px; color: #FFFFFF; border-radius: 2.25rem; padding: clamp(1.75rem, 4vw, 3.25rem); display: flex; flex-wrap: wrap; gap: 2.5rem 3.5rem; box-shadow: 0 30px 60px rgba(11,39,38,0.25)">
+<div style="flex: 1 1 27rem; min-width: 0">
+<div style="font-weight: 600; color: #A9C4BC; font-size: 0.92em">{{t.plQ}}</div>
+<div style="display: flex; align-items: baseline; gap: 0.7rem; margin: 0.3rem 0 1.2rem"><span style="font-family: Fraunces, serif; font-weight: 600; font-size: clamp(4.5rem, 9vw, 7.5rem); line-height: 0.95; letter-spacing: -0.04em; color: {{plan.color}}; transition: color 0.3s ease">{{plan.label}}</span><span style="color: #A9C4BC; font-size: 1.1em">{{plan.unit}}</span></div>
+<div style="display: flex; align-items: center; gap: 0.9rem">
+<button type="button" aria-label="{{t.plMinus}}" onClick="{{plan.dec}}" style="flex: none; width: 2.9rem; height: 2.9rem; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.06); color: #FFFFFF; font: inherit; font-size: 1.3em; cursor: pointer">−</button>
+<div style="flex: 1; min-width: 0">
+<input type="range" min="1" max="50" step="1" value="{{plan.n}}" onInput="{{plan.onRange}}" aria-label="{{t.plQ}}" style="width: 100%; accent-color: {{plan.color}}; height: 1.6rem; cursor: pointer">
+<div style="display: flex; justify-content: space-between; font-size: 0.75em; color: #8FA9A2; font-family: 'JetBrains Mono', monospace"><span>1</span><span>5</span><span>25</span><span>50+</span></div>
+</div>
+<button type="button" aria-label="{{t.plPlus}}" onClick="{{plan.inc}}" style="flex: none; width: 2.9rem; height: 2.9rem; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.06); color: #FFFFFF; font: inherit; font-size: 1.3em; cursor: pointer">+</button>
+</div>
+<p style="margin: 1.3rem 0 1.5rem; color: #DCEAE4">{{plan.sentA}} <strong style="color: {{plan.color}}">{{plan.tierName}}</strong> {{plan.sentB}}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.7rem; margin-bottom: 1.75rem">
+<sc-for list="{{plan.tiers}}" as="tr" hint-placeholder-count="4">
+<sc-if value="{{tr.active}}" hint-placeholder-val="{{false}}">
+<button type="button" onClick="{{tr.pick}}" aria-pressed="true" style="text-align: left; font: inherit; cursor: pointer; background: #FFFFFF; color: #18211F; border: 0; border-radius: 1.1rem; padding: 0.9rem 1rem; box-shadow: 0 0 0 2px {{tr.color}}, 0 10px 26px rgba(0,0,0,0.3); transform: translateY(-3px); transition: transform 0.25s ease"><span style="display: flex; justify-content: space-between; align-items: center; font-weight: 700">{{tr.name}}<span style="width: 0.6rem; height: 0.6rem; border-radius: 50%; background: {{tr.color}}"></span></span><span style="display: block; font-size: 0.85em; color: #4E5B57; margin: 0.15rem 0 0.4rem">{{tr.range}}</span><span style="display: block; font-size: 0.78em; color: #0F6B66">{{tr.desc}}</span></button>
+</sc-if>
+<sc-if value="{{tr.inactive}}" hint-placeholder-val="{{true}}">
+<button type="button" onClick="{{tr.pick}}" aria-pressed="false" style="text-align: left; font: inherit; cursor: pointer; background: rgba(255,255,255,0.05); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.14); border-radius: 1.1rem; padding: 0.9rem 1rem; transition: transform 0.25s ease"><span style="display: flex; justify-content: space-between; align-items: center; font-weight: 700">{{tr.name}}<span style="width: 0.6rem; height: 0.6rem; border-radius: 50%; background: {{tr.color}}"></span></span><span style="display: block; font-size: 0.85em; color: #A9C4BC; margin: 0.15rem 0 0.4rem">{{tr.range}}</span><span style="display: block; font-size: 0.78em; color: #8FA9A2">{{tr.desc}}</span></button>
+</sc-if>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 0.8rem">
+<a href="#start" style="background: #B4441D; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 0.9rem 1.6rem; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; box-shadow: 0 10px 26px rgba(180,68,29,0.45)">{{t.plCta}} →</a>
+<a href="Contact.dc.html" style="color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 0.9rem 1.5rem; border-radius: 999px; border: 1.5px solid rgba(255,255,255,0.35); min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">{{t.plSales}}</a>
+</div>
+</div>
+<div style="flex: 1 1 24rem; min-width: 0; display: flex; gap: 1rem">
+<div style="flex: 1; min-width: 0">
+<div role="group" aria-label="{{t.plGrid}}" style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 0.45rem">
+<sc-for list="{{plan.squares}}" as="sq" hint-placeholder-count="50">
+<button type="button" onClick="{{sq.pick}}" aria-label="{{sq.aria}}" style="aspect-ratio: 1; border-radius: 0.45rem; padding: 0; cursor: pointer; border: 1px solid {{sq.border}}; background: {{sq.bg}}; box-shadow: {{sq.glow}}; transition: background 0.3s ease {{sq.delay}}, box-shadow 0.3s ease {{sq.delay}}, transform 0.2s ease; transform: {{sq.scale}}"></button>
+</sc-for>
+</div>
+<p style="margin: 1rem 0 0; font-size: 0.82em; color: #8FA9A2; text-align: center">{{t.plGrid}}</p>
+</div>
+<div style="flex: none; display: flex; flex-direction: column; gap: 0.25rem; padding-left: 0.9rem; border-left: 1px solid rgba(255,255,255,0.12); font-size: 0.85em; min-width: 7rem">
+<sc-for list="{{plan.tiers}}" as="tr" hint-placeholder-count="4">
+<div style="flex: {{tr.grow}}; padding: 0.35rem 0; border-left: 3px solid {{tr.legend}}; margin-left: calc(-0.9rem - 2px); padding-left: 0.8rem; color: {{tr.legendText}}; font-weight: {{tr.weight}}; transition: all 0.3s ease">{{tr.name}}<div style="font-size: 0.85em; opacity: 0.75; font-weight: 400">{{tr.range}}</div></div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" aria-labelledby="price-h" style="background: #E4EDE7; padding: clamp(3.5rem, 7vw, 6rem) clamp(1.25rem, 4vw, 3rem)">
+<div style="max-width: 78rem; margin: 0 auto">
+<p style="margin: 0 0 0.5rem; font-family: 'JetBrains Mono', 'Noto Sans Devanagari', 'Noto Sans Oriya', monospace; font-size: 0.78em; letter-spacing: 0.14em; text-transform: uppercase; color: #B4441D; text-align: center; font-weight: 600">{{t.priceK}}</p>
+<h2 id="price-h" style="font-family: Fraunces, 'Noto Sans Devanagari', 'Noto Sans Oriya', serif; font-weight: 700; font-size: clamp(2rem, 3.6vw, 3.3rem); line-height: 1.12; letter-spacing: -0.03em; margin: 0 0 0.7rem; text-align: center">{{t.priceT}}</h2>
+<p style="margin: 0 0 2.75rem; color: #4E5B57; text-align: center">{{t.priceS}}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.25rem">
+<div style="background: #FFFFFF; border: 1px solid #D5E1D8; border-radius: 1.5rem; padding: 2rem; display: flex; flex-direction: column">
+<h3 style="font-family: Fraunces, 'Noto Sans Devanagari', 'Noto Sans Oriya', serif; font-weight: 700; font-size: 1.4em; margin: 0 0 0.2rem">{{t.p1n}}</h3>
+<p style="margin: 0 0 1.2rem; color: #4E5B57; font-size: 0.92em">{{t.p1s}}</p>
+<div style="font-family: Fraunces, serif; font-weight: 800; font-size: 2.2em; margin-bottom: 1.2rem">₹[PRICE]<span style="font-family: Inter, 'Noto Sans Devanagari', 'Noto Sans Oriya', sans-serif; font-size: 0.38em; color: #4E5B57; font-weight: 500">{{t.perMonth}}</span></div>
+<ul style="list-style: none; padding: 0; margin: 0 0 1.75rem; display: grid; gap: 0.55rem; flex: 1"><sc-for list="{{t.p1f}}" as="f" hint-placeholder-count="4"><li style="display: flex; gap: 0.5rem"><span style="color: #B4441D; font-weight: 700">✓</span>{{f}}</li></sc-for></ul>
+<a href="#start" style="text-align: center; border: 1.5px solid #18211F; color: #18211F; text-decoration: none; font-weight: 600; padding: 0.8rem; border-radius: 999px">{{t.p1c}}</a>
+</div>
+<div style="background: #18211F; color: #FFFFFF; border-radius: 1.5rem; padding: 2rem; display: flex; flex-direction: column; position: relative; box-shadow: 0 24px 50px rgba(24,33,31,0.3)">
+<span style="position: absolute; top: -0.85rem; left: 2rem; background: #F0A13A; color: #18211F; font-weight: 700; font-size: 0.78em; padding: 0.3rem 0.85rem; border-radius: 999px">{{t.popular}}</span>
+<h3 style="font-family: Fraunces, 'Noto Sans Devanagari', 'Noto Sans Oriya', serif; font-weight: 700; font-size: 1.4em; margin: 0 0 0.2rem">{{t.p2n}}</h3>
+<p style="margin: 0 0 1.2rem; color: #C9D6D0; font-size: 0.92em">{{t.p2s}}</p>
+<div style="font-family: Fraunces, serif; font-weight: 800; font-size: 2.2em; margin-bottom: 1.2rem">₹[PRICE]<span style="font-family: Inter, 'Noto Sans Devanagari', 'Noto Sans Oriya', sans-serif; font-size: 0.38em; color: #C9D6D0; font-weight: 500">{{t.perMonth}}</span></div>
+<ul style="list-style: none; padding: 0; margin: 0 0 1.75rem; display: grid; gap: 0.55rem; flex: 1"><sc-for list="{{t.p2f}}" as="f" hint-placeholder-count="5"><li style="display: flex; gap: 0.5rem"><span style="color: #F5B46A; font-weight: 700">✓</span>{{f}}</li></sc-for></ul>
+<a href="#start" style="text-align: center; background: #B4441D; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 0.8rem; border-radius: 999px">{{t.p2c}}</a>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #D5E1D8; border-radius: 1.5rem; padding: 2rem; display: flex; flex-direction: column">
+<h3 style="font-family: Fraunces, 'Noto Sans Devanagari', 'Noto Sans Oriya', serif; font-weight: 700; font-size: 1.4em; margin: 0 0 0.2rem">{{t.p3n}}</h3>
+<p style="margin: 0 0 1.2rem; color: #4E5B57; font-size: 0.92em">{{t.p3s}}</p>
+<div style="font-family: Fraunces, serif; font-weight: 800; font-size: 2.2em; margin-bottom: 1.2rem">₹[PRICE]<span style="font-family: Inter, 'Noto Sans Devanagari', 'Noto Sans Oriya', sans-serif; font-size: 0.38em; color: #4E5B57; font-weight: 500">{{t.perMonth}}</span></div>
+<ul style="list-style: none; padding: 0; margin: 0 0 1.75rem; display: grid; gap: 0.55rem; flex: 1"><sc-for list="{{t.p3f}}" as="f" hint-placeholder-count="4"><li style="display: flex; gap: 0.5rem"><span style="color: #B4441D; font-weight: 700">✓</span>{{f}}</li></sc-for></ul>
+<a href="Contact.dc.html" style="text-align: center; border: 1.5px solid #18211F; color: #18211F; text-decoration: none; font-weight: 600; padding: 0.8rem; border-radius: 999px">{{t.p3c}}</a>
+</div>
+</div>
+<p style="text-align: center; color: #4E5B57; font-size: 0.85em; margin: 1.5rem 0 0">{{t.gst}}</p>
+</div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" aria-labelledby="faq-h" style="background: #FFFFFF; padding: clamp(3.5rem, 7vw, 6rem) clamp(1.25rem, 4vw, 3rem)">
+<div style="max-width: 82rem; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 2.5rem 4rem; align-items: flex-start">
+<div class="faq-side" style="flex: 1 1 22rem; min-width: 0">
+<p style="margin: 0 0 0.5rem; font-family: 'JetBrains Mono', 'Noto Sans Devanagari', 'Noto Sans Oriya', monospace; font-size: 0.78em; letter-spacing: 0.14em; text-transform: uppercase; color: #B4441D; font-weight: 600">FAQ</p>
+<h2 id="faq-h" style="font-family: Fraunces, 'Noto Sans Devanagari', 'Noto Sans Oriya', serif; font-weight: 600; font-size: clamp(2rem, 3.6vw, 3.2rem); line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 1.5rem">{{t.faqT}}</h2>
+<div style="position: relative; border-radius: 2rem; overflow: hidden; background-color: #0B2726; background-image: radial-gradient(circle at 60% 40%, rgba(94,234,212,0.28) 0%, rgba(15,107,102,0.2) 35%, rgba(11,39,38,0) 65%); padding: 2rem 1.5rem 0; min-height: 22rem; display: flex; align-items: flex-end; justify-content: center">
+<span class="pr-pulse" aria-hidden="true" style="position: absolute; top: 2.2rem; right: 2.4rem; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: #5EEAD4"></span>
+<div style="position: absolute; top: 1.4rem; left: 1.4rem; background: #FFFFFF; color: #18211F; border-radius: 1rem 1rem 1rem 0.2rem; padding: 0.5rem 0.9rem; font-weight: 600; font-size: 0.88em; box-shadow: 0 10px 24px rgba(0,0,0,0.25); max-width: 60%">{{t.faqThink}}</div>
+<img class="pr-bob" src="/_blob/e752f98664429cd1191c6591f4a22b12" alt="Revo thinking, with a light bulb idea" style="width: 20rem; max-width: 92%; display: block; margin-top: 3rem">
+</div>
+<div style="margin-top: 1rem; background: #E4EDE7; border-radius: 1.25rem; padding: 1.1rem 1.3rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem">
+<div><div style="font-weight: 700">{{t.faqAsk}}</div><div style="font-size: 0.9em; color: #4E5B57">{{t.faqAskD}}</div></div>
+<a href="#contact" style="background: #0F6B66; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 0.65rem 1.2rem; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">{{t.faqAskBtn}}</a>
+</div>
+</div>
+<div style="flex: 1.4 1 28rem; min-width: 0; display: grid; gap: 0.75rem">
+<sc-for list="{{faqs}}" as="item" hint-placeholder-count="5">
+<div style="border-radius: 1.25rem; background: {{item.bg}}; border: 1px solid {{item.border}}; box-shadow: {{item.shadow}}; transition: background 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease">
+<button type="button" onClick="{{item.toggle}}" aria-expanded="{{item.expanded}}" style="width: 100%; background: none; border: 0; padding: 1.2rem 1.3rem; display: flex; align-items: center; gap: 1rem; font: inherit; color: #18211F; text-align: left; cursor: pointer; min-height: 44px">
+<span style="flex: none; font-family: 'JetBrains Mono', monospace; font-size: 0.8em; font-weight: 600; color: {{item.numColor}}; transition: color 0.3s ease">0{{item.n}}</span>
+<span style="flex: 1; font-weight: 600; font-size: 1.05em">{{item.q}}</span>
+<span aria-hidden="true" style="flex: none; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: {{item.iconBg}}; color: {{item.iconColor}}; display: flex; align-items: center; justify-content: center; font-size: 1.3em; line-height: 1; transform: {{item.rot}}; transition: transform 0.35s ease, background 0.35s ease">+</span>
+</button>
+<div style="display: grid; grid-template-rows: {{item.rows}}; transition: grid-template-rows 0.4s ease">
+<div style="overflow: hidden"><p style="margin: 0; padding: 0 1.3rem 1.3rem 3.6rem; color: #3E4B47; opacity: {{item.op}}; transition: opacity 0.4s ease">{{item.a}}</p></div>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- CLOSING CTA -->
+<section id="start" aria-labelledby="cta-h" style="padding: 0 clamp(1.25rem, 4vw, 3rem) clamp(3.5rem, 7vw, 6rem)">
+<div style="max-width: 78rem; margin: 0 auto; background: #0F1722; color: #FFFFFF; border-radius: 2rem; display: flex; flex-wrap: wrap; align-items: stretch; overflow: hidden">
+<div style="flex: 1 1 24rem; min-width: 0; padding: clamp(2.25rem, 5vw, 4rem); align-self: center">
+<p style="margin: 0 0 0.8rem; font-family: 'JetBrains Mono', monospace; font-size: 0.78em; letter-spacing: 0.14em; color: #F5B46A; font-weight: 600">REVO · AI REVIEW ASSISTANT</p>
+<h2 id="cta-h" style="font-family: Fraunces, 'Noto Sans Devanagari', 'Noto Sans Oriya', serif; font-weight: 700; font-size: clamp(2rem, 3.4vw, 3.1rem); line-height: 1.12; letter-spacing: -0.03em; margin: 0 0 1rem">{{t.ctaT}}</h2>
+<p style="margin: 0 0 1.75rem; color: #DCEAE4; max-width: 30em">{{t.ctaS}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 0.85rem">
+<a href="#signup" style="background: #B4441D; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 0.95rem 1.7rem; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">{{t.cta1}}</a>
+<a href="Contact.dc.html" style="color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 0.95rem 1.6rem; border-radius: 999px; border: 1.5px solid rgba(240,161,58,0.6); min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">{{t.ctaB2}}</a>
+</div>
+</div>
+<div style="flex: 1.25 1 26rem; min-width: 0; position: relative; min-height: 20rem">
+<img src="/_blob/82112af470a3e7698fa356cecbc3b0dd" alt="Revo holding a laptop with glowing 5-star Google review cards" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 82% center">
+</div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+<dc-import name="ContactSection" ui-lang="{{code}}" hint-size="100%,1100px"></dc-import>
+</main>
+
+<footer style="position: relative; overflow: hidden; background-color: #0B2726; background-image: radial-gradient(circle at 80% 0%, rgba(15,107,102,0.7) 0%, rgba(15,107,102,0) 45%), radial-gradient(circle at 0% 100%, rgba(180,68,29,0.35) 0%, rgba(180,68,29,0) 40%); color: #C9D6D0; padding: clamp(3rem, 6vw, 4.5rem) clamp(1.25rem, 4vw, 3rem) 0; font-size: 0.92em">
+<div style="position: relative; max-width: 82rem; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 2rem 3rem; border-bottom: 1px solid rgba(255,255,255,0.12)">
+<div style="flex: 1 1 28rem; min-width: 0; padding-bottom: 2.5rem">
+<p style="display: inline-flex; align-items: center; gap: 0.5rem; margin: 0 0 1rem; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; padding: 0.3rem 0.9rem; font-family: 'JetBrains Mono', 'Noto Sans Devanagari', 'Noto Sans Oriya', monospace; font-size: 0.78em; letter-spacing: 0.08em; color: #5EEAD4"><span class="pr-pulse" style="width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #5EEAD4"></span>{{t.ftPill}}</p>
+<div style="font-family: Fraunces, 'Noto Sans Devanagari', 'Noto Sans Oriya', serif; font-weight: 600; font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.08; letter-spacing: -0.025em; color: #FFFFFF; margin-bottom: 0.9rem">{{t.ftBig1}} <em style="color: #F5B46A">{{t.ftBig2}}</em></div>
+<p style="margin: 0 0 1.5rem; color: #A9C4BC; max-width: 32em; font-size: 1.05em">{{t.ftSub}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 0.75rem">
+<a href="#start" style="background: #B4441D; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 0.85rem 1.5rem; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">{{t.cta1}}</a>
+<a href="#whatsapp" style="background: #25A55F; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 0.85rem 1.4rem; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 0.5rem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"></path></svg>WhatsApp</a>
+</div>
+</div>
+<div style="flex: 0 1 24rem; min-width: 15rem; position: relative; margin: 0 auto; align-self: flex-end">
+<div aria-hidden="true" style="position: absolute; left: 10%; right: 10%; bottom: 0.5rem; height: 2rem; border-radius: 50%; background: rgba(94,234,212,0.25); filter: blur(10px)"></div>
+<img class="pr-bob" src="/_blob/29321aa5369ece925d5c8ab14b08989d" alt="Revo holding a laptop, presenting your Google rating" style="position: relative; display: block; width: 100%; max-width: 21rem; margin: 0 auto">
+<div style="position: absolute; left: -4%; top: 28%; width: 44%; background: rgba(255,255,255,0.92); backdrop-filter: blur(6px); border: 1px solid rgba(94,234,212,0.7); border-radius: 0.9rem; padding: 0.6rem 0.7rem; color: #18211F; box-shadow: 0 0 22px rgba(94,234,212,0.45); font-size: 0.82em; line-height: 1.3">
+<div style="display: flex; align-items: center; justify-content: space-between; font-weight: 700"><span>Google</span><span style="font-family: Fraunces, serif; font-size: 1.6em">{{biz.rating}}</span></div>
+<div style="color: #E9A320; letter-spacing: 0.06em">★★★★★</div>
+<div class="{{anim}}" style="font-size: 0.85em; color: #4E5B57; margin-top: 0.2rem">{{biz.name}}</div>
+</div>
+<div style="position: absolute; right: -3%; top: 12%; background: #F0A13A; color: #18211F; border-radius: 999px; padding: 0.3rem 0.75rem; font-weight: 700; font-size: 0.78em; box-shadow: 0 8px 20px rgba(0,0,0,0.3)">{{t.ftChip}}</div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 2rem; padding: 2.5rem 0">
+<div>
+<div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.8rem">
+<svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0F6B66"></rect><path d="M22 50 V16 H35 a11 11 0 0 1 0 22 H22" fill="none" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M34 20.8 L35.53 24.9 L39.9 25.08 L36.47 27.8 L37.64 32.02 L34 29.6 L30.36 32.02 L31.53 27.8 L28.1 25.08 L32.47 24.9 Z" fill="#F0A13A"></path><circle cx="47" cy="48" r="5.5" fill="#B4441D" stroke="#FFFFFF" stroke-width="2"></circle></svg>
+<span style="font-family: Fraunces, serif; font-weight: 600; font-size: 1.35em; color: #FFFFFF">Pic<span style="color: #5EEAD4">review</span></span>
+</div>
+<p style="margin: 0 0 1rem">{{t.ftTag}}</p>
+<div style="display: flex; gap: 0.5rem">
+<a href="#instagram" aria-label="Instagram" style="width: 2.5rem; height: 2.5rem; border-radius: 50%; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle></svg></a>
+<a href="#facebook" aria-label="Facebook" style="width: 2.5rem; height: 2.5rem; border-radius: 50%; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.8c0-.8.3-1.4 1.5-1.4h1.5V4.9c-.3 0-1.2-.1-2.2-.1-2.2 0-3.6 1.3-3.6 3.7v2h-2.5v3h2.5V21"></path></svg></a>
+<a href="#youtube" aria-label="YouTube" style="width: 2.5rem; height: 2.5rem; border-radius: 50%; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"></rect><path d="m10 9 5 3-5 3z"></path></svg></a>
+</div>
+</div>
+<nav aria-label="{{t.ftProd}}"><h3 style="color: #FFFFFF; font-size: 1em; margin: 0 0 0.8rem">{{t.ftProd}}</h3><div style="display: grid; gap: 0.45rem"><a href="#how" style="color: #C9D6D0; text-decoration: none">{{t.navHow}}</a><a href="#features" style="color: #C9D6D0; text-decoration: none">{{t.navFeat}}</a><a href="#plans" style="color: #C9D6D0; text-decoration: none">{{t.navPrice}}</a><a href="#faq" style="color: #C9D6D0; text-decoration: none">{{t.navFaq}}</a><a href="Simulator.dc.html" style="color: #F5B46A; text-decoration: none; font-weight: 600">{{t.navDemo}}</a><a href="#seo" style="color: #C9D6D0; text-decoration: none">{{t.navSeo}}</a></div></nav>
+<nav aria-label="{{t.navInd}}"><h3 style="color: #FFFFFF; font-size: 1em; margin: 0 0 0.8rem">{{t.navInd}}</h3><div style="display: grid; gap: 0.45rem"><sc-for list="{{indLinksFt}}" as="il" hint-placeholder-count="7"><a href="{{il.href}}" style="color: #C9D6D0; text-decoration: none">{{il.name}}</a></sc-for></div></nav>
+<nav aria-label="{{t.ftComp}}"><h3 style="color: #FFFFFF; font-size: 1em; margin: 0 0 0.8rem">{{t.ftComp}}</h3><div style="display: grid; gap: 0.45rem"><a href="#about" style="color: #C9D6D0; text-decoration: none">{{t.ftAbout}}</a><a href="Contact.dc.html" style="color: #C9D6D0; text-decoration: none">{{t.ftContact}}</a><a href="#privacy" style="color: #C9D6D0; text-decoration: none">{{t.ftPriv}}</a><a href="#terms" style="color: #C9D6D0; text-decoration: none">{{t.ftTerms}}</a></div></nav>
+<div><h3 style="color: #FFFFFF; font-size: 1em; margin: 0 0 0.8rem">{{t.ftLang}}</h3><div style="display: grid; gap: 0.45rem; justify-items: start">
+<sc-for list="{{ftLangs}}" as="l" hint-placeholder-count="3"><button type="button" onClick="{{l.pick}}" style="background: none; border: 0; padding: 0; font: inherit; color: #C9D6D0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; min-height: 28px">{{l.label}}</button></sc-for>
+</div></div>
+</div>
+<div aria-hidden="true" style="font-family: Fraunces, serif; font-weight: 700; font-size: clamp(4rem, 15vw, 15rem); line-height: 0.8; letter-spacing: -0.05em; color: rgba(255,255,255,0.05); white-space: nowrap; text-align: center; margin-bottom: -0.12em; user-select: none">Picreview</div>
+<div style="position: relative; border-top: 1px solid rgba(255,255,255,0.12); padding: 1.25rem 0 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; font-size: 0.85em; color: #A9BAB3">
+<span>{{t.ftRights}}</span>
+<span>{{t.ftDisc}}</span>
+</div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":13400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { lang: 'en', step: 0, open: 0, biz: 0, ind: 0, plan: 3 };
+  }
+  componentDidMount() {
+    this.timer = setInterval(() => this.setState((s) => ({ biz: (s.biz + 1) % 5 })), 3200);
+    this.stepTimer = setInterval(() => {
+      if (this.hover || Date.now() < (this.pauseUntil || 0)) return;
+      this.setState((s) => ({ step: (s.step + 1) % 6, stepRun: (s.stepRun || 0) + 1, stepPaused: false }));
+    }, 4500);
+  }
+  componentWillUnmount() { clearInterval(this.timer); clearInterval(this.stepTimer); }
+  businesses() {
+    return [
+      { name: 'Ganesh Sweets', rating: '4.8', review: 'Kaju katli was fresh and perfectly sweet!', reviewer: 'Neha P.', handle: '@neha.foodie', ig: true },
+      { name: 'Heaven Inn Restaurants', rating: '4.7', review: 'Loved the paneer tikka and the quick service.', reviewer: 'Arjun M.', handle: '@arjun_eats', ig: false },
+      { name: 'Style Parlour', rating: '4.9', review: 'Best haircut I have had in years. Very hygienic!', reviewer: 'Priya S.', handle: '@priya.styles', ig: true },
+      { name: 'Relax SPA', rating: '4.8', review: 'So calming. The aroma massage was perfect.', reviewer: 'Kavya R.', handle: '@kavya.relax', ig: true },
+      { name: 'Seva Clinic', rating: '4.9', review: 'Doctor explained everything patiently. No long wait.', reviewer: 'Ramesh K.', handle: '@ramesh.k', ig: false }
+    ];
+  }
+  industries() {
+    return [
+      { outfit: 'chef', city: 'Bhubaneswar', lang: 'or', review: 'Dalma and chhena poda tasted just like home. Quick service too.', stand: 'ଖାଦ୍ୟ ଭଲ ଲାଗିଲା? 10 ସେକେଣ୍ଡରେ Google ରେ କୁହନ୍ତୁ।' },
+      { outfit: 'salon', city: 'Bengaluru', lang: 'en', review: 'Loved my hair spa. Gentle staff and a spotless studio.', stand: 'Love your new look? Rate us on Google and follow for offers.' },
+      { outfit: 'doctor', city: 'Patna', lang: 'hi', review: 'The doctor listened patiently and explained every report. Very little waiting.', stand: 'विज़िट से संतुष्ट? Google पर रिव्यू देकर दूसरे मरीज़ों की मदद करें।' },
+      { outfit: 'retail', city: 'Cuttack', lang: 'or', review: 'Lovely range of sarees at fair prices. Billing was quick.', stand: 'ଯାହା ଦରକାର ଥିଲା ମିଳିଲା? Google ରେ ରେଟିଂ ଦିଅନ୍ତୁ।' },
+      { outfit: 'gym', city: 'Delhi', lang: 'hi', review: 'Trainers actually track your progress. Clean machines, great energy.', stand: 'गोल्स पूरे हो रहे हैं? Google पर हमें रिव्यू दें।' },
+      { outfit: 'hotel', city: 'Puri', lang: 'en', review: 'Sea-facing room, warm staff and a superb breakfast. Will return!', stand: 'Enjoyed your stay by the sea? Share it on Google.' },
+      { outfit: 'suit', city: 'Anywhere in India', lang: 'en', review: 'Car service was done on time and everything was explained clearly.', stand: 'Happy with us? Rate us on Google in 10 seconds.' }
+    ];
+  }
+  dict() {
+    return {
+      en: {
+        announce: 'New: NFC tap cards — one tap opens your Google review page.',
+        navHow: 'How it works', navDemo: 'Try demo', navSeo: 'Free SEO check', navFeat: 'Features', navInd: 'Industries', navPrice: 'Pricing', navFaq: 'FAQ', login: 'Log in', start: 'Start free',
+        eyebrow: 'Meet Revo · your AI review assistant',
+        h1a: 'Grow your', h1b: 'Google stars.',
+        lead: 'Happy customers, seen by everyone.',
+        sub: 'Picreview turns every happy visit into a genuine Google review — with a QR stand, NFC card or WhatsApp link — then invites the customer to follow you on Instagram and Facebook.',
+        cta1: 'Get your free review QR', cta2: 'See every feature', cta3: 'See how it works →',
+        bubble: 'Hi! I’m Revo', nowGrowing: 'Now growing', newReview: 'New Google review', newFollower: 'New follower',
+        cats: ['Sweet shop', 'Restaurant', 'Salon', 'Spa', 'Clinic'], followIg: 'followed you on Instagram', followFb: 'liked your Facebook page',
+        stepsKicker: 'How it works', stepsTitle: 'From the counter to Google, in one easy flow.',
+        steps: [
+          ['Scan', '01 · SCAN', 'One scan at the counter', 'A QR stand on the counter or an NFC card at billing. Customers scan with any phone — no app, no login.', 'Enjoyed your visit?', 'Scan & rate in 10 seconds'],
+          ['Rate', '02 · RATE', 'A rating in one tap', 'A clean page in their own language asks how the visit was. Every customer is asked, whatever their rating.', 'How was your visit?', 'Tap a star'],
+          ['Post', '03 · POST', 'Straight to your Google review box', 'One tap opens your Google listing with the review box ready. They write it and post it themselves.', 'Post your review on Google', 'Opens in Google Maps'],
+          ['Follow', '04 · FOLLOW', 'A follower, not just a review', 'Next, Revo suggests your Instagram and Facebook pages, so customers keep seeing your offers.', 'Stay connected', 'Follow us for offers'],
+          ['Alert', '05 · ALERT', 'New review? You hear first', 'Get a WhatsApp alert for every new Google review and every new follower from your stand.', 'New 5★ review on Google', 'Ganesh Sweets · just now'],
+          ['Grow', '06 · GROW', 'Watch your stars climb', 'Weekly reports show scans, reviews, rating trend and followers — branch by branch.', 'Google rating', 'Sample · last 6 months']
+        ],
+        actShop: 'Ganesh Sweets · Today’s activity', actMeta: '3 scans · 2 reviews · 1 follower',
+        r1b: 'Posted', r1m: 'Anjali R. · Odia', r1t: 'Scanned the counter QR and posted a 5★ Google review.',
+        r2b: 'Followed', r2m: 'Rohit K. · English', r2t: 'Left a review, then followed you on Instagram.',
+        r3b: 'Pending', r3m: 'Walk-in customer', r3t: 'Tapped the NFC card at billing — a WhatsApp reminder goes tomorrow.',
+        act1: 'Every scan,', act2: 'tracked by Revo.',
+        f1t: 'Every customer asked', f1d: 'No filtering — always Google-safe.',
+        f2t: 'In their language', f2d: 'All 22 Indian languages, plus English.',
+        f3t: 'QR, NFC & WhatsApp', f3d: 'Ask at the counter or after the bill.',
+        f4t: 'Follow prompts', f4d: 'Instagram and Facebook in one tap.',
+        f5t: 'WhatsApp alerts', f5d: 'Know the moment a review lands.',
+        f6t: 'Branch reports', f6d: 'Scans, reviews and followers per outlet.',
+        actLink: 'See all features →',
+        indK: 'Industries', indT: 'Made for the businesses people look up on Google', indS: 'Revo dresses for your trade — with ready-made stand messages for your customers.',
+        inds: [['Clinics', 'Doctor', '“Happy with your visit? Help other patients find us.”'], ['Restaurants', 'Chef', '“Enjoyed your meal? Tell Google in 10 seconds.”'], ['Salons & spas', 'Stylist', '“Love your new look? Rate us and follow for offers.”'], ['Gyms', 'Trainer', '“Crushing your goals? Leave us a review.”'], ['Hotels', 'Concierge', '“Enjoyed your stay? Share it on Google.”'], ['Retail stores', 'Shop assistant', '“Found what you needed? Rate us on Google.”']],
+        indK: "Industries", indT1: "Made for your trade.", indT2: "Connected to Google, Instagram and WhatsApp.", indS: "Pick your business to see an example: the review a customer leaves, the stand message in their language, and the follow prompt that comes next.", standLabel: "QR stand message", thenLabel: "Then, one tap to", exampleNote: "Example review and stand message", worksWith: "Works with", indTabs: ["Restaurants", "Salons & spas", "Clinics", "Retail", "Gyms", "Hotels", "Others"], indTypes: ["Restaurant", "Salon", "Clinic", "Saree store", "Gym", "Hotel", "Other business"], indFollow: ["Follow on Instagram for weekend specials", "Follow on Instagram for new looks and offers", "Like the Facebook page for health-camp updates", "Follow on Instagram for new arrivals", "Follow on Instagram for workout tips", "Like the Facebook page for seasonal deals", "Follow on Instagram for offers and news"], indLinks: ["See all features for restaurants →", "See all features for salons & spas →", "See all features for clinics →", "See all features for retail →", "See all features for gyms →", "See all features for hotels →", "See all features for other businesses →"], langNames: {"or": "Odia", "hi": "Hindi", "en": "English"}, actSub: "Revo keeps a live feed of every scan, review and follow, so you always know what is working.",
+        plK: "Plans", plT: "A plan for every size of business", plS: "Plans grow with the number of locations you run. Every plan starts free, with no card needed.", plQ: "How many locations do you run?", plUnit1: "location", plUnitN: "locations", plSentA: "You’d be on", plSentB: "with {n} review links and {u} team logins: one for the owner plus one per location.", plMinus: "Fewer locations", plPlus: "More locations", plCta: "Start free", plSales: "Talk to sales", plGrid: "Each square is one location. Tap one to choose.", plTiers: [["Starter", "1 location", "1 review link · QR stand"], ["Growth", "2–5 locations", "QR stands + NFC cards"], ["Multi-location", "6–25 locations", "Branch reports · leaderboard"], ["Enterprise", "26+ locations", "Dedicated manager · white-label"]], faqThink: "Hmm… what do people usually ask?", faqAsk: "Still curious?", faqAskD: "Our team answers within one business day.", faqAskBtn: "Ask the team →", ftPill: "REVO · ALWAYS ON", ftBig1: "Every happy customer,", ftBig2: "one tap from a 5★ review.", ftSub: "Grow your Google rating and social following with Picreview, in every Indian language.", ftChip: "★ Sample rating", ftLang: "Language",
+        priceK: 'Pricing', priceT: 'Prices in rupees. Simple and clear.', priceS: 'Start free, upgrade when the reviews start flowing.',
+        p1n: 'Starter', p1s: 'For one shop or clinic', p1f: ['1 location', '1 QR stand', 'Instagram & Facebook follow page', 'Monthly report'], p1c: 'Choose Starter',
+        p2n: 'Growth', p2s: 'For busy businesses', p2f: ['Everything in Starter', '5 QR stands + 5 NFC cards', 'WhatsApp review requests', 'WhatsApp alerts', 'Staff leaderboard'], p2c: 'Choose Growth',
+        p3n: 'Multi-location', p3s: 'For chains & agencies', p3f: ['Everything in Growth', 'Unlimited branches', 'Branch-wise reports', 'White-label for agencies'], p3c: 'Talk to us',
+        perMonth: '/month', gst: 'Prices exclude 18% GST.', popular: 'Most popular',
+        faqT: 'Questions about Google reviews',
+        faqs: [
+          ['Do you post fake or paid reviews?', 'Never. Every review is written by a real customer from their own Google account. Picreview only makes it quick to reach your review page, which keeps your listing safe under Google’s policies.'],
+          ['Do customers need to install an app?', 'No. Scanning the QR or tapping the NFC card opens a page in their phone browser, and one more tap opens your Google review box.'],
+          ['How do the Instagram and Facebook follow prompts work?', 'After the review, the same page shows Follow buttons for your Instagram and Facebook pages, so customers can follow you in one tap.'],
+          ['Can I use it for more than one branch?', 'Yes. Each branch gets its own review link, QR stand and report, all managed from one login.'],
+          ['How long does setup take?', 'Add your Google Business Profile link and social pages, choose a stand design, and your review page is live. Printed stands and NFC cards are shipped to you.']
+        ],
+        ctaT: 'Let Revo start collecting your Google reviews this week', ctaS: 'Set up your review page, print your QR stand and connect Instagram & Facebook in minutes.', ctaB2: 'Book a demo',
+        ftTag: 'More Google reviews. More followers. More repeat customers.', ftProd: 'Product', ftComp: 'Company', ftAbout: 'About', ftContact: 'Contact', ftPriv: 'Privacy', ftTerms: 'Terms',
+        ftRights: '© 2026 Picreview. All rights reserved.', ftDisc: 'Picreview is not affiliated with Google, Instagram or Facebook.'
+      },
+      hi: {
+        announce: 'नया: NFC टैप कार्ड — एक टैप में आपका Google रिव्यू पेज खुलता है।',
+        navHow: 'कैसे काम करता है', navDemo: 'डेमो देखें', navSeo: 'मुफ़्त SEO जाँच', navFeat: 'फ़ीचर्स', navInd: 'इंडस्ट्री', navPrice: 'कीमत', navFaq: 'सवाल-जवाब', login: 'लॉग इन', start: 'मुफ़्त शुरू करें',
+        eyebrow: 'मिलिए Revo से · आपका AI रिव्यू असिस्टेंट',
+        h1a: 'बढ़ाइए अपने', h1b: 'Google स्टार्स।',
+        lead: 'खुश ग्राहक, सबको दिखें।',
+        sub: 'Picreview हर खुश ग्राहक को असली Google रिव्यू तक पहुँचाता है — QR स्टैंड, NFC कार्ड या WhatsApp लिंक से — और फिर उन्हें आपके Instagram और Facebook को फ़ॉलो करने के लिए कहता है।',
+        cta1: 'मुफ़्त रिव्यू QR पाएँ', cta2: 'सभी फ़ीचर्स देखें', cta3: 'कैसे काम करता है →',
+        bubble: 'नमस्ते! मैं Revo हूँ', nowGrowing: 'अभी बढ़ रहा है', newReview: 'नया Google रिव्यू', newFollower: 'नया फ़ॉलोअर',
+        cats: ['मिठाई की दुकान', 'रेस्टोरेंट', 'सैलून', 'स्पा', 'क्लिनिक'], followIg: 'ने Instagram पर आपको फ़ॉलो किया', followFb: 'ने आपका Facebook पेज लाइक किया',
+        stepsKicker: 'कैसे काम करता है', stepsTitle: 'काउंटर से Google तक, एक आसान सफ़र।',
+        steps: [
+          ['स्कैन', '01 · स्कैन', 'काउंटर पर एक स्कैन', 'काउंटर पर QR स्टैंड या बिलिंग पर NFC कार्ड। ग्राहक किसी भी फ़ोन से स्कैन करे — न ऐप, न लॉगिन।', 'विज़िट अच्छी लगी?', '10 सेकंड में स्कैन करके रेटिंग दें'],
+          ['रेटिंग', '02 · रेटिंग', 'एक टैप में रेटिंग', 'उनकी भाषा में एक साफ़ पेज पूछता है कि अनुभव कैसा रहा। हर ग्राहक से पूछा जाता है, रेटिंग कुछ भी हो।', 'आपकी विज़िट कैसी रही?', 'एक स्टार पर टैप करें'],
+          ['पोस्ट', '03 · पोस्ट', 'सीधे आपके Google रिव्यू बॉक्स में', 'एक टैप में आपकी Google लिस्टिंग रिव्यू बॉक्स के साथ खुलती है। ग्राहक खुद लिखकर पोस्ट करते हैं।', 'Google पर रिव्यू पोस्ट करें', 'Google Maps में खुलता है'],
+          ['फ़ॉलो', '04 · फ़ॉलो', 'सिर्फ़ रिव्यू नहीं, फ़ॉलोअर भी', 'इसके बाद Revo आपके Instagram और Facebook पेज सुझाता है, ताकि ग्राहक आपके ऑफ़र देखते रहें।', 'जुड़े रहिए', 'ऑफ़र के लिए फ़ॉलो करें'],
+          ['अलर्ट', '05 · अलर्ट', 'नया रिव्यू? सबसे पहले आपको पता', 'हर नए Google रिव्यू और हर नए फ़ॉलोअर का अलर्ट WhatsApp पर पाएँ।', 'Google पर नया 5★ रिव्यू', 'Ganesh Sweets · अभी'],
+          ['ग्रोथ', '06 · ग्रोथ', 'बढ़ते स्टार्स देखिए', 'हर हफ़्ते की रिपोर्ट में स्कैन, रिव्यू, रेटिंग और फ़ॉलोअर्स — हर ब्रांच के लिए।', 'Google रेटिंग', 'सैंपल · पिछले 6 महीने']
+        ],
+        actShop: 'Ganesh Sweets · आज की गतिविधि', actMeta: '3 स्कैन · 2 रिव्यू · 1 फ़ॉलोअर',
+        r1b: 'पोस्ट हुआ', r1m: 'अंजलि आर. · ओड़िया', r1t: 'काउंटर QR स्कैन किया और Google पर 5★ रिव्यू पोस्ट किया।',
+        r2b: 'फ़ॉलो किया', r2m: 'रोहित के. · English', r2t: 'रिव्यू दिया, फिर Instagram पर आपको फ़ॉलो किया।',
+        r3b: 'बाकी', r3m: 'वॉक-इन ग्राहक', r3t: 'बिलिंग पर NFC कार्ड टैप किया — कल WhatsApp पर रिमाइंडर जाएगा।',
+        act1: 'हर स्कैन,', act2: 'Revo के साथ ट्रैक।',
+        f1t: 'हर ग्राहक से पूछें', f1d: 'कोई फ़िल्टर नहीं — हमेशा Google-सुरक्षित।',
+        f2t: 'उनकी भाषा में', f2d: 'सभी 22 भारतीय भाषाएँ और English।',
+        f3t: 'QR, NFC और WhatsApp', f3d: 'काउंटर पर या बिल के बाद पूछें।',
+        f4t: 'फ़ॉलो प्रॉम्प्ट', f4d: 'एक टैप में Instagram और Facebook।',
+        f5t: 'WhatsApp अलर्ट', f5d: 'रिव्यू आते ही पता चले।',
+        f6t: 'ब्रांच रिपोर्ट', f6d: 'हर आउटलेट के स्कैन, रिव्यू और फ़ॉलोअर्स।',
+        actLink: 'सभी फ़ीचर्स देखें →',
+        indK: 'इंडस्ट्री', indT: 'उन व्यवसायों के लिए जिन्हें लोग Google पर ढूँढते हैं', indS: 'हर व्यवसाय के लिए Revo की अपनी ड्रेस — और ग्राहकों के लिए तैयार स्टैंड मैसेज।',
+        inds: [['क्लिनिक', 'डॉक्टर', '“विज़िट से संतुष्ट? दूसरे मरीज़ों को हमें ढूँढने में मदद करें।”'], ['रेस्टोरेंट', 'शेफ़', '“खाना पसंद आया? 10 सेकंड में Google को बताइए।”'], ['सैलून और स्पा', 'स्टाइलिस्ट', '“नया लुक पसंद आया? रेटिंग दें और ऑफ़र के लिए फ़ॉलो करें।”'], ['जिम', 'ट्रेनर', '“गोल्स पूरे हो रहे हैं? हमें रिव्यू दें।”'], ['होटल', 'कंसीयर्ज', '“ठहरना अच्छा लगा? Google पर बताइए।”'], ['रिटेल स्टोर', 'शॉप असिस्टेंट', '“जो चाहिए था, मिला? Google पर रेटिंग दें।”']],
+        indK: "इंडस्ट्री", indT1: "आपके व्यवसाय के लिए बना।", indT2: "Google, Instagram और WhatsApp से जुड़ा।", indS: "अपना व्यवसाय चुनें और उदाहरण देखें: ग्राहक का रिव्यू, उनकी भाषा में स्टैंड मैसेज, और उसके बाद आने वाला फ़ॉलो प्रॉम्प्ट।", standLabel: "QR स्टैंड मैसेज", thenLabel: "फिर, एक टैप में", exampleNote: "उदाहरण रिव्यू और स्टैंड मैसेज", worksWith: "इनके साथ काम करता है", indTabs: ["रेस्टोरेंट", "सैलून और स्पा", "क्लिनिक", "रिटेल", "जिम", "होटल", "अन्य"], indTypes: ["रेस्टोरेंट", "सैलून", "क्लिनिक", "साड़ी स्टोर", "जिम", "होटल", "अन्य व्यवसाय"], indFollow: ["वीकेंड स्पेशल के लिए Instagram पर फ़ॉलो करें", "नए लुक और ऑफ़र के लिए Instagram पर फ़ॉलो करें", "हेल्थ कैंप अपडेट के लिए Facebook पेज लाइक करें", "नए कलेक्शन के लिए Instagram पर फ़ॉलो करें", "वर्कआउट टिप्स के लिए Instagram पर फ़ॉलो करें", "सीज़नल डील्स के लिए Facebook पेज लाइक करें", "ऑफ़र और खबरों के लिए Instagram पर फ़ॉलो करें"], indLinks: ["रेस्टोरेंट के सभी फ़ीचर्स देखें →", "सैलून और स्पा के सभी फ़ीचर्स देखें →", "क्लिनिक के सभी फ़ीचर्स देखें →", "रिटेल के सभी फ़ीचर्स देखें →", "जिम के सभी फ़ीचर्स देखें →", "होटल के सभी फ़ीचर्स देखें →", "अन्य व्यवसायों के सभी फ़ीचर्स देखें →"], langNames: {"or": "ओड़िया", "hi": "हिंदी", "en": "अंग्रेज़ी"}, actSub: "Revo हर स्कैन, रिव्यू और फ़ॉलो की लाइव फ़ीड रखता है, ताकि आपको हमेशा पता रहे कि क्या काम कर रहा है।",
+        plK: "प्लान", plT: "हर आकार के व्यवसाय के लिए एक प्लान", plS: "प्लान आपकी लोकेशन की संख्या के साथ बढ़ते हैं। हर प्लान मुफ़्त शुरू होता है, कार्ड की ज़रूरत नहीं।", plQ: "आपकी कितनी लोकेशन हैं?", plUnit1: "लोकेशन", plUnitN: "लोकेशन", plSentA: "आप होंगे", plSentB: "प्लान पर — {n} रिव्यू लिंक और {u} टीम लॉगिन के साथ: एक मालिक के लिए और हर लोकेशन के लिए एक।", plMinus: "कम लोकेशन", plPlus: "ज़्यादा लोकेशन", plCta: "मुफ़्त शुरू करें", plSales: "सेल्स से बात करें", plGrid: "हर चौकोर एक लोकेशन है। चुनने के लिए टैप करें।", plTiers: [["स्टार्टर", "1 लोकेशन", "1 रिव्यू लिंक · QR स्टैंड"], ["ग्रोथ", "2–5 लोकेशन", "QR स्टैंड + NFC कार्ड"], ["मल्टी-लोकेशन", "6–25 लोकेशन", "ब्रांच रिपोर्ट · लीडरबोर्ड"], ["एंटरप्राइज़", "26+ लोकेशन", "डेडिकेटेड मैनेजर · व्हाइट-लेबल"]], faqThink: "हम्म… लोग आमतौर पर क्या पूछते हैं?", faqAsk: "अभी भी सवाल है?", faqAskD: "हमारी टीम एक कार्य-दिवस में जवाब देती है।", faqAskBtn: "टीम से पूछें →", ftPill: "REVO · हमेशा ऑन", ftBig1: "हर खुश ग्राहक,", ftBig2: "5★ रिव्यू से बस एक टैप दूर।", ftSub: "Picreview के साथ अपनी Google रेटिंग और सोशल फ़ॉलोइंग बढ़ाइए — हर भारतीय भाषा में।", ftChip: "★ सैंपल रेटिंग", ftLang: "भाषा",
+        priceK: 'कीमत', priceT: 'रुपयों में कीमत। सीधी और साफ़।', priceS: 'मुफ़्त शुरू करें, रिव्यू आने लगें तो अपग्रेड करें।',
+        p1n: 'स्टार्टर', p1s: 'एक दुकान या क्लिनिक के लिए', p1f: ['1 लोकेशन', '1 QR स्टैंड', 'Instagram और Facebook फ़ॉलो पेज', 'मासिक रिपोर्ट'], p1c: 'स्टार्टर चुनें',
+        p2n: 'ग्रोथ', p2s: 'व्यस्त व्यवसायों के लिए', p2f: ['स्टार्टर की सभी सुविधाएँ', '5 QR स्टैंड + 5 NFC कार्ड', 'WhatsApp रिव्यू रिक्वेस्ट', 'WhatsApp अलर्ट', 'स्टाफ़ लीडरबोर्ड'], p2c: 'ग्रोथ चुनें',
+        p3n: 'मल्टी-लोकेशन', p3s: 'चेन और एजेंसियों के लिए', p3f: ['ग्रोथ की सभी सुविधाएँ', 'अनलिमिटेड ब्रांच', 'ब्रांच-वार रिपोर्ट', 'एजेंसियों के लिए व्हाइट-लेबल'], p3c: 'हमसे बात करें',
+        perMonth: '/महीना', gst: 'कीमतों में 18% GST शामिल नहीं है।', popular: 'सबसे लोकप्रिय',
+        faqT: 'Google रिव्यू के बारे में सवाल',
+        faqs: [
+          ['क्या आप नकली या पेड रिव्यू पोस्ट करते हैं?', 'कभी नहीं। हर रिव्यू असली ग्राहक अपने Google अकाउंट से लिखता है। Picreview बस उन्हें आपके रिव्यू पेज तक जल्दी पहुँचाता है, जिससे आपकी लिस्टिंग Google की नीतियों के तहत सुरक्षित रहती है।'],
+          ['क्या ग्राहकों को ऐप इंस्टॉल करना होगा?', 'नहीं। QR स्कैन करने या NFC कार्ड टैप करने पर फ़ोन के ब्राउज़र में पेज खुलता है, और एक और टैप में आपका Google रिव्यू बॉक्स।'],
+          ['Instagram और Facebook फ़ॉलो प्रॉम्प्ट कैसे काम करता है?', 'रिव्यू देने के बाद उसी पेज पर आपके Instagram और Facebook के फ़ॉलो बटन दिखते हैं, ताकि ग्राहक एक टैप में फ़ॉलो कर सकें।'],
+          ['क्या एक से ज़्यादा ब्रांच के लिए इस्तेमाल कर सकते हैं?', 'हाँ। हर ब्रांच को अपना रिव्यू लिंक, QR स्टैंड और रिपोर्ट मिलती है, और सब एक लॉगिन से मैनेज होता है।'],
+          ['सेटअप में कितना समय लगता है?', 'अपना Google Business Profile लिंक और सोशल पेज जोड़ें, स्टैंड डिज़ाइन चुनें, और आपका रिव्यू पेज लाइव। छपे हुए स्टैंड और NFC कार्ड आपको भेजे जाते हैं।']
+        ],
+        ctaT: 'इसी हफ़्ते Revo के साथ Google रिव्यू जुटाना शुरू करें', ctaS: 'अपना रिव्यू पेज बनाएँ, QR स्टैंड प्रिंट करें और मिनटों में Instagram और Facebook जोड़ें।', ctaB2: 'डेमो बुक करें',
+        ftTag: 'ज़्यादा Google रिव्यू। ज़्यादा फ़ॉलोअर्स। ज़्यादा लौटने वाले ग्राहक।', ftProd: 'प्रोडक्ट', ftComp: 'कंपनी', ftAbout: 'हमारे बारे में', ftContact: 'संपर्क', ftPriv: 'प्राइवेसी', ftTerms: 'शर्तें',
+        ftRights: '© 2026 Picreview. सर्वाधिकार सुरक्षित।', ftDisc: 'Picreview का Google, Instagram या Facebook से कोई संबंध नहीं है।'
+      },
+      or: {
+        announce: 'ନୂଆ: NFC ଟ୍ୟାପ୍ କାର୍ଡ — ଗୋଟିଏ ଟ୍ୟାପ୍‌ରେ ଆପଣଙ୍କ Google ରିଭ୍ୟୁ ପେଜ୍ ଖୋଲେ।',
+        navHow: 'କିପରି କାମ କରେ', navDemo: 'ଡେମୋ ଦେଖନ୍ତୁ', navSeo: 'ମାଗଣା SEO ଯାଞ୍ଚ', navFeat: 'ଫିଚର୍ସ', navInd: 'ବ୍ୟବସାୟ', navPrice: 'ମୂଲ୍ୟ', navFaq: 'ପ୍ରଶ୍ନୋତ୍ତର', login: 'ଲଗ୍ ଇନ୍', start: 'ମାଗଣା ଆରମ୍ଭ',
+        eyebrow: 'Revo ଙ୍କୁ ଭେଟନ୍ତୁ · ଆପଣଙ୍କ AI ରିଭ୍ୟୁ ସହାୟକ',
+        h1a: 'ବଢ଼ାନ୍ତୁ ଆପଣଙ୍କ', h1b: 'Google ଷ୍ଟାର୍ସ।',
+        lead: 'ଖୁସି ଗ୍ରାହକ, ସମସ୍ତଙ୍କୁ ଦେଖାଯାଉ।',
+        sub: 'Picreview ପ୍ରତ୍ୟେକ ଖୁସି ଗ୍ରାହକଙ୍କୁ ପ୍ରକୃତ Google ରିଭ୍ୟୁ ପର୍ଯ୍ୟନ୍ତ ପହଞ୍ଚାଏ — QR ଷ୍ଟାଣ୍ଡ, NFC କାର୍ଡ କିମ୍ବା WhatsApp ଲିଙ୍କ ଦ୍ୱାରା — ତା’ପରେ ସେମାନଙ୍କୁ ଆପଣଙ୍କ Instagram ଓ Facebook ଫଲୋ କରିବାକୁ କହେ।',
+        cta1: 'ମାଗଣା ରିଭ୍ୟୁ QR ପାଆନ୍ତୁ', cta2: 'ସମସ୍ତ ଫିଚର୍ସ ଦେଖନ୍ତୁ', cta3: 'ଏହା କିପରି କାମ କରେ →',
+        bubble: 'ନମସ୍କାର! ମୁଁ Revo', nowGrowing: 'ଏବେ ବଢ଼ୁଛି', newReview: 'ନୂଆ Google ରିଭ୍ୟୁ', newFollower: 'ନୂଆ ଫଲୋଅର୍',
+        cats: ['ମିଠା ଦୋକାନ', 'ରେଷ୍ଟୁରାଣ୍ଟ', 'ସେଲୁନ୍', 'ସ୍ପା', 'କ୍ଲିନିକ୍'], followIg: 'Instagram ରେ ଆପଣଙ୍କୁ ଫଲୋ କଲେ', followFb: 'ଆପଣଙ୍କ Facebook ପେଜ୍ ଲାଇକ୍ କଲେ',
+        stepsKicker: 'ଏହା କିପରି କାମ କରେ', stepsTitle: 'କାଉଣ୍ଟରରୁ Google ପର୍ଯ୍ୟନ୍ତ, ଏକ ସହଜ ଯାତ୍ରା।',
+        steps: [
+          ['ସ୍କାନ୍', '01 · ସ୍କାନ୍', 'କାଉଣ୍ଟରରେ ଗୋଟିଏ ସ୍କାନ୍', 'କାଉଣ୍ଟରରେ QR ଷ୍ଟାଣ୍ଡ କିମ୍ବା ବିଲିଂରେ NFC କାର୍ଡ। ଗ୍ରାହକ ଯେକୌଣସି ଫୋନରେ ସ୍କାନ୍ କରନ୍ତି — ଆପ୍ ନାହିଁ, ଲଗଇନ୍ ନାହିଁ।', 'ଆପଣଙ୍କ ଅନୁଭବ ଭଲ ଲାଗିଲା କି?', '10 ସେକେଣ୍ଡରେ ସ୍କାନ୍ କରି ରେଟିଂ ଦିଅନ୍ତୁ'],
+          ['ରେଟିଂ', '02 · ରେଟିଂ', 'ଗୋଟିଏ ଟ୍ୟାପ୍‌ରେ ରେଟିଂ', 'ସେମାନଙ୍କ ଭାଷାରେ ଏକ ସଫା ପେଜ୍ ପଚାରେ ଅନୁଭବ କିପରି ଥିଲା। ରେଟିଂ ଯାହା ବି ହେଉ, ପ୍ରତ୍ୟେକ ଗ୍ରାହକଙ୍କୁ ପଚରାଯାଏ।', 'ଆପଣଙ୍କ ଅନୁଭବ କିପରି ଥିଲା?', 'ଗୋଟିଏ ଷ୍ଟାରରେ ଟ୍ୟାପ୍ କରନ୍ତୁ'],
+          ['ପୋଷ୍ଟ', '03 · ପୋଷ୍ଟ', 'ସିଧା ଆପଣଙ୍କ Google ରିଭ୍ୟୁ ବକ୍ସକୁ', 'ଗୋଟିଏ ଟ୍ୟାପ୍‌ରେ ଆପଣଙ୍କ Google ଲିଷ୍ଟିଂ ରିଭ୍ୟୁ ବକ୍ସ ସହ ଖୋଲେ। ଗ୍ରାହକ ନିଜେ ଲେଖି ପୋଷ୍ଟ କରନ୍ତି।', 'Google ରେ ରିଭ୍ୟୁ ପୋଷ୍ଟ କରନ୍ତୁ', 'Google Maps ରେ ଖୋଲେ'],
+          ['ଫଲୋ', '04 · ଫଲୋ', 'କେବଳ ରିଭ୍ୟୁ ନୁହେଁ, ଫଲୋଅର୍ ମଧ୍ୟ', 'ଏହା ପରେ Revo ଆପଣଙ୍କ Instagram ଓ Facebook ପେଜ୍ ସୁପାରିଶ କରେ, ଯାହାଦ୍ୱାରା ଗ୍ରାହକ ଆପଣଙ୍କ ଅଫର୍ ଦେଖୁଥିବେ।', 'ଯୋଡ଼ି ହୋଇ ରୁହନ୍ତୁ', 'ଅଫର୍ ପାଇଁ ଫଲୋ କରନ୍ତୁ'],
+          ['ଆଲର୍ଟ', '05 · ଆଲର୍ଟ', 'ନୂଆ ରିଭ୍ୟୁ? ପ୍ରଥମେ ଆପଣ ଜାଣିବେ', 'ପ୍ରତ୍ୟେକ ନୂଆ Google ରିଭ୍ୟୁ ଓ ନୂଆ ଫଲୋଅର୍‌ର ଆଲର୍ଟ WhatsApp ରେ ପାଆନ୍ତୁ।', 'Google ରେ ନୂଆ 5★ ରିଭ୍ୟୁ', 'Ganesh Sweets · ଏବେ'],
+          ['ଅଭିବୃଦ୍ଧି', '06 · ଅଭିବୃଦ୍ଧି', 'ଆପଣଙ୍କ ଷ୍ଟାର୍ସ ବଢ଼ୁଥିବା ଦେଖନ୍ତୁ', 'ସାପ୍ତାହିକ ରିପୋର୍ଟରେ ସ୍କାନ୍, ରିଭ୍ୟୁ, ରେଟିଂ ଓ ଫଲୋଅର୍ସ — ପ୍ରତ୍ୟେକ ଶାଖା ପାଇଁ।', 'Google ରେଟିଂ', 'ନମୁନା · ଗତ 6 ମାସ']
+        ],
+        actShop: 'Ganesh Sweets · ଆଜିର କାର୍ଯ୍ୟକଳାପ', actMeta: '3 ସ୍କାନ୍ · 2 ରିଭ୍ୟୁ · 1 ଫଲୋଅର୍',
+        r1b: 'ପୋଷ୍ଟ ହେଲା', r1m: 'ଅଞ୍ଜଳି ଆର୍. · ଓଡ଼ିଆ', r1t: 'କାଉଣ୍ଟର QR ସ୍କାନ୍ କରି Google ରେ 5★ ରିଭ୍ୟୁ ପୋଷ୍ଟ କଲେ।',
+        r2b: 'ଫଲୋ କଲେ', r2m: 'ରୋହିତ କେ. · English', r2t: 'ରିଭ୍ୟୁ ଦେଲେ, ତା’ପରେ Instagram ରେ ଆପଣଙ୍କୁ ଫଲୋ କଲେ।',
+        r3b: 'ବାକି ଅଛି', r3m: 'ୱାକ୍-ଇନ୍ ଗ୍ରାହକ', r3t: 'ବିଲିଂରେ NFC କାର୍ଡ ଟ୍ୟାପ୍ କଲେ — କାଲି WhatsApp ରେ ରିମାଇଣ୍ଡର ଯିବ।',
+        act1: 'ପ୍ରତ୍ୟେକ ସ୍କାନ୍,', act2: 'Revo ଦ୍ୱାରା ଟ୍ରାକ୍।',
+        f1t: 'ପ୍ରତ୍ୟେକ ଗ୍ରାହକଙ୍କୁ ପଚାରନ୍ତୁ', f1d: 'କୌଣସି ଫିଲ୍ଟର୍ ନାହିଁ — ସର୍ବଦା Google-ସୁରକ୍ଷିତ।',
+        f2t: 'ସେମାନଙ୍କ ଭାଷାରେ', f2d: 'ସମସ୍ତ 22ଟି ଭାରତୀୟ ଭାଷା ଓ English।',
+        f3t: 'QR, NFC ଓ WhatsApp', f3d: 'କାଉଣ୍ଟରରେ କିମ୍ବା ବିଲ୍ ପରେ ପଚାରନ୍ତୁ।',
+        f4t: 'ଫଲୋ ପ୍ରମ୍ପ୍ଟ', f4d: 'ଗୋଟିଏ ଟ୍ୟାପ୍‌ରେ Instagram ଓ Facebook।',
+        f5t: 'WhatsApp ଆଲର୍ଟ', f5d: 'ରିଭ୍ୟୁ ଆସିବା ମାତ୍ରେ ଜାଣନ୍ତୁ।',
+        f6t: 'ଶାଖା ରିପୋର୍ଟ', f6d: 'ପ୍ରତ୍ୟେକ ଆଉଟଲେଟର ସ୍କାନ୍, ରିଭ୍ୟୁ ଓ ଫଲୋଅର୍ସ।',
+        actLink: 'ସମସ୍ତ ଫିଚର୍ସ ଦେଖନ୍ତୁ →',
+        indK: 'ବ୍ୟବସାୟ', indT: 'ଲୋକମାନେ Google ରେ ଖୋଜୁଥିବା ବ୍ୟବସାୟ ପାଇଁ ତିଆରି', indS: 'ପ୍ରତ୍ୟେକ ବ୍ୟବସାୟ ପାଇଁ Revo ର ନିଜସ୍ୱ ପୋଷାକ — ଓ ଗ୍ରାହକଙ୍କ ପାଇଁ ତିଆରି ଷ୍ଟାଣ୍ଡ ମେସେଜ୍।',
+        inds: [['କ୍ଲିନିକ୍', 'ଡାକ୍ତର', '“ଆପଣଙ୍କ ଭିଜିଟ୍‌ରେ ସନ୍ତୁଷ୍ଟ? ଅନ୍ୟ ରୋଗୀଙ୍କୁ ଆମକୁ ଖୋଜିବାରେ ସାହାଯ୍ୟ କରନ୍ତୁ।”'], ['ରେଷ୍ଟୁରାଣ୍ଟ', 'ଶେଫ୍', '“ଖାଦ୍ୟ ଭଲ ଲାଗିଲା? 10 ସେକେଣ୍ଡରେ Google କୁ କୁହନ୍ତୁ।”'], ['ସେଲୁନ୍ ଓ ସ୍ପା', 'ଷ୍ଟାଇଲିଷ୍ଟ', '“ନୂଆ ଲୁକ୍ ଭଲ ଲାଗିଲା? ରେଟିଂ ଦିଅନ୍ତୁ ଓ ଅଫର୍ ପାଇଁ ଫଲୋ କରନ୍ତୁ।”'], ['ଜିମ୍', 'ଟ୍ରେନର୍', '“ଲକ୍ଷ୍ୟ ପୂରଣ ହେଉଛି? ଆମକୁ ରିଭ୍ୟୁ ଦିଅନ୍ତୁ।”'], ['ହୋଟେଲ୍', 'କନସିଅର୍ଜ', '“ରହଣି ଭଲ ଲାଗିଲା? Google ରେ ଜଣାନ୍ତୁ।”'], ['ରିଟେଲ୍ ଷ୍ଟୋର୍', 'ସପ୍ ଆସିଷ୍ଟାଣ୍ଟ', '“ଯାହା ଦରକାର ଥିଲା ମିଳିଲା? Google ରେ ରେଟିଂ ଦିଅନ୍ତୁ।”']],
+        indK: "ବ୍ୟବସାୟ", indT1: "ଆପଣଙ୍କ ବ୍ୟବସାୟ ପାଇଁ ତିଆରି।", indT2: "Google, Instagram ଓ WhatsApp ସହ ଯୋଡ଼ା।", indS: "ଆପଣଙ୍କ ବ୍ୟବସାୟ ବାଛନ୍ତୁ ଓ ଉଦାହରଣ ଦେଖନ୍ତୁ: ଗ୍ରାହକଙ୍କ ରିଭ୍ୟୁ, ସେମାନଙ୍କ ଭାଷାରେ ଷ୍ଟାଣ୍ଡ ମେସେଜ୍, ଓ ତା’ପରେ ଆସୁଥିବା ଫଲୋ ପ୍ରମ୍ପ୍ଟ।", standLabel: "QR ଷ୍ଟାଣ୍ଡ ମେସେଜ୍", thenLabel: "ତା’ପରେ, ଗୋଟିଏ ଟ୍ୟାପ୍‌ରେ", exampleNote: "ଉଦାହରଣ ରିଭ୍ୟୁ ଓ ଷ୍ଟାଣ୍ଡ ମେସେଜ୍", worksWith: "ଏଗୁଡ଼ିକ ସହ କାମ କରେ", indTabs: ["ରେଷ୍ଟୁରାଣ୍ଟ", "ସେଲୁନ୍ ଓ ସ୍ପା", "କ୍ଲିନିକ୍", "ରିଟେଲ୍", "ଜିମ୍", "ହୋଟେଲ୍", "ଅନ୍ୟାନ୍ୟ"], indTypes: ["ରେଷ୍ଟୁରାଣ୍ଟ", "ସେଲୁନ୍", "କ୍ଲିନିକ୍", "ଶାଢ଼ି ଷ୍ଟୋର୍", "ଜିମ୍", "ହୋଟେଲ୍", "ଅନ୍ୟ ବ୍ୟବସାୟ"], indFollow: ["ସପ୍ତାହାନ୍ତ ସ୍ପେସିଆଲ୍ ପାଇଁ Instagram ରେ ଫଲୋ କରନ୍ତୁ", "ନୂଆ ଲୁକ୍ ଓ ଅଫର୍ ପାଇଁ Instagram ରେ ଫଲୋ କରନ୍ତୁ", "ସ୍ୱାସ୍ଥ୍ୟ ଶିବିର ଅପଡେଟ୍ ପାଇଁ Facebook ପେଜ୍ ଲାଇକ୍ କରନ୍ତୁ", "ନୂଆ କଲେକ୍ସନ୍ ପାଇଁ Instagram ରେ ଫଲୋ କରନ୍ତୁ", "ୱର୍କଆଉଟ୍ ଟିପ୍ସ ପାଇଁ Instagram ରେ ଫଲୋ କରନ୍ତୁ", "ସିଜନାଲ୍ ଡିଲ୍ସ ପାଇଁ Facebook ପେଜ୍ ଲାଇକ୍ କରନ୍ତୁ", "ଅଫର୍ ଓ ଖବର ପାଇଁ Instagram ରେ ଫଲୋ କରନ୍ତୁ"], indLinks: ["ରେଷ୍ଟୁରାଣ୍ଟ ପାଇଁ ସମସ୍ତ ଫିଚର୍ସ ଦେଖନ୍ତୁ →", "ସେଲୁନ୍ ଓ ସ୍ପା ପାଇଁ ସମସ୍ତ ଫିଚର୍ସ ଦେଖନ୍ତୁ →", "କ୍ଲିନିକ୍ ପାଇଁ ସମସ୍ତ ଫିଚର୍ସ ଦେଖନ୍ତୁ →", "ରିଟେଲ୍ ପାଇଁ ସମସ୍ତ ଫିଚର୍ସ ଦେଖନ୍ତୁ →", "ଜିମ୍ ପାଇଁ ସମସ୍ତ ଫିଚର୍ସ ଦେଖନ୍ତୁ →", "ହୋଟେଲ୍ ପାଇଁ ସମସ୍ତ ଫିଚର୍ସ ଦେଖନ୍ତୁ →", "ଅନ୍ୟ ବ୍ୟବସାୟ ପାଇଁ ସମସ୍ତ ଫିଚର୍ସ ଦେଖନ୍ତୁ →"], langNames: {"or": "ଓଡ଼ିଆ", "hi": "ହିନ୍ଦୀ", "en": "ଇଂରାଜୀ"}, actSub: "Revo ପ୍ରତ୍ୟେକ ସ୍କାନ୍, ରିଭ୍ୟୁ ଓ ଫଲୋର ଲାଇଭ୍ ଫିଡ୍ ରଖେ, ଯାହାଦ୍ୱାରା କ’ଣ କାମ କରୁଛି ଆପଣ ସର୍ବଦା ଜାଣିବେ।",
+        plK: "ପ୍ଲାନ୍", plT: "ପ୍ରତ୍ୟେକ ଆକାରର ବ୍ୟବସାୟ ପାଇଁ ଏକ ପ୍ଲାନ୍", plS: "ଆପଣଙ୍କ ଲୋକେସନ୍ ସଂଖ୍ୟା ସହ ପ୍ଲାନ୍ ବଢ଼େ। ପ୍ରତ୍ୟେକ ପ୍ଲାନ୍ ମାଗଣାରେ ଆରମ୍ଭ, କାର୍ଡ ଦରକାର ନାହିଁ।", plQ: "ଆପଣଙ୍କର କେତୋଟି ଲୋକେସନ୍ ଅଛି?", plUnit1: "ଲୋକେସନ୍", plUnitN: "ଲୋକେସନ୍", plSentA: "ଆପଣ ରହିବେ", plSentB: "ପ୍ଲାନ୍‌ରେ — {n}ଟି ରିଭ୍ୟୁ ଲିଙ୍କ ଓ {u}ଟି ଟିମ୍ ଲଗଇନ୍ ସହ: ମାଲିକଙ୍କ ପାଇଁ ଗୋଟିଏ ଓ ପ୍ରତ୍ୟେକ ଲୋକେସନ୍ ପାଇଁ ଗୋଟିଏ।", plMinus: "କମ୍ ଲୋକେସନ୍", plPlus: "ଅଧିକ ଲୋକେସନ୍", plCta: "ମାଗଣାରେ ଆରମ୍ଭ କରନ୍ତୁ", plSales: "ସେଲ୍ସ ସହ କଥା ହୁଅନ୍ତୁ", plGrid: "ପ୍ରତ୍ୟେକ ବର୍ଗ ଗୋଟିଏ ଲୋକେସନ୍। ବାଛିବାକୁ ଟ୍ୟାପ୍ କରନ୍ତୁ।", plTiers: [["ଷ୍ଟାର୍ଟର୍", "1 ଲୋକେସନ୍", "1 ରିଭ୍ୟୁ ଲିଙ୍କ · QR ଷ୍ଟାଣ୍ଡ"], ["ଗ୍ରୋଥ୍", "2–5 ଲୋକେସନ୍", "QR ଷ୍ଟାଣ୍ଡ + NFC କାର୍ଡ"], ["ମଲ୍ଟି-ଲୋକେସନ୍", "6–25 ଲୋକେସନ୍", "ଶାଖା ରିପୋର୍ଟ · ଲିଡରବୋର୍ଡ"], ["ଏଣ୍ଟରପ୍ରାଇଜ୍", "26+ ଲୋକେସନ୍", "ଡେଡିକେଟେଡ୍ ମ୍ୟାନେଜର୍ · ହ୍ୱାଇଟ୍-ଲେବଲ୍"]], faqThink: "ହମ୍… ଲୋକେ ସାଧାରଣତଃ କ’ଣ ପଚାରନ୍ତି?", faqAsk: "ଆଉ ପ୍ରଶ୍ନ ଅଛି?", faqAskD: "ଆମ ଟିମ୍ ଗୋଟିଏ କାର୍ଯ୍ୟ ଦିବସରେ ଉତ୍ତର ଦିଏ।", faqAskBtn: "ଟିମ୍‌କୁ ପଚାରନ୍ତୁ →", ftPill: "REVO · ସର୍ବଦା ଚାଲୁ", ftBig1: "ପ୍ରତ୍ୟେକ ଖୁସି ଗ୍ରାହକ,", ftBig2: "5★ ରିଭ୍ୟୁରୁ ମାତ୍ର ଗୋଟିଏ ଟ୍ୟାପ୍ ଦୂରରେ।", ftSub: "Picreview ସହ ଆପଣଙ୍କ Google ରେଟିଂ ଓ ସୋସିଆଲ୍ ଫଲୋଇଂ ବଢ଼ାନ୍ତୁ — ପ୍ରତ୍ୟେକ ଭାରତୀୟ ଭାଷାରେ।", ftChip: "★ ନମୁନା ରେଟିଂ", ftLang: "ଭାଷା",
+        priceK: 'ମୂଲ୍ୟ', priceT: 'ଟଙ୍କାରେ ମୂଲ୍ୟ। ସରଳ ଓ ସ୍ପଷ୍ଟ।', priceS: 'ମାଗଣାରେ ଆରମ୍ଭ କରନ୍ତୁ, ରିଭ୍ୟୁ ଆସିବା ଆରମ୍ଭ ହେଲେ ଅପଗ୍ରେଡ୍ କରନ୍ତୁ।',
+        p1n: 'ଷ୍ଟାର୍ଟର୍', p1s: 'ଗୋଟିଏ ଦୋକାନ କିମ୍ବା କ୍ଲିନିକ୍ ପାଇଁ', p1f: ['1 ଲୋକେସନ୍', '1 QR ଷ୍ଟାଣ୍ଡ', 'Instagram ଓ Facebook ଫଲୋ ପେଜ୍', 'ମାସିକ ରିପୋର୍ଟ'], p1c: 'ଷ୍ଟାର୍ଟର୍ ବାଛନ୍ତୁ',
+        p2n: 'ଗ୍ରୋଥ୍', p2s: 'ବ୍ୟସ୍ତ ବ୍ୟବସାୟ ପାଇଁ', p2f: ['ଷ୍ଟାର୍ଟର୍‌ର ସମସ୍ତ ସୁବିଧା', '5 QR ଷ୍ଟାଣ୍ଡ + 5 NFC କାର୍ଡ', 'WhatsApp ରିଭ୍ୟୁ ଅନୁରୋଧ', 'WhatsApp ଆଲର୍ଟ', 'ଷ୍ଟାଫ୍ ଲିଡରବୋର୍ଡ'], p2c: 'ଗ୍ରୋଥ୍ ବାଛନ୍ତୁ',
+        p3n: 'ମଲ୍ଟି-ଲୋକେସନ୍', p3s: 'ଚେନ୍ ଓ ଏଜେନ୍ସି ପାଇଁ', p3f: ['ଗ୍ରୋଥ୍‌ର ସମସ୍ତ ସୁବିଧା', 'ଅସୀମିତ ଶାଖା', 'ଶାଖା-ଅନୁଯାୟୀ ରିପୋର୍ଟ', 'ଏଜେନ୍ସି ପାଇଁ ହ୍ୱାଇଟ୍-ଲେବଲ୍'], p3c: 'ଆମ ସହ କଥା ହୁଅନ୍ତୁ',
+        perMonth: '/ମାସ', gst: 'ମୂଲ୍ୟରେ 18% GST ଅନ୍ତର୍ଭୁକ୍ତ ନୁହେଁ।', popular: 'ସବୁଠାରୁ ଲୋକପ୍ରିୟ',
+        faqT: 'Google ରିଭ୍ୟୁ ବିଷୟରେ ପ୍ରଶ୍ନ',
+        faqs: [
+          ['ଆପଣ ନକଲି କିମ୍ବା ପଇସା ଦେଇ ରିଭ୍ୟୁ ପୋଷ୍ଟ କରନ୍ତି କି?', 'କେବେ ନୁହେଁ। ପ୍ରତ୍ୟେକ ରିଭ୍ୟୁ ପ୍ରକୃତ ଗ୍ରାହକ ନିଜ Google ଆକାଉଣ୍ଟରୁ ଲେଖନ୍ତି। Picreview କେବଳ ସେମାନଙ୍କୁ ଆପଣଙ୍କ ରିଭ୍ୟୁ ପେଜ୍‌କୁ ଶୀଘ୍ର ପହଞ୍ଚାଏ, ଯାହାଦ୍ୱାରା ଆପଣଙ୍କ ଲିଷ୍ଟିଂ Google ନୀତି ଅନୁଯାୟୀ ସୁରକ୍ଷିତ ରହେ।'],
+          ['ଗ୍ରାହକଙ୍କୁ ଆପ୍ ଇନଷ୍ଟଲ୍ କରିବାକୁ ପଡ଼ିବ କି?', 'ନା। QR ସ୍କାନ୍ କିମ୍ବା NFC କାର୍ଡ ଟ୍ୟାପ୍ କଲେ ଫୋନର ବ୍ରାଉଜରରେ ପେଜ୍ ଖୋଲେ, ଆଉ ଗୋଟିଏ ଟ୍ୟାପ୍‌ରେ ଆପଣଙ୍କ Google ରିଭ୍ୟୁ ବକ୍ସ।'],
+          ['Instagram ଓ Facebook ଫଲୋ ପ୍ରମ୍ପ୍ଟ କିପରି କାମ କରେ?', 'ରିଭ୍ୟୁ ପରେ ସେହି ପେଜରେ ଆପଣଙ୍କ Instagram ଓ Facebook ର ଫଲୋ ବଟନ୍ ଦେଖାଯାଏ, ଯାହାଦ୍ୱାରା ଗ୍ରାହକ ଗୋଟିଏ ଟ୍ୟାପ୍‌ରେ ଫଲୋ କରିପାରିବେ।'],
+          ['ଏକାଧିକ ଶାଖା ପାଇଁ ବ୍ୟବହାର କରିପାରିବି କି?', 'ହଁ। ପ୍ରତ୍ୟେକ ଶାଖା ନିଜର ରିଭ୍ୟୁ ଲିଙ୍କ, QR ଷ୍ଟାଣ୍ଡ ଓ ରିପୋର୍ଟ ପାଏ, ଏବଂ ସବୁକିଛି ଗୋଟିଏ ଲଗଇନ୍‌ରୁ ପରିଚାଳିତ ହୁଏ।'],
+          ['ସେଟଅପ୍‌ରେ କେତେ ସମୟ ଲାଗେ?', 'ଆପଣଙ୍କ Google Business Profile ଲିଙ୍କ ଓ ସୋସିଆଲ୍ ପେଜ୍ ଯୋଡ଼ନ୍ତୁ, ଷ୍ଟାଣ୍ଡ ଡିଜାଇନ୍ ବାଛନ୍ତୁ, ଏବଂ ଆପଣଙ୍କ ରିଭ୍ୟୁ ପେଜ୍ ଲାଇଭ୍। ଛପା ଷ୍ଟାଣ୍ଡ ଓ NFC କାର୍ଡ ଆପଣଙ୍କୁ ପଠାଯାଏ।']
+        ],
+        ctaT: 'ଏହି ସପ୍ତାହରୁ Revo ସହ Google ରିଭ୍ୟୁ ସଂଗ୍ରହ ଆରମ୍ଭ କରନ୍ତୁ', ctaS: 'ଆପଣଙ୍କ ରିଭ୍ୟୁ ପେଜ୍ ତିଆରି କରନ୍ତୁ, QR ଷ୍ଟାଣ୍ଡ ପ୍ରିଣ୍ଟ କରନ୍ତୁ ଓ କିଛି ମିନିଟରେ Instagram ଓ Facebook ଯୋଡ଼ନ୍ତୁ।', ctaB2: 'ଡେମୋ ବୁକ୍ କରନ୍ତୁ',
+        ftTag: 'ଅଧିକ Google ରିଭ୍ୟୁ। ଅଧିକ ଫଲୋଅର୍ସ। ଅଧିକ ଫେରୁଥିବା ଗ୍ରାହକ।', ftProd: 'ପ୍ରଡକ୍ଟ', ftComp: 'କମ୍ପାନୀ', ftAbout: 'ଆମ ବିଷୟରେ', ftContact: 'ଯୋଗାଯୋଗ', ftPriv: 'ଗୋପନୀୟତା', ftTerms: 'ସର୍ତ୍ତାବଳୀ',
+        ftRights: '© 2026 Picreview. ସର୍ବସ୍ୱତ୍ୱ ସଂରକ୍ଷିତ।', ftDisc: 'Picreview ର Google, Instagram କିମ୍ବା Facebook ସହ କୌଣସି ସମ୍ପର୍କ ନାହିଁ।'
+      }
+    };
+  }
+  renderVals() {
+    const D = this.dict();
+    const lang = D[this.state.lang] ? this.state.lang : 'en';
+    const t = D[lang];
+    const step = this.state.step;
+    const bi = this.state.biz || 0;
+    const B = this.businesses()[bi];
+    const biz = {
+      name: B.name, rating: B.rating, review: B.review, reviewer: B.reviewer, handle: B.handle,
+      initial: B.reviewer.charAt(0), cat: t.cats[bi], followMsg: B.ig ? t.followIg : t.followFb
+    };
+    const ftLangs = [['en', 'English'], ['hi', 'हिंदी'], ['or', 'ଓଡ଼ିଆ']].map(([c, label]) => ({
+      label: label, active: c === lang, inactive: c !== lang, pick: () => this.setState({ lang: c })
+    }));
+    const steps = t.steps.map((s, i) => ({
+      tab: s[0], label: s[1], title: s[2], text: s[3], vTitle: s[4], vSub: s[5],
+      active: i === step, inactive: i !== step, pick: () => { this.pauseUntil = Date.now() + 12000; this.setState((st) => ({ step: i, stepRun: (st.stepRun || 0) + 1, stepPaused: true })); }
+    }));
+    const cur = steps[step] || steps[0];
+    const ii = this.state.ind || 0;
+    const X = this.industries()[ii];
+    const indTabs = t.indTabs.map((n, i) => ({ name: n, active: i === ii, inactive: i !== ii, pick: () => this.setState({ ind: i }) }));
+    const IH = ['Industry-Restaurants.dc.html', 'Industry-Salons.dc.html', 'Industry-Clinics.dc.html', 'Industry-Retail.dc.html', 'Industry-Gyms.dc.html', 'Industry-Hotels.dc.html', 'Industry-Others.dc.html'];
+    const RV = ['Manoj D.', 'Meghna R.', 'Ramesh K.', 'Lipsa M.', 'Karan S.', 'Ayesha K.', 'Arjun M.'];
+    const RL = ['CHEF', 'STYLIST', 'DOCTOR', 'SHOP ASSISTANT', 'TRAINER', 'CONCIERGE', 'ASSISTANT'];
+    const ind = { href: IH[ii], reviewer: RV[ii], initial: RV[ii].charAt(0), role: RL[ii], review: X.review, city: X.city, stand: X.stand, outfit: X.outfit, langName: t.langNames[X.lang], follow: t.indFollow[ii], type: t.indTypes[ii], link: t.indLinks[ii] };
+    const inds = t.indTabs.map((n) => ({ name: n }));
+    const faqs = t.faqs.map((f, i) => {
+      const open = this.state.open === i;
+      return { n: i + 1, q: f[0], a: f[1], expanded: open ? 'true' : 'false', toggle: () => this.setState({ open: open ? -1 : i }),
+        bg: open ? '#FFFFFF' : '#F3F6F1', border: open ? '#0F6B66' : 'transparent', shadow: open ? '0 14px 34px rgba(14,59,58,0.12)' : 'none',
+        numColor: open ? '#B4441D' : '#6E807A', iconBg: open ? '#0F6B66' : '#E4EDE7', iconColor: open ? '#FFFFFF' : '#0F6B66',
+        rot: open ? 'rotate(45deg)' : 'rotate(0deg)', rows: open ? '1fr' : '0fr', op: open ? '1' : '0' };
+    });
+    const TC = ['#5EEAD4', '#F0A13A', '#E0703A', '#F7E3C4'];
+    const tierOf = (i) => (i <= 1 ? 0 : i <= 5 ? 1 : i <= 25 ? 2 : 3);
+    const pn = Math.max(1, Math.min(50, this.state.plan || 1));
+    const pt = tierOf(pn);
+    const setP = (v) => this.setState({ plan: Math.max(1, Math.min(50, v)) });
+    const plan = {
+      n: pn, label: pn >= 50 ? '50+' : String(pn), unit: pn === 1 ? t.plUnit1 : t.plUnitN, color: TC[pt], tierName: t.plTiers[pt][0],
+      sentA: t.plSentA, sentB: t.plSentB.replace('{n}', pn).replace('{u}', pn + 1),
+      dec: () => setP(pn - 1), inc: () => setP(pn + 1), onRange: (e) => setP(+e.target.value),
+      tiers: t.plTiers.map((x, k) => ({ name: x[0], range: x[1], desc: x[2], color: TC[k], active: k === pt, inactive: k !== pt, pick: () => setP([1, 2, 6, 26][k]),
+        grow: ['0.6', '0.8', '2', '2.6'][k], legend: k === pt ? TC[k] : 'rgba(255,255,255,0.15)', legendText: k === pt ? '#FFFFFF' : '#8FA9A2', weight: k === pt ? '700' : '500' })),
+      squares: Array.from({ length: 50 }, (_, j) => {
+        const i = j + 1; const lit = i <= pn; const c = TC[tierOf(i)];
+        return { pick: () => setP(i), aria: i + (i === 1 ? ' ' + t.plUnit1 : ' ' + t.plUnitN), bg: lit ? c : 'rgba(255,255,255,0.05)', border: lit ? c : 'rgba(255,255,255,0.1)',
+          glow: lit ? '0 0 12px ' + c + '88' : 'none', delay: ((j % 10) * 18) + 'ms', scale: i === pn ? 'scale(1.15)' : 'scale(1)' };
+      })
+    };
+    const dots = [0, 1, 2, 3, 4].map((i) => ({ on: i === bi, off: i !== bi }));
+    return {
+      t, code: lang, plan, ftLangs,
+      langOpen: !!this.state.langOpen, langExpanded: this.state.langOpen ? 'true' : 'false',
+      menuOpen: !!this.state.menuOpen, menuExpanded: this.state.menuOpen ? 'true' : 'false', burgerIcon: this.state.menuOpen ? '✕' : '☰',
+      toggleLang: () => this.setState((s) => ({ langOpen: !s.langOpen, menuOpen: false })),
+      toggleMenu: () => this.setState((s) => ({ menuOpen: !s.menuOpen, langOpen: false })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      curLang: ({ en: 'English', hi: 'हिंदी', or: 'ଓଡ଼ିଆ' })[lang] || 'English',
+      langs: [['en', 'English', 'English'], ['hi', 'हिंदी', 'Hindi'], ['or', 'ଓଡ଼ିଆ', 'Odia']].map(([c, label, en]) => ({ label, sel: c === lang ? 'true' : 'false', bg: c === lang ? '#E4EDE7' : 'transparent', fw: c === lang ? '700' : '500', mark: c === lang ? '✓ ' + en : en, pick: () => this.setState({ lang: c, langOpen: false }) })),
+ indLinksFt: t.indTabs.map((n, k) => ({ name: n, href: ['Industry-Restaurants.dc.html', 'Industry-Salons.dc.html', 'Industry-Clinics.dc.html', 'Industry-Retail.dc.html', 'Industry-Gyms.dc.html', 'Industry-Hotels.dc.html', 'Industry-Others.dc.html'][k] })), actToday: t.actShop.split(' · ').slice(1).join(' · '), steps, cur, inds, indTabs, ind, faqs, biz, dots, indAnim: ii % 2 === 0 ? 'pr-a' : 'pr-b',
+      anim: bi % 2 === 0 ? 'pr-a' : 'pr-b',
+      stepAnim: (this.state.stepRun || 0) % 2 === 0 ? 'pr-a' : 'pr-b',
+      fillCls: this.state.stepPaused || this.state.hoverStep ? 'pr-fstop' : ((this.state.stepRun || 0) % 2 === 0 ? 'pr-fa' : 'pr-fb'),
+      hoverOn: () => { this.hover = true; this.setState({ hoverStep: true }); },
+      hoverOff: () => { this.hover = false; this.pauseUntil = 0; this.setState((st) => ({ hoverStep: false, stepPaused: false, stepRun: (st.stepRun || 0) + 1 })); },
+      s1: step === 0, s2: step === 1, s3: step === 2, s4: step === 3, s5: step === 4, s6: step === 5
+    };
+  }
+}
+</script>
+</body>
+</html>

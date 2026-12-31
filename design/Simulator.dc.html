@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Try Picreview — feature simulator</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Noto+Sans+Devanagari:wght@400;600&amp;family=Noto+Sans+Oriya:wght@400;600&amp;family=Noto+Sans+Bengali:wght@400;600&amp;family=Noto+Sans+Gujarati:wght@400;600&amp;family=Noto+Sans+Gurmukhi:wght@400;600&amp;family=Noto+Sans+Kannada:wght@400;600&amp;family=Noto+Sans+Malayalam:wght@400;600&amp;family=Noto+Sans+Tamil:wght@400;600&amp;family=Noto+Sans+Telugu:wght@400;600&amp;family=Noto+Sans+Ol+Chiki:wght@400;600&amp;family=Noto+Sans+Meetei+Mayek:wght@400;600&amp;family=Noto+Naskh+Arabic:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0F6B66}
+@keyframes smIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes smSpin{to{transform:rotate(360deg)}}
+@keyframes smBlink{50%{opacity:0}}
+@keyframes smPop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes smBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.sm-in{animation:smIn .45s ease both}.sm-spin{animation:smSpin 1s linear infinite}.sm-caret{animation:smBlink .8s step-end infinite}.sm-pop{animation:smPop .5s ease both}.sm-bob{animation:smBob 4s ease-in-out infinite}
+.sm-f::placeholder{color:#8FA9A2}.sm-f:focus{outline:none;border-color:#0F6B66 !important;box-shadow:0 0 0 3px rgba(15,107,102,0.2)}
+@media (prefers-reduced-motion: reduce){.sm-in,.sm-spin,.sm-caret,.sm-pop,.sm-bob{animation:none}}
+.pr-burger{display:none !important}.pr-panel{display:none}
+.pr-nl:hover{background:#EEF4EF}
+@media (max-width: 1240px){.pr-links,.pr-login{display:none !important}.pr-burger{display:inline-flex !important}.pr-panel{display:block}}
+@media (max-width: 640px){.pr-demo,.pr-start{display:none !important}.pr-lname{display:none}}
+.sm-jump:hover{border-color:#0F6B66 !important;transform:translateY(-2px)}
+</style>
+</helmet>
+<div lang="{{code}}" style="font-family: Inter, 'Noto Sans Devanagari', 'Noto Sans Oriya', 'Noto Sans Bengali', 'Noto Sans Gujarati', 'Noto Sans Gurmukhi', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Ol Chiki', 'Noto Sans Meetei Mayek', 'Noto Naskh Arabic', sans-serif; color: #18211F; background: #F3F6F1; font-size: clamp(15px, 0.3vw + 12px, 20px); line-height: 1.55; min-height: 100vh">
+
+<header style="position: sticky; top: 0; z-index: 40; background: rgba(243,246,241,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid #D5E1D8">
+<nav aria-label="Main" style="position: relative; max-width: 90rem; margin: 0 auto; padding: 0.65rem clamp(1rem, 3vw, 2.5rem); display: flex; flex-wrap: nowrap; align-items: center; gap: 0.75rem">
+<a href="Home.dc.html" aria-label="Picreview home" style="flex: none; display: flex; align-items: center; gap: 0.55rem; text-decoration: none">
+<svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0F6B66"></rect><path d="M22 50 V16 H35 a11 11 0 0 1 0 22 H22" fill="none" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M34 20.8 L35.53 24.9 L39.9 25.08 L36.47 27.8 L37.64 32.02 L34 29.6 L30.36 32.02 L31.53 27.8 L28.1 25.08 L32.47 24.9 Z" fill="#F0A13A"></path><circle cx="47" cy="48" r="5.5" fill="#B4441D" stroke="#FFFFFF" stroke-width="2"></circle></svg>
+<span style="font-family: Fraunces, serif; font-weight: 700; font-size: 1.35em; letter-spacing: -0.03em; color: #18211F">Pic<span style="color: #0F6B66">review</span></span>
+</a>
+<div class="pr-links" style="flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; gap: 0.1rem; font-size: 0.93em">
+<a class="pr-nl" href="Home.dc.html" style="color: #18211F; text-decoration: none; white-space: nowrap; padding: 0.5rem 0.75rem; border-radius: 999px; font-weight: 500">{{t.navHome}}</a><a class="pr-nl" href="Home.dc.html#how" style="color: #18211F; text-decoration: none; white-space: nowrap; padding: 0.5rem 0.75rem; border-radius: 999px; font-weight: 500">{{t.navHow}}</a><a class="pr-nl" href="Industry-Restaurants.dc.html" style="color: #18211F; text-decoration: none; white-space: nowrap; padding: 0.5rem 0.75rem; border-radius: 999px; font-weight: 500">{{t.navInd}}</a><a class="pr-nl" href="Home.dc.html#pricing" style="color: #18211F; text-decoration: none; white-space: nowrap; padding: 0.5rem 0.75rem; border-radius: 999px; font-weight: 500">{{t.navPrice}}</a><a class="pr-nl" href="Contact.dc.html" style="color: #18211F; text-decoration: none; white-space: nowrap; padding: 0.5rem 0.75rem; border-radius: 999px; font-weight: 500">{{t.navContact}}</a>
+</div>
+<div style="flex: none; margin-left: auto; display: flex; flex-wrap: nowrap; align-items: center; gap: 0.5rem">
+<div style="position: relative">
+<button type="button" aria-haspopup="listbox" aria-expanded="{{langExpanded}}" aria-label="Language: {{curLang}}" onClick="{{toggleLang}}" style="display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; border: 1px solid #D5E1D8; background: #FFFFFF; color: #18211F; font: inherit; font-size: 0.88em; font-weight: 600; padding: 0.45rem 0.8rem; border-radius: 999px; min-height: 42px; cursor: pointer">
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0F6B66" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"></path></svg><span class="pr-lname">{{curLang}}</span><span aria-hidden="true" style="font-size: 0.7em; color: #6E807A">▼</span>
+</button>
+<sc-if value="{{langOpen}}" hint-placeholder-val="{{false}}">
+<div role="listbox" aria-label="Language" style="position: absolute; right: 0; top: calc(100% + 0.45rem); z-index: 60; min-width: 12rem; background: #FFFFFF; border: 1px solid #D5E1D8; border-radius: 1rem; padding: 0.35rem; box-shadow: 0 18px 40px rgba(14,59,58,0.16)">
+<sc-for list="{{langs}}" as="l" hint-placeholder-count="3"><button type="button" role="option" aria-selected="{{l.sel}}" onClick="{{l.pick}}" style="display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1rem; border: 0; background: {{l.bg}}; color: #18211F; font: inherit; font-size: 0.92em; font-weight: {{l.fw}}; padding: 0.6rem 0.8rem; border-radius: 0.7rem; min-height: 44px; cursor: pointer; text-align: left"><span>{{l.label}}</span><span style="font-size: 0.78em; color: #6E807A">{{l.mark}}</span></button></sc-for>
+</div>
+</sc-if>
+</div>
+<a class="pr-demo" href="Simulator.dc.html" style="background: #0F6B66; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 0.92em; white-space: nowrap; padding: 0.55rem 1rem; border-radius: 999px; min-height: 42px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 0.35rem"><span aria-hidden="true" style="font-size: 0.75em">▶</span>{{t.navDemo}}</a>
+<a class="pr-login" href="#login" style="color: #18211F; text-decoration: none; font-weight: 600; font-size: 0.92em; white-space: nowrap; padding: 0.5rem 0.4rem">{{t.login}}</a>
+<a class="pr-start" href="#start" style="background: #B4441D; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 0.92em; white-space: nowrap; padding: 0.6rem 1.1rem; border-radius: 999px; min-height: 42px; box-sizing: border-box; display: inline-flex; align-items: center">{{t.start}}</a>
+<button type="button" class="pr-burger" aria-label="Menu" aria-expanded="{{menuExpanded}}" onClick="{{toggleMenu}}" style="align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid #D5E1D8; background: #FFFFFF; border-radius: 0.8rem; cursor: pointer; color: #18211F; font-size: 1.2em">{{burgerIcon}}</button>
+</div>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}">
+<div class="pr-panel" style="position: absolute; left: 0; right: 0; top: 100%; background: #FFFFFF; border-bottom: 1px solid #D5E1D8; box-shadow: 0 20px 40px rgba(14,59,58,0.12); padding: 0.5rem clamp(1rem, 3vw, 2.5rem) 1.1rem">
+<div style="display: flex; flex-direction: column">
+<a href="Home.dc.html" onClick="{{closeMenu}}" style="color: #18211F; text-decoration: none; padding: 0.85rem 0.5rem; border-bottom: 1px solid #EEF4EF; font-weight: 600">{{t.navHome}}</a><a href="Home.dc.html#how" onClick="{{closeMenu}}" style="color: #18211F; text-decoration: none; padding: 0.85rem 0.5rem; border-bottom: 1px solid #EEF4EF; font-weight: 600">{{t.navHow}}</a><a href="Industry-Restaurants.dc.html" onClick="{{closeMenu}}" style="color: #18211F; text-decoration: none; padding: 0.85rem 0.5rem; border-bottom: 1px solid #EEF4EF; font-weight: 600">{{t.navInd}}</a><a href="Home.dc.html#pricing" onClick="{{closeMenu}}" style="color: #18211F; text-decoration: none; padding: 0.85rem 0.5rem; border-bottom: 1px solid #EEF4EF; font-weight: 600">{{t.navPrice}}</a><a href="Contact.dc.html" onClick="{{closeMenu}}" style="color: #18211F; text-decoration: none; padding: 0.85rem 0.5rem; border-bottom: 1px solid #EEF4EF; font-weight: 600">{{t.navContact}}</a>
+<a href="#login" onClick="{{closeMenu}}" style="color: #18211F; text-decoration: none; padding: 0.85rem 0.5rem; font-weight: 600">{{t.login}}</a>
+</div>
+<div style="display: flex; gap: 0.6rem; margin-top: 0.6rem; flex-wrap: wrap">
+<a href="Simulator.dc.html" style="flex: 1 1 10rem; text-align: center; background: #0F6B66; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 0.8rem 1rem; border-radius: 999px">▶ {{t.navDemo}}</a>
+<a href="#start" style="flex: 1 1 10rem; text-align: center; background: #B4441D; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 0.8rem 1rem; border-radius: 999px">{{t.start}}</a>
+</div>
+</div>
+</sc-if>
+</nav>
+</header>
+
+<main>
+<div style="max-width: 90rem; margin: 0 auto; padding: clamp(1.75rem, 4vw, 3rem) clamp(1rem, 3vw, 2.5rem) 0">
+<p style="margin: 0 0 0.5rem; font-family: 'JetBrains Mono', Inter, 'Noto Sans Devanagari', 'Noto Sans Oriya', 'Noto Sans Bengali', 'Noto Sans Gujarati', 'Noto Sans Gurmukhi', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Ol Chiki', 'Noto Sans Meetei Mayek', 'Noto Naskh Arabic', sans-serif; font-size: 0.78em; letter-spacing: 0.14em; color: #B4441D; font-weight: 600">{{t.kicker}}</p>
+<h1 style="font-family: Fraunces, Inter, 'Noto Sans Devanagari', 'Noto Sans Oriya', 'Noto Sans Bengali', 'Noto Sans Gujarati', 'Noto Sans Gurmukhi', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Ol Chiki', 'Noto Sans Meetei Mayek', 'Noto Naskh Arabic', sans-serif; font-weight: 600; font-size: clamp(2.2rem, 4.4vw, 3.8rem); line-height: 1.05; letter-spacing: -0.025em; margin: 0 0 0.7rem">{{t.h1a}} <em style="color: #0F6B66">{{t.h1b}}</em></h1>
+<p style="margin: 0 0 1.5rem; color: #4E5B57; max-width: 42em">{{t.sub}}</p>
+<nav aria-label="{{t.kicker}}" style="display: flex; flex-wrap: wrap; gap: 0.9rem">
+<a class="sm-jump" href="#review" style="flex: 1 1 20rem; min-width: 0; display: flex; align-items: center; gap: 1rem; text-decoration: none; color: #18211F; background: #FFFFFF; border: 1.5px solid #D5E1D8; border-radius: 1.4rem; padding: 1rem 1.2rem; transition: border-color 0.2s ease, transform 0.2s ease">
+<span style="flex: none; width: 2.8rem; height: 2.8rem; border-radius: 0.9rem; background: #0F6B66; color: #FFFFFF; font-family: Fraunces, serif; font-weight: 700; font-size: 1.25em; display: flex; align-items: center; justify-content: center">1</span>
+<span style="min-width: 0; line-height: 1.35"><span style="display: block; font-weight: 700; font-size: 1.05em">{{t.jump1}}</span><span style="display: block; font-size: 0.85em; color: #5F6B67">{{t.jump1d}}</span></span>
+<span aria-hidden="true" style="margin-left: auto; flex: none; color: #B4441D; font-weight: 700">↓</span></a>
+<a class="sm-jump" href="#website-check" style="flex: 1 1 20rem; min-width: 0; display: flex; align-items: center; gap: 1rem; text-decoration: none; color: #18211F; background: #FFFFFF; border: 1.5px solid #D5E1D8; border-radius: 1.4rem; padding: 1rem 1.2rem; transition: border-color 0.2s ease, transform 0.2s ease">
+<span style="flex: none; width: 2.8rem; height: 2.8rem; border-radius: 0.9rem; background: #0F6B66; color: #FFFFFF; font-family: Fraunces, serif; font-weight: 700; font-size: 1.25em; display: flex; align-items: center; justify-content: center">2</span>
+<span style="min-width: 0; line-height: 1.35"><span style="display: block; font-weight: 700; font-size: 1.05em">{{t.jump2}}</span><span style="display: block; font-size: 0.85em; color: #5F6B67">{{t.jump2d}}</span></span>
+<span aria-hidden="true" style="margin-left: auto; flex: none; color: #B4441D; font-weight: 700">↓</span></a>
+</nav>
+</div>
+
+<section id="review" aria-labelledby="sm-s1" style="max-width: 90rem; margin: 0 auto; padding: clamp(2.5rem, 5vw, 4rem) clamp(1rem, 3vw, 2.5rem) clamp(3rem, 6vw, 5rem); scroll-margin-top: 5rem">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 1.5rem">
+<div style="flex: 1 1 30rem; min-width: 0">
+<p style="display: inline-flex; align-items: center; gap: 0.6rem; margin: 0 0 0.7rem; font-family: 'JetBrains Mono', Inter, 'Noto Sans Devanagari', 'Noto Sans Oriya', 'Noto Sans Bengali', 'Noto Sans Gujarati', 'Noto Sans Gurmukhi', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Ol Chiki', 'Noto Sans Meetei Mayek', 'Noto Naskh Arabic', sans-serif; font-size: 0.78em; letter-spacing: 0.12em; color: #B4441D; font-weight: 600"><span style="width: 1.7rem; height: 1.7rem; border-radius: 50%; background: #B4441D; color: #FFFFFF; letter-spacing: 0; display: inline-flex; align-items: center; justify-content: center">1</span>{{t.kicker}}</p>
+<h2 id="sm-s1" style="font-family: Fraunces, Inter, 'Noto Sans Devanagari', 'Noto Sans Oriya', 'Noto Sans Bengali', 'Noto Sans Gujarati', 'Noto Sans Gurmukhi', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Ol Chiki', 'Noto Sans Meetei Mayek', 'Noto Naskh Arabic', sans-serif; font-weight: 600; font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 0.5rem">{{t.s1Title}}</h2>
+<p style="margin: 0; color: #4E5B57; max-width: 42em">{{t.s1Sub}}</p>
+</div><span style="background: #FFF3E0; color: #8A5A0A; border-radius: 999px; padding: 0.35rem 0.9rem; font-size: 0.82em; font-weight: 600">{{t.demo}}</span>
+</div>
+<div role="tablist" aria-label="{{t.kicker}}" style="display: flex; flex-wrap: wrap; gap: 0.4rem; background: #E4EDE7; border-radius: 1.5rem; padding: 0.4rem; margin-bottom: 1.5rem">
+<sc-for list="{{tabs}}" as="tb" hint-placeholder-count="3">
+<sc-if value="{{tb.active}}" hint-placeholder-val="{{false}}"><button type="button" role="tab" aria-selected="true" onClick="{{tb.pick}}" style="flex: 1 1 11rem; border: 0; background: #0F6B66; color: #FFFFFF; font: inherit; font-weight: 700; padding: 0.8rem 1rem; border-radius: 1.1rem; min-height: 48px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem"><span style="width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #F0A13A; color: #18211F; font-size: 0.85em; display: inline-flex; align-items: center; justify-content: center">{{tb.n}}</span>{{tb.label}}</button></sc-if>
+<sc-if value="{{tb.inactive}}" hint-placeholder-val="{{true}}"><button type="button" role="tab" aria-selected="false" onClick="{{tb.pick}}" style="flex: 1 1 11rem; border: 0; background: transparent; color: #18211F; font: inherit; font-weight: 600; padding: 0.8rem 1rem; border-radius: 1.1rem; min-height: 48px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem"><span style="width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #FFFFFF; color: #0F6B66; font-size: 0.85em; display: inline-flex; align-items: center; justify-content: center">{{tb.n}}</span>{{tb.label}}</button></sc-if>
+</sc-for>
+</div>
+
+<!-- TAB 1: CUSTOMER -->
+<sc-if value="{{tab1}}" hint-placeholder-val="{{true}}">
+<div class="sm-in" style="display: flex; flex-wrap: wrap; gap: 1.5rem 2.5rem; align-items: flex-start">
+<div style="flex: 1 1 22rem; min-width: 0; display: grid; gap: 1.25rem">
+<div style="background: #FFFFFF; border: 1px solid #D5E1D8; border-radius: 1.5rem; padding: 1.25rem">
+<div style="font-weight: 700; margin-bottom: 0.7rem">{{t.c_pick}}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 0.45rem">
+<sc-for list="{{bizChips}}" as="b" hint-placeholder-count="5"><button type="button" onClick="{{b.pick}}" style="font: inherit; font-size: 0.88em; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 0.45rem 0.9rem; min-height: 40px; border: 1px solid {{b.border}}; background: {{b.bg}}; color: {{b.fg}}">{{b.name}}</button></sc-for>
+</div>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem">
+<sc-for list="{{cSteps}}" as="s" hint-placeholder-count="5">
+<li style="display: flex; align-items: center; gap: 0.8rem; border-radius: 1rem; padding: 0.7rem 0.9rem; background: {{s.bg}}; border: 1px solid {{s.border}}; transition: background 0.3s ease"><span style="flex: none; width: 2rem; height: 2rem; border-radius: 50%; background: {{s.dot}}; color: {{s.dotFg}}; font-weight: 700; display: flex; align-items: center; justify-content: center">{{s.mark}}</span><span style="font-weight: {{s.weight}}">{{s.label}}</span></li>
+</sc-for>
+</ol>
+<div style="background: #0B2726; color: #FFFFFF; border-radius: 1.5rem; padding: 1.1rem 1.2rem">
+<div style="display: flex; align-items: center; gap: 0.5rem; font-weight: 700; margin-bottom: 0.6rem"><span style="width: 0.55rem; height: 0.55rem; border-radius: 50%; background: #5EEAD4"></span>{{t.c_feed}}</div>
+<div style="display: grid; gap: 0.4rem; font-size: 0.88em; max-height: 11rem; overflow: auto">
+<sc-for list="{{feed}}" as="e" hint-placeholder-count="3"><div class="sm-in" style="display: flex; gap: 0.5rem; color: #CFE0D9"><span style="color: #F5B46A">●</span><span>{{e.text}}</span><span style="margin-left: auto; color: #6E8A84; white-space: nowrap">{{e.when}}</span></div></sc-for>
+</div>
+</div>
+</div>
+
+<div style="flex: 0 1 24rem; min-width: 0; width: 100%; max-width: 24rem; margin: 0 auto">
+<div style="background: #18211F; border-radius: 2.6rem; padding: 0.7rem; box-shadow: 0 30px 60px rgba(14,59,58,0.25)">
+<div style="background: #FFFFFF; border-radius: 2rem; min-height: 36rem; overflow: hidden; display: flex; flex-direction: column">
+<div style="background: #0F6B66; color: #FFFFFF; padding: 1rem 1.1rem; display: flex; align-items: center; gap: 0.6rem"><span style="width: 2.4rem; height: 2.4rem; border-radius: 0.7rem; background: #FFFFFF; color: #0F6B66; font-weight: 800; display: flex; align-items: center; justify-content: center">{{biz.initial}}</span><div style="line-height: 1.25; min-width: 0"><div style="font-weight: 700">{{biz.name}}</div><div style="font-size: 0.75em; color: #CFE0D9">{{biz.city}} · ★ {{biz.rating}}</div></div></div>
+<div style="flex: 1; padding: 1.2rem 1.1rem; display: flex; flex-direction: column">
+
+<sc-if value="{{ph0}}" hint-placeholder-val="{{true}}">
+<div class="sm-in" style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.9rem; flex: 1; justify-content: center">
+<div style="font-family: Fraunces, serif; font-weight: 600; font-size: 1.3em">{{t.c_scanTo}}</div>
+<svg width="150" height="150" viewBox="0 0 21 21" role="img" aria-label="Sample QR code"><rect width="21" height="21" fill="#FFFFFF"></rect><g fill="#18211F"><rect x="0" y="0" width="7" height="7"></rect><rect x="14" y="0" width="7" height="7"></rect><rect x="0" y="14" width="7" height="7"></rect><rect x="9" y="1" width="2" height="2"></rect><rect x="9" y="5" width="3" height="2"></rect><rect x="8" y="9" width="2" height="3"></rect><rect x="12" y="8" width="3" height="2"></rect><rect x="16" y="9" width="3" height="2"></rect><rect x="9" y="14" width="2" height="3"></rect><rect x="13" y="13" width="2" height="2"></rect><rect x="16" y="15" width="3" height="2"></rect><rect x="12" y="18" width="4" height="2"></rect><rect x="1" y="9" width="3" height="2"></rect></g><g fill="#FFFFFF"><rect x="1" y="1" width="5" height="5"></rect><rect x="15" y="1" width="5" height="5"></rect><rect x="1" y="15" width="5" height="5"></rect></g><g fill="#B4441D"><rect x="2" y="2" width="3" height="3"></rect><rect x="16" y="2" width="3" height="3"></rect><rect x="2" y="16" width="3" height="3"></rect></g></svg>
+<div style="display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center">
+<button type="button" onClick="{{scan}}" style="border: 0; background: #B4441D; color: #FFFFFF; font: inherit; font-weight: 700; padding: 0.75rem 1.3rem; border-radius: 999px; min-height: 44px; cursor: pointer">{{t.c_scan}}</button>
+<button type="button" onClick="{{scan}}" style="border: 1.5px solid #0F6B66; background: #FFFFFF; color: #0F6B66; font: inherit; font-weight: 700; padding: 0.75rem 1.3rem; border-radius: 999px; min-height: 44px; cursor: pointer">{{t.c_nfc}}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ph1}}" hint-placeholder-val="{{false}}">
+<div class="sm-in" style="display: flex; flex-direction: column; gap: 0.7rem; flex: 1">
+<div style="font-weight: 700; text-align: center">{{t.c_choose}}</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; max-height: 27rem; overflow: auto; padding: 0.1rem">
+<sc-for list="{{langBtns}}" as="l" hint-placeholder-count="23"><button type="button" onClick="{{l.pick}}" style="font: inherit; cursor: pointer; border: 1px solid #D5E1D8; background: #F8FAF6; border-radius: 0.8rem; padding: 0.55rem 0.6rem; text-align: center; min-height: 44px; line-height: 1.25"><div style="font-weight: 700" dir="{{l.dir}}">{{l.native}}</div><div style="font-size: 0.7em; color: #5F6B67">{{l.en}}</div></button></sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ph2}}" hint-placeholder-val="{{false}}">
+<div class="sm-in" dir="{{cl.dir}}" style="display: flex; flex-direction: column; gap: 0.8rem; flex: 1; text-align: center">
+<button type="button" onClick="{{back}}" style="align-self: flex-start; border: 0; background: none; color: #0F6B66; font: inherit; font-size: 0.85em; font-weight: 600; cursor: pointer; padding: 0.2rem 0" dir="ltr">{{t.c_back}} · {{cl.native}}</button>
+<div style="font-weight: 700; font-size: 1.25em; line-height: 1.35">{{cl.q}}</div>
+<div role="radiogroup" aria-label="Rating" style="display: flex; justify-content: center; gap: 0.25rem" dir="ltr">
+<sc-for list="{{starBtns}}" as="s" hint-placeholder-count="5"><button type="button" role="radio" aria-checked="{{s.checked}}" aria-label="{{s.aria}}" onClick="{{s.pick}}" style="border: 0; background: none; cursor: pointer; font-size: 2.3rem; line-height: 1; color: {{s.color}}; padding: 0.1rem; min-width: 44px; min-height: 44px; transform: {{s.scale}}; transition: transform 0.15s ease, color 0.15s ease">★</button></sc-for>
+</div>
+<textarea class="sm-f" rows="4" dir="{{cl.dir}}" value="{{text}}" onInput="{{onText}}" placeholder="{{cl.write}}" style="font: inherit; font-size: 0.95em; color: #18211F; border: 1px solid #D5E1D8; border-radius: 0.9rem; padding: 0.7rem 0.8rem; resize: none; box-sizing: border-box; width: 100%"></textarea>
+<sc-if value="{{needStars}}" hint-placeholder-val="{{false}}"><div style="font-size: 0.8em; color: #B4441D" dir="ltr">{{t.c_rateFirst}}</div></sc-if>
+<button type="button" onClick="{{post}}" style="margin-top: auto; border: 0; background: {{postBg}}; color: #FFFFFF; font: inherit; font-weight: 700; padding: 0.85rem; border-radius: 0.9rem; min-height: 48px; cursor: pointer">{{cl.post}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ph3}}" hint-placeholder-val="{{false}}">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.9rem; color: #5F6B67">
+<span class="sm-spin" style="width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 4px solid #E4EDE7; border-top-color: #0F6B66; display: inline-block"></span>{{t.c_posting}}
+</div>
+</sc-if>
+
+<sc-if value="{{ph4}}" hint-placeholder-val="{{false}}">
+<div class="sm-in" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.8rem; text-align: center">
+<span class="sm-pop" style="width: 3.6rem; height: 3.6rem; border-radius: 50%; background: #0F6B66; color: #FFFFFF; font-size: 1.6em; display: flex; align-items: center; justify-content: center">✓</span>
+<div style="font-weight: 700">{{t.c_posted}}</div>
+<div style="font-family: Fraunces, Inter, 'Noto Sans Devanagari', 'Noto Sans Oriya', 'Noto Sans Bengali', 'Noto Sans Gujarati', 'Noto Sans Gurmukhi', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Ol Chiki', 'Noto Sans Meetei Mayek', 'Noto Naskh Arabic', sans-serif; font-weight: 600; font-size: 1.2em" dir="{{cl.dir}}">{{cl.thanks}}</div>
+<div style="width: 100%; border-top: 1px dashed #D5E1D8; padding-top: 0.9rem; margin-top: 0.3rem">
+<div style="font-size: 0.88em; color: #5F6B67; margin-bottom: 0.6rem">{{t.c_stay}}</div>
+<div style="display: flex; gap: 0.5rem">
+<button type="button" onClick="{{followIg}}" style="flex: 1; font: inherit; font-weight: 700; font-size: 0.88em; cursor: pointer; border-radius: 0.8rem; padding: 0.65rem 0.4rem; min-height: 44px; border: 1px solid {{igBorder}}; background: {{igBg}}; color: {{igFg}}">Instagram · {{igLabel}}</button>
+<button type="button" onClick="{{followFb}}" style="flex: 1; font: inherit; font-weight: 700; font-size: 0.88em; cursor: pointer; border-radius: 0.8rem; padding: 0.65rem 0.4rem; min-height: 44px; border: 1px solid {{fbBorder}}; background: {{fbBg}}; color: {{fbFg}}">Facebook · {{fbLabel}}</button>
+</div>
+</div>
+<button type="button" onClick="{{restart}}" style="margin-top: auto; border: 0; background: none; color: #0F6B66; font: inherit; font-weight: 700; cursor: pointer; min-height: 44px">↺ {{t.c_done}}</button>
+</div>
+</sc-if>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- TAB 2: REPLIES -->
+<sc-if value="{{tab2}}" hint-placeholder-val="{{false}}">
+<div class="sm-in" style="display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start">
+<div style="flex: 1 1 20rem; min-width: 0; display: grid; gap: 0.6rem">
+<div style="font-weight: 700">{{t.r_list}}</div>
+<sc-for list="{{revList}}" as="r" hint-placeholder-count="5">
+<button type="button" onClick="{{r.pick}}" style="text-align: left; font: inherit; cursor: pointer; background: #FFFFFF; border: 1.5px solid {{r.border}}; border-radius: 1.1rem; padding: 0.85rem 1rem; box-shadow: {{r.shadow}}; color: #18211F">
+<div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.3rem; flex-wrap: wrap"><strong>{{r.name}}</strong><span style="color: #E9A320">{{r.stars}}<span style="color: #D5E1D8">{{r.empty}}</span></span><span style="background: #E4EDE7; color: #0B4744; border-radius: 999px; padding: 0.05rem 0.5rem; font-size: 0.72em; font-weight: 700">{{r.langName}}</span><span style="margin-left: auto; font-size: 0.75em; font-weight: 700; color: {{r.statusColor}}">{{r.status}}</span></div>
+<div style="font-size: 0.82em; color: #5F6B67; margin-bottom: 0.2rem">{{r.biz}}</div>
+<div style="font-size: 0.92em" dir="{{r.dir}}">{{r.text}}</div>
+</button>
+</sc-for>
+</div>
+<div style="flex: 1.3 1 24rem; min-width: 0">
+<sc-if value="{{noSel}}" hint-placeholder-val="{{false}}"><div style="background: #FFFFFF; border: 1px dashed #C9D8CD; border-radius: 1.5rem; padding: 2rem; text-align: center; color: #5F6B67">{{t.r_pick}}</div></sc-if>
+<sc-if value="{{hasSel}}" hint-placeholder-val="{{true}}">
+<div style="background: #FFFFFF; border: 1px solid #D5E1D8; border-radius: 1.5rem; padding: 1.4rem; box-shadow: 0 20px 44px rgba(14,59,58,0.08)">
+<div style="display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1rem">
+<img class="sm-bob" src="/_blob/b5e5a026f0eff4b9b676d7d3b877d956" alt="" style="width: 3.4rem; height: 3.4rem; border-radius: 50%; object-fit: cover; object-position: center top; background: #E4EDE7">
+<div style="line-height: 1.3"><div style="font-weight: 700">Revo · AI</div><div style="font-size: 0.82em; color: #5F6B67">{{revoMsg}}</div></div>
+</div>
+<div style="background: #F3F6F1; border-radius: 1rem; padding: 0.85rem 1rem; margin-bottom: 1rem"><div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.25rem"><strong>{{sel.name}}</strong><span style="color: #E9A320">{{sel.stars}}<span style="color: #D5E1D8">{{sel.empty}}</span></span></div><div dir="{{sel.dir}}">{{sel.text}}</div></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.9rem">
+<span style="font-size: 0.85em; color: #5F6B67">{{t.r_tone}}:</span>
+<sc-for list="{{toneBtns}}" as="tn" hint-placeholder-count="3"><button type="button" onClick="{{tn.pick}}" style="font: inherit; font-size: 0.85em; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 0.35rem 0.85rem; min-height: 36px; border: 1px solid {{tn.border}}; background: {{tn.bg}}; color: {{tn.fg}}">{{tn.label}}</button></sc-for>
+<span style="margin-left: auto; font-size: 0.82em; color: #5F6B67">{{t.r_lang}}: <strong style="color: #0F6B66">{{replyLangName}}</strong></span>
+</div>
+<sc-if value="{{fallback}}" hint-placeholder-val="{{false}}"><div style="background: #FFF3E0; color: #8A5A0A; border-radius: 0.8rem; padding: 0.5rem 0.8rem; font-size: 0.82em; margin-bottom: 0.8rem">{{fallbackNote}}</div></sc-if>
+<div style="border: 1.5px solid {{draftBorder}}; border-radius: 1rem; padding: 0.85rem 1rem; min-height: 7rem; background: #FBFDFC; margin-bottom: 0.9rem">
+<sc-if value="{{typing}}" hint-placeholder-val="{{false}}"><div dir="{{replyDir}}">{{typed}}<span class="sm-caret" style="display: inline-block; width: 2px; height: 1em; background: #0F6B66; vertical-align: -0.15em; margin-left: 1px"></span></div></sc-if>
+<sc-if value="{{editable}}" hint-placeholder-val="{{false}}"><textarea class="sm-f" rows="4" dir="{{replyDir}}" value="{{draft}}" onInput="{{onDraft}}" aria-label="Reply draft" style="font: inherit; width: 100%; box-sizing: border-box; border: 0; background: transparent; resize: vertical; color: #18211F; padding: 0"></textarea></sc-if>
+<sc-if value="{{emptyDraft}}" hint-placeholder-val="{{true}}"><div style="color: #A9BAB3">…</div></sc-if>
+</div>
+<sc-if value="{{editable}}" hint-placeholder-val="{{false}}"><div style="font-size: 0.78em; color: #5F6B67; margin: -0.4rem 0 0.8rem">{{t.r_edit}}</div></sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 0.6rem">
+<button type="button" onClick="{{draftIt}}" style="border: 1.5px solid #0F6B66; background: #FFFFFF; color: #0F6B66; font: inherit; font-weight: 700; padding: 0.75rem 1.2rem; border-radius: 999px; min-height: 44px; cursor: pointer">✦ {{draftLabel}}</button>
+<sc-if value="{{canPublish}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{publish}}" style="border: 0; background: #B4441D; color: #FFFFFF; font: inherit; font-weight: 700; padding: 0.75rem 1.3rem; border-radius: 999px; min-height: 44px; cursor: pointer">{{t.r_approve}} →</button></sc-if>
+<sc-if value="{{isPublished}}" hint-placeholder-val="{{false}}"><span class="sm-pop" style="display: inline-flex; align-items: center; background: #E4EDE7; color: #0B4744; font-weight: 700; padding: 0.75rem 1.2rem; border-radius: 999px">{{t.r_published}}</span></sc-if>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<!-- TAB 4: DASHBOARD -->
+<sc-if value="{{tab4}}" hint-placeholder-val="{{false}}">
+<div class="sm-in" style="display: grid; gap: 1.25rem">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.9rem">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="5"><div style="background: #FFFFFF; border: 1px solid #D5E1D8; border-radius: 1.25rem; padding: 1rem 1.1rem"><div style="font-size: 0.82em; color: #5F6B67">{{k.label}}</div><div style="font-family: Fraunces, serif; font-weight: 700; font-size: 2em; line-height: 1.15; color: {{k.color}}">{{k.value}}</div><div style="font-size: 0.75em; color: #0F6B66; font-weight: 600">{{k.delta}}</div></div></sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 1.25rem">
+<div style="flex: 1 1 20rem; min-width: 0; background: #FFFFFF; border: 1px solid #D5E1D8; border-radius: 1.5rem; padding: 1.2rem 1.3rem">
+<div style="font-weight: 700; margin-bottom: 0.8rem">{{t.d_lang}}</div>
+<div style="display: grid; gap: 0.55rem">
+<sc-for list="{{byLang}}" as="bl" hint-placeholder-count="6"><div style="font-size: 0.88em"><div style="display: flex; justify-content: space-between; margin-bottom: 0.2rem"><span>{{bl.native}} <span style="color: #8FA9A2">· {{bl.en}}</span></span><strong>{{bl.n}}</strong></div><div style="height: 0.45rem; border-radius: 999px; background: #EEF4EF; overflow: hidden"><div style="height: 100%; width: {{bl.w}}; background: {{bl.color}}; border-radius: 999px; transition: width 0.5s ease"></div></div></div></sc-for>
+</div>
+</div>
+<div style="flex: 1 1 20rem; min-width: 0; background: #0B2726; color: #FFFFFF; border-radius: 1.5rem; padding: 1.2rem 1.3rem">
+<div style="font-weight: 700; margin-bottom: 0.8rem">{{t.d_feed}}</div>
+<div style="display: grid; gap: 0.45rem; font-size: 0.88em; max-height: 16rem; overflow: auto">
+<sc-for list="{{feed}}" as="e" hint-placeholder-count="5"><div style="display: flex; gap: 0.5rem; color: #CFE0D9"><span style="color: #F5B46A">●</span><span>{{e.text}}</span><span style="margin-left: auto; color: #6E8A84; white-space: nowrap">{{e.when}}</span></div></sc-for>
+</div>
+</div>
+</div>
+<p style="margin: 0; font-size: 0.82em; color: #6E807A">{{t.d_note}}</p>
+</div>
+</sc-if>
+</section>
+
+<section id="website-check" aria-labelledby="sm-s2" style="background: #FFFFFF; border-top: 1px solid #D5E1D8; scroll-margin-top: 4rem">
+<div style="max-width: 90rem; margin: 0 auto; padding: clamp(3rem, 6vw, 5rem) clamp(1rem, 3vw, 2.5rem) clamp(3.5rem, 7vw, 6rem)">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 1.5rem">
+<div style="flex: 1 1 30rem; min-width: 0">
+<p style="display: inline-flex; align-items: center; gap: 0.6rem; margin: 0 0 0.7rem; font-family: 'JetBrains Mono', Inter, 'Noto Sans Devanagari', 'Noto Sans Oriya', 'Noto Sans Bengali', 'Noto Sans Gujarati', 'Noto Sans Gurmukhi', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Ol Chiki', 'Noto Sans Meetei Mayek', 'Noto Naskh Arabic', sans-serif; font-size: 0.78em; letter-spacing: 0.12em; color: #B4441D; font-weight: 600"><span style="width: 1.7rem; height: 1.7rem; border-radius: 50%; background: #B4441D; color: #FFFFFF; letter-spacing: 0; display: inline-flex; align-items: center; justify-content: center">2</span>{{t.s2Kicker}}</p>
+<h2 id="sm-s2" style="font-family: Fraunces, Inter, 'Noto Sans Devanagari', 'Noto Sans Oriya', 'Noto Sans Bengali', 'Noto Sans Gujarati', 'Noto Sans Gurmukhi', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Ol Chiki', 'Noto Sans Meetei Mayek', 'Noto Naskh Arabic', sans-serif; font-weight: 600; font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 0.5rem">{{t.s2Title}}</h2>
+<p style="margin: 0; color: #4E5B57; max-width: 42em">{{t.s2Sub}}</p>
+</div><span style="background: #FFF3E0; color: #8A5A0A; border-radius: 999px; padding: 0.35rem 0.9rem; font-size: 0.82em; font-weight: 600">{{t.demo}}</span>
+</div>
+<dc-import name="SeoSection" ui-lang="{{code}}" mode="tool" hint-size="100%,900px"></dc-import>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      lang: 'en', tab: 0, biz: 0, ph: 0, cl: 0, stars: 0, text: '', ig: false, fb: false, needStars: false,
+      sel: 0, tone: 0, draft: '', typedLen: 0, typing: false, nextId: 6, scans: 0, follows: 0, replies: 0,
+      events: [],
+      reviews: [
+        { id: 1, name: 'Neha S.', stars: 3, lang: 'en', biz: 0, text: 'The doctor was great, but I waited almost 45 minutes past my appointment time.', status: 'pending' },
+        { id: 2, name: 'Amit V.', stars: 5, lang: 'hi', biz: 1, text: 'खाना बहुत स्वादिष्ट था और स्टाफ़ ने बहुत अच्छे से सेवा की।', status: 'pending' },
+        { id: 3, name: 'Sasmita P.', stars: 4, lang: 'or', biz: 2, text: 'ହେୟାର କଟ୍ ବହୁତ ଭଲ ହେଲା, କିନ୍ତୁ ଟିକେ ଅପେକ୍ଷା କରିବାକୁ ପଡ଼ିଲା।', status: 'pending' },
+        { id: 4, name: 'Karthik R.', stars: 2, lang: 'ta', biz: 3, text: 'இனிப்புகள் நன்றாக இருந்தன, ஆனால் சேவை மிகவும் மெதுவாக இருந்தது.', status: 'pending' },
+        { id: 5, name: 'Riya D.', stars: 5, lang: 'bn', biz: 4, text: 'অসাধারণ ম্যাসাজ, খুব আরামদায়ক পরিবেশ।', status: 'replied' }
+      ]
+    };
+  }
+  componentWillUnmount() { clearInterval(this.timer); clearTimeout(this.to); }
+  langs() {
+    return [
+      ['en', 'English', 'English', 'How was your visit?', 'Write a few words about your visit…', 'Post on Google', 'Thank you for your review!', 'Hello'],
+      ['hi', 'Hindi', 'हिन्दी', 'आपका अनुभव कैसा रहा?', 'अपने अनुभव के बारे में कुछ शब्द लिखें…', 'Google पर पोस्ट करें', 'रिव्यू के लिए धन्यवाद!', 'नमस्ते'],
+      ['bn', 'Bengali', 'বাংলা', 'আপনার অভিজ্ঞতা কেমন ছিল?', 'আপনার অভিজ্ঞতা নিয়ে কয়েকটি কথা লিখুন…', 'Google-এ পোস্ট করুন', 'রিভিউয়ের জন্য ধন্যবাদ!', 'নমস্কার'],
+      ['or', 'Odia', 'ଓଡ଼ିଆ', 'ଆପଣଙ୍କ ଅନୁଭବ କିପରି ଥିଲା?', 'ଆପଣଙ୍କ ଅନୁଭବ ବିଷୟରେ କିଛି ଲେଖନ୍ତୁ…', 'Google ରେ ପୋଷ୍ଟ କରନ୍ତୁ', 'ରିଭ୍ୟୁ ପାଇଁ ଧନ୍ୟବାଦ!', 'ନମସ୍କାର'],
+      ['ta', 'Tamil', 'தமிழ்', 'உங்கள் அனுபவம் எப்படி இருந்தது?', 'உங்கள் அனுபவத்தைப் பற்றி சில வார்த்தைகள் எழுதுங்கள்…', 'Google-இல் பதிவிடுங்கள்', 'உங்கள் மதிப்புரைக்கு நன்றி!', 'வணக்கம்'],
+      ['te', 'Telugu', 'తెలుగు', 'మీ అనుభవం ఎలా ఉంది?', 'మీ అనుభవం గురించి కొన్ని మాటలు రాయండి…', 'Google లో పోస్ట్ చేయండి', 'మీ రివ్యూకి ధన్యవాదాలు!', 'నమస్కారం'],
+      ['mr', 'Marathi', 'मराठी', 'तुमचा अनुभव कसा होता?', 'तुमच्या अनुभवाबद्दल काही शब्द लिहा…', 'Google वर पोस्ट करा', 'रिव्ह्यूबद्दल धन्यवाद!', 'नमस्कार'],
+      ['gu', 'Gujarati', 'ગુજરાતી', 'તમારો અનુભવ કેવો રહ્યો?', 'તમારા અનુભવ વિશે થોડા શબ્દો લખો…', 'Google પર પોસ્ટ કરો', 'રિવ્યૂ બદલ આભાર!', 'નમસ્તે'],
+      ['kn', 'Kannada', 'ಕನ್ನಡ', 'ನಿಮ್ಮ ಅನುಭವ ಹೇಗಿತ್ತು?', 'ನಿಮ್ಮ ಅನುಭವದ ಬಗ್ಗೆ ಕೆಲವು ಪದಗಳನ್ನು ಬರೆಯಿರಿ…', 'Google ನಲ್ಲಿ ಪೋಸ್ಟ್ ಮಾಡಿ', 'ನಿಮ್ಮ ವಿಮರ್ಶೆಗೆ ಧನ್ಯವಾದಗಳು!', 'ನಮಸ್ಕಾರ'],
+      ['ml', 'Malayalam', 'മലയാളം', 'നിങ്ങളുടെ അനുഭവം എങ്ങനെയായിരുന്നു?', 'നിങ്ങളുടെ അനുഭവത്തെക്കുറിച്ച് കുറച്ച് വാക്കുകൾ എഴുതൂ…', 'Google-ൽ പോസ്റ്റ് ചെയ്യൂ', 'നിങ്ങളുടെ റിവ്യൂവിന് നന്ദി!', 'നമസ്കാരം'],
+      ['pa', 'Punjabi', 'ਪੰਜਾਬੀ', 'ਤੁਹਾਡਾ ਤਜਰਬਾ ਕਿਹੋ ਜਿਹਾ ਰਿਹਾ?', 'ਆਪਣੇ ਤਜਰਬੇ ਬਾਰੇ ਕੁਝ ਸ਼ਬਦ ਲਿਖੋ…', "Google 'ਤੇ ਪੋਸਟ ਕਰੋ", 'ਰਿਵਿਊ ਲਈ ਧੰਨਵਾਦ!', 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ'],
+      ['as', 'Assamese', 'অসমীয়া', 'আপোনাৰ অভিজ্ঞতা কেনে আছিল?', 'আপোনাৰ অভিজ্ঞতাৰ বিষয়ে দুটামান কথা লিখক…', 'Google-ত পোষ্ট কৰক', 'ৰিভিউৰ বাবে ধন্যবাদ!', 'নমস্কাৰ'],
+      ['ur', 'Urdu', 'اردو', 'آپ کا تجربہ کیسا رہا؟', 'اپنے تجربے کے بارے میں چند الفاظ لکھیں…', 'Google پر پوسٹ کریں', 'ریویو کا شکریہ!', 'آداب'],
+      ['ne', 'Nepali', 'नेपाली', 'तपाईंको अनुभव कस्तो रह्यो?', 'आफ्नो अनुभवबारे केही शब्द लेख्नुहोस्…', 'Google मा पोस्ट गर्नुहोस्', 'समीक्षाका लागि धन्यवाद!', 'नमस्ते'],
+      ['kok', 'Konkani', 'कोंकणी', 'तुमचो अणभव कसो आशिल्लो?', 'तुमच्या अणभवाविशीं थोडे उतर बरयात…', 'Google चेर पोस्ट करात', 'रिव्ह्यूखातीर देव बरें करूं!', 'नमस्कार'],
+      ['mai', 'Maithili', 'मैथिली', 'अहाँक अनुभव केहन रहल?', 'अपन अनुभवक बारेमे किछु शब्द लिखू…', 'Google पर पोस्ट करू', 'समीक्षाक लेल धन्यवाद!', 'प्रणाम'],
+      ['sa', 'Sanskrit', 'संस्कृतम्', 'भवतः अनुभवः कीदृशः आसीत्?', 'स्वानुभवविषये कतिचन शब्दान् लिखतु…', 'Google इत्यत्र प्रकाशयतु', 'समीक्षायै धन्यवादः!', 'नमस्ते'],
+      ['doi', 'Dogri', 'डोगरी', 'तुंदा तजरबा कनेहा रेहा?', 'अपने तजरबे बारै किश शब्द लिखो…', 'Google पर पोस्ट करो', 'रिव्यू आस्तै शुक्रिया!', 'नमस्ते'],
+      ['brx', 'Bodo', 'बड़ो', 'नोंथांनि अननाय माबोरै जादों?', 'नोंथांनि अननायनि सायाव खायसे सोदोब लिर…', 'Google आव पोस्ट खालाम', 'साबायखर!', 'खुलुमबाय'],
+      ['ks', 'Kashmiri', 'کٲشُر', 'تُہُنٛد تَجرُبہٕ کیٛاہ روٗد؟', 'پَنٕنِس تَجرُبَس مُتعلِق کینٛہہ لَفظ لیٚکھِو…', 'Google پؠٹھ پوسٹ کٔرِو', 'شُکریہ!', 'آداب'],
+      ['mni', 'Manipuri', 'ꯃꯤꯇꯩꯂꯣꯟ', 'ꯅꯍꯥꯛꯀꯤ ꯑꯦꯛꯁꯄꯤꯔꯤꯌꯦꯟꯁ ꯀꯔꯝꯅꯥ ꯂꯩꯔꯝꯂꯤꯕꯒꯦ?', 'ꯅꯍꯥꯛꯀꯤ ꯑꯦꯛꯁꯄꯤꯔꯤꯌꯦꯟꯁꯀꯤ ꯃꯔꯃꯗꯥ ꯋꯥꯍꯩ ꯈꯔꯥ ꯏꯕꯤꯌꯨ…', 'Google ꯗꯥ ꯄꯣꯁ꯭ꯠ ꯇꯧꯕꯤꯌꯨ', 'ꯊꯥꯒꯠꯆꯔꯤ!', 'ꯈꯨꯔꯨꯝꯖꯔꯤ'],
+      ['sat', 'Santali', 'ᱥᱟᱱᱛᱟᱲᱤ', 'ᱟᱢᱟᱜ ᱟᱹᱭᱩᱨ ᱫᱚ ᱪᱮᱫ ᱞᱮᱠᱟ ᱛᱟᱦᱮᱸ ᱠᱟᱱᱟ?', 'ᱟᱢᱟᱜ ᱟᱹᱭᱩᱨ ᱵᱟᱵᱚᱛ ᱦᱚᱲᱢᱚ ᱠᱟᱛᱷᱟ ᱚᱞ ᱢᱮ…', 'Google ᱨᱮ ᱯᱚᱥᱴ ᱢᱮ', 'ᱥᱟᱨᱦᱟᱣ!', 'ᱡᱚᱦᱟᱨ'],
+      ['sd', 'Sindhi', 'سنڌي', 'توهان جو تجربو ڪيئن رهيو؟', 'پنهنجي تجربي بابت ڪجهه لفظ لکو…', 'Google تي پوسٽ ڪريو', 'تبصري لاءِ مهرباني!', 'سلام']
+    ].map((x) => ({ code: x[0], en: x[1], native: x[2], q: x[3], write: x[4], post: x[5], thanks: x[6], greet: x[7], dir: ['ur', 'ks', 'sd'].indexOf(x[0]) >= 0 ? 'rtl' : 'ltr' }));
+  }
+  bizList() {
+    return [['Seva Clinic', 'Patna', '4.9'], ['Heaven Inn Restaurants', 'Lucknow', '4.7'], ['Style Parlour', 'Bhubaneswar', '4.9'], ['Ganesh Sweets', 'Chennai', '4.8'], ['Relax SPA', 'Kolkata', '4.8']];
+  }
+  replies() {
+    return {
+      en: [['Thank you so much, {n}! We’re delighted you enjoyed your visit to {b}. See you again soon!', 'Thank you for your kind review, {n}. We appreciate you choosing {b} and look forward to serving you again.', 'Thanks a lot, {n}! See you soon at {b}.'],
+           ['Thank you for the honest feedback, {n}. We’re glad you liked parts of your visit, and we’re already working on the rest. Hope to welcome you back soon.', 'Thank you for your feedback, {n}. We have shared your comments with our team at {b} and are taking steps to improve.', 'Thanks, {n}. We hear you and we’re fixing it.'],
+           ['We’re sorry, {n}. This isn’t the experience we want for anyone at {b}. Please message us on WhatsApp so we can make it right.', 'We apologise, {n}. Your experience at {b} fell short of our standards. Please contact us on WhatsApp so we can resolve this.', 'Sorry, {n}. Please WhatsApp us and we’ll make it right.']],
+      hi: ['बहुत-बहुत धन्यवाद, {n} जी! {b} में आपका अनुभव अच्छा रहा, यह जानकर खुशी हुई। जल्द फिर मिलते हैं!', 'ईमानदार फ़ीडबैक के लिए धन्यवाद, {n} जी। हम बाकी बातों पर काम कर रहे हैं। उम्मीद है जल्द फिर आपकी सेवा का मौका मिलेगा।', 'माफ़ी चाहते हैं, {n} जी। {b} में ऐसा अनुभव नहीं होना चाहिए था। कृपया WhatsApp पर संपर्क करें, हम इसे ठीक करेंगे।'],
+      or: ['ବହୁତ ଧନ୍ୟବାଦ, {n}! {b} ରେ ଆପଣଙ୍କ ଅନୁଭବ ଭଲ ଲାଗିଲା ଜାଣି ଖୁସି ଲାଗିଲା। ପୁଣି ଆସନ୍ତୁ!', 'ସଚ୍ଚୋଟ ମତାମତ ପାଇଁ ଧନ୍ୟବାଦ, {n}। ବାକି ବିଷୟରେ ଆମେ କାମ କରୁଛୁ। ଶୀଘ୍ର ପୁଣି ସେବା କରିବାକୁ ଆଶା କରୁଛୁ।', 'ଦୁଃଖିତ, {n}। {b} ରେ ଏପରି ଅନୁଭବ ହେବା ଉଚିତ ନଥିଲା। ଦୟାକରି WhatsApp ରେ ଯୋଗାଯୋଗ କରନ୍ତୁ, ଆମେ ଏହାକୁ ଠିକ୍ କରିବୁ।'],
+      bn: ['অনেক ধন্যবাদ, {n}! {b}-এ আপনার অভিজ্ঞতা ভালো লেগেছে জেনে খুব খুশি হলাম। আবার আসবেন!', 'সৎ মতামতের জন্য ধন্যবাদ, {n}। বাকি বিষয়গুলো নিয়ে আমরা কাজ করছি। শীঘ্রই আবার দেখা হবে আশা করি।', 'আমরা দুঃখিত, {n}। {b}-এ এমন অভিজ্ঞতা হওয়ার কথা নয়। অনুগ্রহ করে WhatsApp-এ যোগাযোগ করুন, আমরা ঠিক করে দেব।'],
+      ta: ['மிக்க நன்றி, {n}! {b}-இல் உங்கள் அனுபவம் சிறப்பாக இருந்ததில் மகிழ்ச்சி. மீண்டும் வாருங்கள்!', 'நேர்மையான கருத்துக்கு நன்றி, {n}. மற்ற விஷயங்களை மேம்படுத்தி வருகிறோம். விரைவில் மீண்டும் சந்திப்போம்.', 'மன்னிக்கவும், {n}. {b}-இல் இப்படி ஒரு அனுபவம் ஏற்பட்டிருக்கக் கூடாது. தயவுசெய்து WhatsApp-இல் தொடர்பு கொள்ளுங்கள், சரிசெய்கிறோம்.'],
+      te: ['చాలా ధన్యవాదాలు, {n}! {b}లో మీ అనుభవం బాగుందని తెలిసి సంతోషంగా ఉంది. మళ్ళీ రండి!', 'నిజాయితీగా అభిప్రాయం చెప్పినందుకు ధన్యవాదాలు, {n}. మిగతా విషయాలపై పని చేస్తున్నాం. త్వరలో మళ్ళీ కలుద్దాం.', 'క్షమించండి, {n}. {b}లో ఇలాంటి అనుభవం జరగకూడదు. దయచేసి WhatsAppలో సంప్రదించండి, సరిచేస్తాం.'],
+      mr: ['खूप खूप धन्यवाद, {n}! {b} मध्ये तुमचा अनुभव छान होता हे ऐकून आनंद झाला. पुन्हा या!', 'प्रामाणिक अभिप्रायाबद्दल धन्यवाद, {n}. उरलेल्या गोष्टींवर आम्ही काम करत आहोत. लवकरच पुन्हा भेटू.', 'आम्ही दिलगीर आहोत, {n}. {b} मध्ये असा अनुभव यायला नको होता. कृपया WhatsApp वर संपर्क करा, आम्ही ते सुधारू.'],
+      gu: ['ખૂબ ખૂબ આભાર, {n}! {b}માં તમારો અનુભવ સારો રહ્યો એ જાણીને આનંદ થયો. ફરી પધારજો!', 'પ્રામાણિક પ્રતિભાવ બદલ આભાર, {n}. બાકીની બાબતો પર અમે કામ કરી રહ્યા છીએ. જલ્દી ફરી મળીશું.', 'અમને માફ કરશો, {n}. {b}માં આવો અનુભવ ન થવો જોઈએ. કૃપા કરીને WhatsApp પર સંપર્ક કરો, અમે સુધારીશું.'],
+      kn: ['ತುಂಬಾ ಧನ್ಯವಾದಗಳು, {n}! {b}ನಲ್ಲಿ ನಿಮ್ಮ ಅನುಭವ ಚೆನ್ನಾಗಿತ್ತು ಎಂದು ತಿಳಿದು ಸಂತೋಷವಾಯಿತು. ಮತ್ತೆ ಬನ್ನಿ!', 'ಪ್ರಾಮಾಣಿಕ ಅಭಿಪ್ರಾಯಕ್ಕೆ ಧನ್ಯವಾದಗಳು, {n}. ಉಳಿದ ವಿಷಯಗಳ ಮೇಲೆ ಕೆಲಸ ಮಾಡುತ್ತಿದ್ದೇವೆ. ಶೀಘ್ರದಲ್ಲೇ ಮತ್ತೆ ಭೇಟಿಯಾಗೋಣ.', 'ಕ್ಷಮಿಸಿ, {n}. {b}ನಲ್ಲಿ ಇಂತಹ ಅನುಭವ ಆಗಬಾರದಿತ್ತು. ದಯವಿಟ್ಟು WhatsApp ನಲ್ಲಿ ಸಂಪರ್ಕಿಸಿ, ನಾವು ಸರಿಪಡಿಸುತ್ತೇವೆ.'],
+      ml: ['വളരെ നന്ദി, {n}! {b}-ലെ നിങ്ങളുടെ അനുഭവം നന്നായിരുന്നു എന്നറിഞ്ഞതിൽ സന്തോഷം. വീണ്ടും വരൂ!', 'സത്യസന്ധമായ അഭിപ്രായത്തിന് നന്ദി, {n}. ബാക്കി കാര്യങ്ങൾ മെച്ചപ്പെടുത്താൻ ഞങ്ങൾ ശ്രമിക്കുന്നു. ഉടൻ വീണ്ടും കാണാം.', 'ക്ഷമിക്കണം, {n}. {b}-ൽ ഇങ്ങനെയൊരു അനുഭവം ഉണ്ടാകാൻ പാടില്ലായിരുന്നു. ദയവായി WhatsApp-ൽ ബന്ധപ്പെടൂ, ഞങ്ങൾ ശരിയാക്കാം.'],
+      pa: ['ਬਹੁਤ-ਬਹੁਤ ਧੰਨਵਾਦ, {n} ਜੀ! {b} ਵਿੱਚ ਤੁਹਾਡਾ ਤਜਰਬਾ ਵਧੀਆ ਰਿਹਾ, ਜਾਣ ਕੇ ਖੁਸ਼ੀ ਹੋਈ। ਫਿਰ ਆਉਣਾ!', "ਇਮਾਨਦਾਰ ਫੀਡਬੈਕ ਲਈ ਧੰਨਵਾਦ, {n} ਜੀ। ਬਾਕੀ ਗੱਲਾਂ 'ਤੇ ਅਸੀਂ ਕੰਮ ਕਰ ਰਹੇ ਹਾਂ। ਜਲਦੀ ਫਿਰ ਮਿਲਾਂਗੇ।", "ਮੁਆਫ਼ੀ ਚਾਹੁੰਦੇ ਹਾਂ, {n} ਜੀ। {b} ਵਿੱਚ ਅਜਿਹਾ ਤਜਰਬਾ ਨਹੀਂ ਹੋਣਾ ਚਾਹੀਦਾ ਸੀ। ਕਿਰਪਾ ਕਰਕੇ WhatsApp 'ਤੇ ਸੰਪਰਕ ਕਰੋ, ਅਸੀਂ ਠੀਕ ਕਰਾਂਗੇ।"],
+      ur: ['بہت بہت شکریہ، {n}! {b} میں آپ کا تجربہ اچھا رہا، یہ جان کر خوشی ہوئی۔ پھر تشریف لائیں!', 'ایماندارانہ رائے کا شکریہ، {n}۔ باقی باتوں پر ہم کام کر رہے ہیں۔ جلد دوبارہ ملاقات ہوگی۔', 'معذرت خواہ ہیں، {n}۔ {b} میں ایسا تجربہ نہیں ہونا چاہیے تھا۔ براہِ کرم WhatsApp پر رابطہ کریں، ہم اسے ٹھیک کریں گے۔']
+    };
+  }
+  dict() {
+    return {
+      en: { home: 'Home', s1Title: 'Review simulator', s1Sub: 'Be the customer, then the owner. Scan, review in any Indian language, reply with Revo, and watch the dashboard move.', s2Kicker: 'TRY DEMO · AI WEBSITE CHECK', s2Title: 'AI website check', s2Sub: 'Type any website address. Revo checks its SEO and keywords, then tells you what to fix first.', jump1: 'Review simulator', jump1d: 'QR scan → review → AI reply → dashboard', jump2: 'AI website check', jump2d: 'SEO score, keywords and fixes for any website', go: 'Open', navHome: 'Home', navInd: 'Industries', navContact: 'Contact', navDemo: 'Try demo', login: 'Log in', start: 'Start free', navHow: 'How it works', navPrice: 'Pricing', industries: 'Industries', contact: 'Contact', tryDemo: 'Try demo', kicker: 'TRY DEMO · SIMULATOR', h1a: 'Try every Picreview feature', h1b: 'yourself.',
+        sub: 'This simulator runs in your browser with sample data. Play the customer, reply as the owner, check a website, and watch the dashboard update.', demo: 'Sample data · runs in your browser',
+        tabs: ['Customer review', 'AI replies', 'Owner dashboard'],
+        c_steps: ['Scan the QR stand', 'Choose a language', 'Rate and write', 'Post on Google', 'Follow on social'], c_pick: 'Pick a sample business', c_feed: 'Owner’s live feed',
+        c_scan: 'Scan QR', c_nfc: 'Tap NFC card', c_scanTo: 'Scan to review us on Google', c_choose: 'Choose your language', c_posting: 'Opening Google…', c_posted: 'Posted on Google',
+        c_stay: 'Stay connected for offers', c_follow: 'Follow', c_like: 'Like', c_followed: 'Following ✓', c_done: 'Try again as another customer', c_back: '← Language', c_rateFirst: 'Choose a star rating first',
+        r_list: 'Reviews', r_pending: 'Needs reply', r_replied: 'Replied', r_tone: 'Tone', tones: ['Warm', 'Professional', 'Short'], r_draft: 'Draft reply with Revo', r_redraft: 'Draft again',
+        r_approve: 'Approve & publish', r_published: 'Published on Google ✓', r_lang: 'Reply in', r_fallback: 'In this demo, replies to {lang} reviews are drafted in English. The live Revo writes them in {lang}.',
+        r_pick: 'Pick a review on the left to reply.', r_drafting: 'Writing a reply…', r_ready: 'Ready to draft a reply', r_edit: 'You can edit the draft before you publish.',
+        d_kpi: ['QR scans', 'Google reviews', 'Average rating', 'New followers', 'Replies sent'], d_lang: 'Reviews by language', d_feed: 'Live activity',
+        d_note: 'Sample numbers. What you do in the other tabs updates this dashboard.', ev_scan: '{b}: QR scanned', ev_review: '{b}: new {s}★ review in {l}', ev_follow: '{b}: new follower', ev_reply: '{b}: reply published in {l}',
+        you: 'You (demo)', youShort: 'you', ratingOnly: 'Rated without a comment', now: 'just now', today: 'today', thisMonth: 'this month' },
+      hi: { home: 'होम', s1Title: 'रिव्यू सिम्युलेटर', s1Sub: 'पहले ग्राहक बनें, फिर मालिक। स्कैन करें, किसी भी भारतीय भाषा में रिव्यू दें, Revo से जवाब दें और डैशबोर्ड बदलते देखें।', s2Kicker: 'डेमो · AI वेबसाइट जाँच', s2Title: 'AI वेबसाइट जाँच', s2Sub: 'कोई भी वेबसाइट पता डालें। Revo उसका SEO और कीवर्ड जाँचकर बताता है कि पहले क्या ठीक करें।', jump1: 'रिव्यू सिम्युलेटर', jump1d: 'QR स्कैन → रिव्यू → AI जवाब → डैशबोर्ड', jump2: 'AI वेबसाइट जाँच', jump2d: 'किसी भी वेबसाइट का SEO स्कोर, कीवर्ड और सुधार', go: 'खोलें', navHome: 'होम', navInd: 'इंडस्ट्री', navContact: 'संपर्क', navDemo: 'डेमो देखें', login: 'लॉग इन', start: 'मुफ़्त शुरू करें', navHow: 'कैसे काम करता है', navPrice: 'कीमत', industries: 'इंडस्ट्री', contact: 'संपर्क', tryDemo: 'डेमो आज़माएँ', kicker: 'डेमो · सिम्युलेटर', h1a: 'Picreview के सभी फ़ीचर', h1b: 'खुद आज़माएँ।',
+        sub: 'यह सिम्युलेटर सैंपल डेटा के साथ आपके ब्राउज़र में चलता है। ग्राहक बनकर रिव्यू दें, मालिक बनकर जवाब दें, वेबसाइट जाँचें और डैशबोर्ड बदलते देखें।', demo: 'सैंपल डेटा · आपके ब्राउज़र में',
+        tabs: ['ग्राहक रिव्यू', 'AI जवाब', 'मालिक डैशबोर्ड'],
+        c_steps: ['QR स्टैंड स्कैन करें', 'भाषा चुनें', 'रेटिंग दें और लिखें', 'Google पर पोस्ट करें', 'सोशल पर फ़ॉलो करें'], c_pick: 'एक सैंपल व्यवसाय चुनें', c_feed: 'मालिक की लाइव फ़ीड',
+        c_scan: 'QR स्कैन करें', c_nfc: 'NFC कार्ड टैप करें', c_scanTo: 'Google पर रिव्यू के लिए स्कैन करें', c_choose: 'अपनी भाषा चुनें', c_posting: 'Google खुल रहा है…', c_posted: 'Google पर पोस्ट हुआ',
+        c_stay: 'ऑफ़र के लिए जुड़े रहें', c_follow: 'फ़ॉलो', c_like: 'लाइक', c_followed: 'फ़ॉलो किया ✓', c_done: 'दूसरे ग्राहक की तरह फिर आज़माएँ', c_back: '← भाषा', c_rateFirst: 'पहले स्टार रेटिंग चुनें',
+        r_list: 'रिव्यू', r_pending: 'जवाब बाकी', r_replied: 'जवाब दिया', r_tone: 'टोन', tones: ['आत्मीय', 'प्रोफ़ेशनल', 'छोटा'], r_draft: 'Revo से जवाब लिखवाएँ', r_redraft: 'फिर से लिखवाएँ',
+        r_approve: 'मंज़ूर करें और पब्लिश करें', r_published: 'Google पर पब्लिश हुआ ✓', r_lang: 'जवाब की भाषा', r_fallback: 'इस डेमो में {lang} रिव्यू के जवाब English में बनते हैं। असली Revo इन्हें {lang} में लिखता है।',
+        r_pick: 'जवाब देने के लिए बाईं ओर से रिव्यू चुनें।', r_drafting: 'जवाब लिख रहा हूँ…', r_ready: 'जवाब लिखने के लिए तैयार', r_edit: 'पब्लिश करने से पहले आप ड्राफ़्ट बदल सकते हैं।',
+        d_kpi: ['QR स्कैन', 'Google रिव्यू', 'औसत रेटिंग', 'नए फ़ॉलोअर्स', 'भेजे गए जवाब'], d_lang: 'भाषा के अनुसार रिव्यू', d_feed: 'लाइव गतिविधि',
+        d_note: 'सैंपल आँकड़े। दूसरे टैब में आप जो करते हैं, उससे यह डैशबोर्ड बदलता है।', ev_scan: '{b}: QR स्कैन हुआ', ev_review: '{b}: {l} में नया {s}★ रिव्यू', ev_follow: '{b}: नया फ़ॉलोअर', ev_reply: '{b}: {l} में जवाब पब्लिश हुआ',
+        you: 'आप (डेमो)', youShort: 'आप', ratingOnly: 'बिना टिप्पणी के रेटिंग', now: 'अभी', today: 'आज', thisMonth: 'इस महीने' },
+      or: { home: 'ହୋମ୍', s1Title: 'ରିଭ୍ୟୁ ସିମୁଲେଟର୍', s1Sub: 'ପ୍ରଥମେ ଗ୍ରାହକ, ପରେ ମାଲିକ ହୁଅନ୍ତୁ। ସ୍କାନ୍ କରନ୍ତୁ, ଯେକୌଣସି ଭାରତୀୟ ଭାଷାରେ ରିଭ୍ୟୁ ଦିଅନ୍ତୁ, Revo ସହ ଉତ୍ତର ଦିଅନ୍ତୁ ଓ ଡ୍ୟାସବୋର୍ଡ ବଦଳୁଥିବା ଦେଖନ୍ତୁ।', s2Kicker: 'ଡେମୋ · AI ୱେବସାଇଟ୍ ଯାଞ୍ଚ', s2Title: 'AI ୱେବସାଇଟ୍ ଯାଞ୍ଚ', s2Sub: 'ଯେକୌଣସି ୱେବସାଇଟ୍ ଠିକଣା ଦିଅନ୍ତୁ। Revo ଏହାର SEO ଓ କୀୱାର୍ଡ ଯାଞ୍ଚ କରି ପ୍ରଥମେ କ’ଣ ଠିକ୍ କରିବେ କହେ।', jump1: 'ରିଭ୍ୟୁ ସିମୁଲେଟର୍', jump1d: 'QR ସ୍କାନ୍ → ରିଭ୍ୟୁ → AI ଉତ୍ତର → ଡ୍ୟାସବୋର୍ଡ', jump2: 'AI ୱେବସାଇଟ୍ ଯାଞ୍ଚ', jump2d: 'ଯେକୌଣସି ୱେବସାଇଟ୍‌ର SEO ସ୍କୋର୍, କୀୱାର୍ଡ ଓ ସୁଧାର', go: 'ଖୋଲନ୍ତୁ', navHome: 'ହୋମ୍', navInd: 'ବ୍ୟବସାୟ', navContact: 'ଯୋଗାଯୋଗ', navDemo: 'ଡେମୋ ଦେଖନ୍ତୁ', login: 'ଲଗ୍ ଇନ୍', start: 'ମାଗଣା ଆରମ୍ଭ', navHow: 'କିପରି କାମ କରେ', navPrice: 'ମୂଲ୍ୟ', industries: 'ବ୍ୟବସାୟ', contact: 'ଯୋଗାଯୋଗ', tryDemo: 'ଡେମୋ ଚେଷ୍ଟା କରନ୍ତୁ', kicker: 'ଡେମୋ · ସିମୁଲେଟର୍', h1a: 'Picreview ର ସମସ୍ତ ଫିଚର୍', h1b: 'ନିଜେ ଚେଷ୍ଟା କରନ୍ତୁ।',
+        sub: 'ଏହି ସିମୁଲେଟର୍ ନମୁନା ତଥ୍ୟ ସହ ଆପଣଙ୍କ ବ୍ରାଉଜରରେ ଚାଲେ। ଗ୍ରାହକ ହୋଇ ରିଭ୍ୟୁ ଦିଅନ୍ତୁ, ମାଲିକ ହୋଇ ଉତ୍ତର ଦିଅନ୍ତୁ, ୱେବସାଇଟ୍ ଯାଞ୍ଚ କରନ୍ତୁ ଓ ଡ୍ୟାସବୋର୍ଡ ବଦଳୁଥିବା ଦେଖନ୍ତୁ।', demo: 'ନମୁନା ତଥ୍ୟ · ଆପଣଙ୍କ ବ୍ରାଉଜରରେ',
+        tabs: ['ଗ୍ରାହକ ରିଭ୍ୟୁ', 'AI ଉତ୍ତର', 'ମାଲିକ ଡ୍ୟାସବୋର୍ଡ'],
+        c_steps: ['QR ଷ୍ଟାଣ୍ଡ ସ୍କାନ୍ କରନ୍ତୁ', 'ଭାଷା ବାଛନ୍ତୁ', 'ରେଟିଂ ଦିଅନ୍ତୁ ଓ ଲେଖନ୍ତୁ', 'Google ରେ ପୋଷ୍ଟ କରନ୍ତୁ', 'ସୋସିଆଲ୍‌ରେ ଫଲୋ କରନ୍ତୁ'], c_pick: 'ଏକ ନମୁନା ବ୍ୟବସାୟ ବାଛନ୍ତୁ', c_feed: 'ମାଲିକଙ୍କ ଲାଇଭ୍ ଫିଡ୍',
+        c_scan: 'QR ସ୍କାନ୍ କରନ୍ତୁ', c_nfc: 'NFC କାର୍ଡ ଟ୍ୟାପ୍ କରନ୍ତୁ', c_scanTo: 'Google ରେ ରିଭ୍ୟୁ ପାଇଁ ସ୍କାନ୍ କରନ୍ତୁ', c_choose: 'ଆପଣଙ୍କ ଭାଷା ବାଛନ୍ତୁ', c_posting: 'Google ଖୋଲୁଛି…', c_posted: 'Google ରେ ପୋଷ୍ଟ ହେଲା',
+        c_stay: 'ଅଫର୍ ପାଇଁ ଯୋଡ଼ି ହୋଇ ରୁହନ୍ତୁ', c_follow: 'ଫଲୋ', c_like: 'ଲାଇକ୍', c_followed: 'ଫଲୋ କଲେ ✓', c_done: 'ଅନ୍ୟ ଗ୍ରାହକ ଭାବେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ', c_back: '← ଭାଷା', c_rateFirst: 'ପ୍ରଥମେ ଷ୍ଟାର୍ ରେଟିଂ ବାଛନ୍ତୁ',
+        r_list: 'ରିଭ୍ୟୁ', r_pending: 'ଉତ୍ତର ବାକି', r_replied: 'ଉତ୍ତର ଦିଆଗଲା', r_tone: 'ଟୋନ୍', tones: ['ଆନ୍ତରିକ', 'ପ୍ରଫେସନାଲ୍', 'ଛୋଟ'], r_draft: 'Revo ଦ୍ୱାରା ଉତ୍ତର ଲେଖାନ୍ତୁ', r_redraft: 'ପୁଣି ଲେଖାନ୍ତୁ',
+        r_approve: 'ଅନୁମୋଦନ ଓ ପବ୍ଲିସ୍', r_published: 'Google ରେ ପବ୍ଲିସ୍ ହେଲା ✓', r_lang: 'ଉତ୍ତରର ଭାଷା', r_fallback: 'ଏହି ଡେମୋରେ {lang} ରିଭ୍ୟୁର ଉତ୍ତର English ରେ ତିଆରି ହୁଏ। ପ୍ରକୃତ Revo ସେଗୁଡ଼ିକ {lang} ରେ ଲେଖେ।',
+        r_pick: 'ଉତ୍ତର ଦେବାକୁ ବାମ ପଟରୁ ଏକ ରିଭ୍ୟୁ ବାଛନ୍ତୁ।', r_drafting: 'ଉତ୍ତର ଲେଖୁଛି…', r_ready: 'ଉତ୍ତର ଲେଖିବାକୁ ପ୍ରସ୍ତୁତ', r_edit: 'ପବ୍ଲିସ୍ ପୂର୍ବରୁ ଆପଣ ଡ୍ରାଫ୍ଟ ବଦଳାଇପାରିବେ।',
+        d_kpi: ['QR ସ୍କାନ୍', 'Google ରିଭ୍ୟୁ', 'ହାରାହାରି ରେଟିଂ', 'ନୂଆ ଫଲୋଅର୍ସ', 'ପଠାଯାଇଥିବା ଉତ୍ତର'], d_lang: 'ଭାଷା ଅନୁଯାୟୀ ରିଭ୍ୟୁ', d_feed: 'ଲାଇଭ୍ କାର୍ଯ୍ୟକଳାପ',
+        d_note: 'ନମୁନା ସଂଖ୍ୟା। ଅନ୍ୟ ଟ୍ୟାବ୍‌ରେ ଆପଣ ଯାହା କରନ୍ତି, ସେଥିରେ ଏହି ଡ୍ୟାସବୋର୍ଡ ବଦଳେ।', ev_scan: '{b}: QR ସ୍କାନ୍ ହେଲା', ev_review: '{b}: {l} ରେ ନୂଆ {s}★ ରିଭ୍ୟୁ', ev_follow: '{b}: ନୂଆ ଫଲୋଅର୍', ev_reply: '{b}: {l} ରେ ଉତ୍ତର ପବ୍ଲିସ୍ ହେଲା',
+        you: 'ଆପଣ (ଡେମୋ)', youShort: 'ଆପଣ', ratingOnly: 'ମନ୍ତବ୍ୟ ବିନା ରେଟିଂ', now: 'ଏବେ', today: 'ଆଜି', thisMonth: 'ଏହି ମାସ' }
+    };
+  }
+  addEvent(text) { this.setState((s) => ({ events: [{ text, at: Date.now() }].concat(s.events).slice(0, 30) })); }
+  renderVals() {
+    const D = this.dict();
+    const lang = D[this.state.lang] ? this.state.lang : 'en';
+    const t = D[lang];
+    const L = this.langs();
+    const LB = {}; L.forEach((x) => { LB[x.code] = x; });
+    const B = this.bizList();
+    const s = this.state;
+    const bz = B[s.biz];
+    const fmt = (tpl, o) => tpl.replace('{b}', o.b || '').replace('{s}', o.s || '').replace('{l}', o.l || '');
+    const cl = L[s.cl] || L[0];
+    const feed = s.events.map((e) => ({ text: e.text, when: t.now }));
+    // replies tab
+    const R = this.replies();
+    const selR = s.reviews.find((r) => r.id === s.sel) || null;
+    const sentIdx = (st) => (st >= 4 ? 0 : st === 3 ? 1 : 2);
+    const replyLang = selR ? (R[selR.lang] ? selR.lang : 'en') : 'en';
+    const makeReply = (r, tone) => {
+      const si = sentIdx(r.stars);
+      const tpl = R[r.lang] ? (r.lang === 'en' ? R.en[si][tone] : R[r.lang][si]) : R.en[si][tone];
+      return tpl.replace(/\{n\}/g, r.name.split(' ')[0]).replace(/\{b\}/g, B[r.biz][0]);
+    };
+    const revoMsg = !selR ? t.r_pick : s.typing ? t.r_drafting : selR.status === 'replied' ? t.r_published : t.r_ready;
+    const base = { scans: 1248, reviews: 386, follows: 214, replies: 352 };
+    const counts = {}; s.reviews.forEach((r) => { counts[r.lang] = (counts[r.lang] || 0) + 1; });
+    const langBase = { en: 120, hi: 96, or: 54, bn: 38, ta: 30, te: 22, mr: 18, gu: 8 };
+    Object.keys(counts).forEach((k) => { langBase[k] = (langBase[k] || 0) + counts[k]; });
+    const totalLang = Object.values(langBase).reduce((a, b) => a + b, 0);
+    const COLS = ['#0F6B66', '#F0A13A', '#B4441D', '#5EEAD4', '#8A5A0A', '#3E4B47'];
+    const byLang = Object.keys(langBase).sort((a, b) => langBase[b] - langBase[a]).slice(0, 8).map((k, i) => ({ native: (LB[k] || {}).native || k, en: (LB[k] || {}).en || k, n: langBase[k], w: Math.round(langBase[k] / langBase[Object.keys(langBase).sort((a, b) => langBase[b] - langBase[a])[0]] * 100) + '%', color: COLS[i % COLS.length] }));
+    const sessionReviews = s.reviews.filter((r) => r.mine);
+    const sumStars = 386 * 4.6 + sessionReviews.reduce((a, r) => a + r.stars, 0);
+    const totalReviews = base.reviews + sessionReviews.length;
+    const kpis = [
+      { label: t.d_kpi[0], value: (base.scans + s.scans).toLocaleString('en-IN'), delta: s.scans ? '+' + s.scans + ' ' + t.today : t.thisMonth, color: '#18211F' },
+      { label: t.d_kpi[1], value: totalReviews, delta: sessionReviews.length ? '+' + sessionReviews.length + ' ' + t.today : t.thisMonth, color: '#18211F' },
+      { label: t.d_kpi[2], value: (sumStars / totalReviews).toFixed(2) + '★', delta: '4.2 → ' + (sumStars / totalReviews).toFixed(1), color: '#D98A0B' },
+      { label: t.d_kpi[3], value: base.follows + s.follows, delta: s.follows ? '+' + s.follows + ' ' + t.today : t.thisMonth, color: '#18211F' },
+      { label: t.d_kpi[4], value: base.replies + s.replies, delta: s.replies ? '+' + s.replies + ' ' + t.today : t.thisMonth, color: '#0F6B66' }
+    ];
+    const steps = t.c_steps.map((label, i) => {
+      const cur = Math.min(s.ph, 4) === i || (s.ph === 3 && i === 3);
+      const done = s.ph > i && !(s.ph === 3 && i === 3);
+      return { label, mark: done ? '✓' : String(i + 1), bg: cur ? '#FFFFFF' : 'transparent', border: cur ? '#0F6B66' : 'transparent', dot: done ? '#0F6B66' : cur ? '#F0A13A' : '#E4EDE7', dotFg: done ? '#FFFFFF' : '#18211F', weight: cur ? '700' : '500' };
+    });
+    const typedFull = s.draft || '';
+    return {
+      t, code: lang,
+      langOpen: !!this.state.langOpen, langExpanded: this.state.langOpen ? 'true' : 'false',
+      menuOpen: !!this.state.menuOpen, menuExpanded: this.state.menuOpen ? 'true' : 'false', burgerIcon: this.state.menuOpen ? '✕' : '☰',
+      toggleLang: () => this.setState((s) => ({ langOpen: !s.langOpen, menuOpen: false })),
+      toggleMenu: () => this.setState((s) => ({ menuOpen: !s.menuOpen, langOpen: false })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      curLang: ({ en: 'English', hi: 'हिंदी', or: 'ଓଡ଼ିଆ' })[lang] || 'English',
+      langs: [['en', 'English', 'English'], ['hi', 'हिंदी', 'Hindi'], ['or', 'ଓଡ଼ିଆ', 'Odia']].map(([c, label, en]) => ({ label, sel: c === lang ? 'true' : 'false', bg: c === lang ? '#E4EDE7' : 'transparent', fw: c === lang ? '700' : '500', mark: c === lang ? '✓ ' + en : en, pick: () => this.setState({ lang: c, langOpen: false }) })),
+      tabs: t.tabs.map((label, i) => ({ label, n: i + 1, active: i === s.tab, inactive: i !== s.tab, pick: () => this.setState({ tab: i }) })),
+      tab1: s.tab === 0, tab2: s.tab === 1, tab4: s.tab === 2,
+      bizChips: B.map((b, i) => ({ name: b[0], pick: () => this.setState({ biz: i, ph: 0, stars: 0, text: '', ig: false, fb: false }), bg: i === s.biz ? '#0F6B66' : '#FFFFFF', fg: i === s.biz ? '#FFFFFF' : '#18211F', border: i === s.biz ? '#0F6B66' : '#D5E1D8' })),
+      biz: { name: bz[0], city: bz[1], rating: bz[2], initial: bz[0].charAt(0) },
+      cSteps: steps, feed,
+      ph0: s.ph === 0, ph1: s.ph === 1, ph2: s.ph === 2, ph3: s.ph === 3, ph4: s.ph === 4,
+      cl, text: s.text, needStars: s.needStars, postBg: s.stars ? '#B4441D' : '#C9A79A',
+      scan: () => { this.setState((st) => ({ ph: 1, scans: st.scans + 1 })); this.addEvent(fmt(t.ev_scan, { b: bz[0] })); },
+      langBtns: L.map((x, i) => ({ native: x.native, en: x.en, dir: x.dir, pick: () => this.setState({ cl: i, ph: 2 }) })),
+      back: () => this.setState({ ph: 1 }),
+      starBtns: [1, 2, 3, 4, 5].map((n) => ({ checked: s.stars === n ? 'true' : 'false', aria: n + ' star', color: n <= s.stars ? '#E9A320' : '#D5E1D8', scale: n <= s.stars ? 'scale(1.08)' : 'scale(1)', pick: () => this.setState({ stars: n, needStars: false }) })),
+      onText: (e) => this.setState({ text: e.target.value }),
+      post: () => {
+        if (!s.stars) { this.setState({ needStars: true }); return; }
+        const rv = { id: s.nextId, name: 'Priya (' + t.youShort + ')', stars: s.stars, lang: cl.code, biz: s.biz, text: s.text.trim() || t.ratingOnly, status: 'pending', mine: true };
+        this.setState((st) => ({ ph: 3, nextId: st.nextId + 1, reviews: [rv].concat(st.reviews) }));
+        this.addEvent(fmt(t.ev_review, { b: bz[0], s: String(s.stars), l: cl.en }));
+        clearTimeout(this.to); this.to = setTimeout(() => this.setState({ ph: 4 }), 1300);
+      },
+      igLabel: s.ig ? t.c_followed : t.c_follow, igBg: s.ig ? '#E4EDE7' : '#FFFFFF', igFg: s.ig ? '#0B4744' : '#9D174D', igBorder: s.ig ? '#0F6B66' : '#E7C3D3',
+      fbLabel: s.fb ? t.c_followed : t.c_like, fbBg: s.fb ? '#E4EDE7' : '#FFFFFF', fbFg: s.fb ? '#0B4744' : '#1D4FA0', fbBorder: s.fb ? '#0F6B66' : '#C3D3EE',
+      followIg: () => { if (s.ig) return; this.setState((st) => ({ ig: true, follows: st.follows + 1 })); this.addEvent(fmt(t.ev_follow, { b: bz[0] }) + ' · Instagram'); },
+      followFb: () => { if (s.fb) return; this.setState((st) => ({ fb: true, follows: st.follows + 1 })); this.addEvent(fmt(t.ev_follow, { b: bz[0] }) + ' · Facebook'); },
+      restart: () => this.setState({ ph: 0, stars: 0, text: '', ig: false, fb: false }),
+      revList: s.reviews.map((r) => ({ name: r.name, stars: '★'.repeat(r.stars), empty: '★'.repeat(5 - r.stars), langName: (LB[r.lang] || {}).native || r.lang, biz: B[r.biz][0], text: r.text, dir: (LB[r.lang] || {}).dir || 'ltr',
+        status: r.status === 'replied' ? t.r_replied : t.r_pending, statusColor: r.status === 'replied' ? '#0F6B66' : '#B4441D',
+        border: r.id === s.sel ? '#0F6B66' : '#D5E1D8', shadow: r.id === s.sel ? '0 10px 26px rgba(14,59,58,0.15)' : 'none',
+        pick: () => { clearInterval(this.timer); this.setState({ sel: r.id, draft: '', typing: false, typedLen: 0 }); } })),
+      noSel: !selR, hasSel: !!selR,
+      sel: selR ? { name: selR.name, stars: '★'.repeat(selR.stars), empty: '★'.repeat(5 - selR.stars), text: selR.text, dir: (LB[selR.lang] || {}).dir || 'ltr' } : {},
+      revoMsg,
+      toneBtns: t.tones.map((label, i) => ({ label, pick: () => this.setState({ tone: i }), bg: i === s.tone ? '#0F6B66' : '#FFFFFF', fg: i === s.tone ? '#FFFFFF' : '#18211F', border: i === s.tone ? '#0F6B66' : '#D5E1D8' })),
+      replyLangName: selR ? (LB[replyLang] || {}).native : '', replyDir: (LB[replyLang] || {}).dir || 'ltr',
+      fallback: !!selR && !R[selR.lang], fallbackNote: selR ? t.r_fallback.replace(/\{lang\}/g, (LB[selR.lang] || {}).en || selR.lang) : '',
+      typing: s.typing, typed: typedFull.slice(0, s.typedLen), editable: !s.typing && !!s.draft, emptyDraft: !s.typing && !s.draft,
+      draft: s.draft, draftBorder: s.typing ? '#F0A13A' : '#D5E1D8',
+      onDraft: (e) => this.setState({ draft: e.target.value }),
+      draftLabel: s.draft ? t.r_redraft : t.r_draft,
+      draftIt: () => {
+        if (!selR) return;
+        const full = makeReply(selR, s.tone);
+        clearInterval(this.timer);
+        this.setState({ draft: full, typing: true, typedLen: 0 });
+        this.timer = setInterval(() => {
+          const n = this.state.typedLen + 3;
+          if (n >= full.length) { clearInterval(this.timer); this.setState({ typedLen: full.length, typing: false }); } else this.setState({ typedLen: n });
+        }, 30);
+      },
+      canPublish: !!selR && !s.typing && !!s.draft && selR.status !== 'replied',
+      isPublished: !!selR && selR.status === 'replied',
+      publish: () => {
+        if (!selR) return;
+        this.setState((st) => ({ replies: st.replies + 1, reviews: st.reviews.map((r) => (r.id === selR.id ? Object.assign({}, r, { status: 'replied' }) : r)) }));
+        this.addEvent(fmt(t.ev_reply, { b: B[selR.biz][0], l: (LB[replyLang] || {}).en }));
+      },
+      kpis, byLang
+    };
+  }
+}
+</script>
+</body>
+</html>

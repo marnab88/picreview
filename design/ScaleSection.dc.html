@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Picreview — from one shop to every branch</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Noto+Sans+Oriya:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes scIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes scGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes scRise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes scBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes scTimer{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.sc-in{animation:scIn .6s ease both}.sc-in2{animation:scIn .6s .15s ease both}.sc-in3{animation:scIn .6s .3s ease both}
+.sc-grow{transform-origin:left;animation:scGrow .9s .35s cubic-bezier(.2,.8,.2,1) both}
+.sc-rise{transform-origin:bottom;animation:scRise .8s cubic-bezier(.2,.8,.2,1) both}
+.sc-bob{animation:scBob 4s ease-in-out infinite}.sc-timer{transform-origin:left;animation:scTimer 6s linear both}
+.sc-row{display:flex;flex-direction:row;gap:1rem;height:36rem}
+.sc-v{writing-mode:vertical-rl;transform:rotate(180deg)}
+@media (max-width: 860px){.sc-row{flex-direction:column;height:auto}.sc-v{writing-mode:horizontal-tb;transform:none}}
+@media (prefers-reduced-motion: reduce){.sc-in,.sc-in2,.sc-in3,.sc-grow,.sc-rise,.sc-bob,.sc-timer{animation:none}}
+</style>
+</helmet>
+<section id="scale" aria-labelledby="sc-h" lang="{{code}}" style="font-family: Inter, 'Noto Sans Devanagari', 'Noto Sans Oriya', sans-serif; color: #18211F; font-size: clamp(15px, 0.3vw + 12px, 20px); line-height: 1.55; background: #F8FAF6; padding: clamp(3.5rem, 7vw, 6rem) clamp(1rem, 3vw, 2.5rem)">
+<div style="max-width: 82rem; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2.5rem; margin-bottom: 2.5rem">
+<div style="flex: 1 1 28rem; min-width: 0">
+<p style="margin: 0 0 0.5rem; font-family: 'JetBrains Mono', 'Noto Sans Devanagari', 'Noto Sans Oriya', monospace; font-size: 0.78em; letter-spacing: 0.14em; color: #B4441D; font-weight: 600">{{t.kicker}}</p>
+<h2 id="sc-h" style="font-family: Fraunces, 'Noto Sans Devanagari', 'Noto Sans Oriya', serif; font-weight: 600; font-size: clamp(2.3rem, 4.6vw, 4.2rem); line-height: 1.03; letter-spacing: -0.03em; margin: 0">{{t.h2a}}<br><em style="color: #0F6B66">{{t.h2b}}</em></h2>
+</div>
+<div style="flex: 0 1 26rem; display: flex; align-items: flex-end; gap: 0.75rem">
+<p style="margin: 0 0 0.6rem; color: #4E5B57">{{t.sub}}</p>
+<div style="flex: none; position: relative; width: 5.5rem">
+<span style="position: absolute; bottom: 92%; right: 30%; background: #18211F; color: #FFFFFF; border-radius: 0.8rem 0.8rem 0.2rem 0.8rem; padding: 0.25rem 0.6rem; font-size: 0.72em; font-weight: 600; white-space: nowrap">{{t.bubble}}</span>
+<img class="sc-bob" src="/_blob/78d3e8ec2d50cdbfcf294174fe2885a9" alt="Revo waving" style="width: 100%; display: block">
+</div>
+</div>
+</div>
+
+<div class="sc-row">
+<sc-for list="{{panels}}" as="p" hint-placeholder-count="3">
+<div role="group" aria-label="{{p.title}}" style="flex: {{p.flex}}; min-width: 0; min-height: 5.5rem; border-radius: 1.75rem; position: relative; overflow: hidden; background: {{p.bg}}; color: {{p.fg}}; border: 1px solid {{p.border}}; box-shadow: {{p.shadow}}; transition: flex 0.7s cubic-bezier(.2,.8,.2,1), box-shadow 0.4s ease">
+
+<sc-if value="{{p.closed}}" hint-placeholder-val="{{true}}">
+<button type="button" onClick="{{p.pick}}" aria-expanded="false" style="position: absolute; inset: 0; width: 100%; border: 0; background: none; cursor: pointer; font: inherit; color: inherit; padding: 1.4rem; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; text-align: left">
+<span style="width: 3rem; height: 3rem; border-radius: 0.9rem; background: {{p.iconBg}}; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{p.iconFg}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{p.icon}}"></path></svg></span>
+<span class="sc-v" style="font-family: Fraunces, 'Noto Sans Devanagari', 'Noto Sans Oriya', serif; font-weight: 600; font-size: clamp(1.6rem, 2.6vw, 2.5rem); letter-spacing: -0.02em; line-height: 1">{{p.label}}</span>
+</button>
+</sc-if>
+
+<sc-if value="{{p.open}}" hint-placeholder-val="{{false}}">
+<div style="height: 100%; box-sizing: border-box; padding: clamp(1.4rem, 3vw, 2.25rem); display: flex; flex-wrap: wrap; gap: 1.5rem 2rem; align-content: flex-start; overflow: auto">
+<div style="flex: 1 1 17rem; min-width: 0; display: flex; flex-direction: column">
+<div class="sc-in" style="display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.4rem"><span style="width: 3rem; height: 3rem; border-radius: 0.9rem; background: {{p.iconBg}}; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{p.iconFg}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{p.icon}}"></path></svg></span><span style="font-weight: 700; font-size: 1.2em">{{p.title}}</span></div>
+<h3 class="sc-in2" style="font-family: Fraunces, 'Noto Sans Devanagari', 'Noto Sans Oriya', serif; font-weight: 600; font-size: clamp(1.6rem, 2.4vw, 2.2rem); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 0.8rem">{{p.head}}</h3>
+<p class="sc-in2" style="margin: 0 0 1.1rem; color: {{p.muted}}; font-size: 0.95em">{{p.desc}}</p>
+<ul class="sc-in3" style="list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; gap: 0.5rem; font-size: 0.93em">
+<sc-for list="{{p.points}}" as="pt" hint-placeholder-count="3"><li style="display: flex; gap: 0.55rem"><span aria-hidden="true" style="color: {{p.check}}; font-weight: 700">✓</span>{{pt}}</li></sc-for>
+</ul>
+<a href="{{p.href}}" class="sc-in3" style="margin-top: auto; align-self: flex-start; background: {{p.ctaBg}}; color: {{p.ctaFg}}; text-decoration: none; font-weight: 600; padding: 0.75rem 1.3rem; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 0.4rem">{{p.cta}} →</a>
+</div>
+
+<div class="sc-in2" style="flex: 1.2 1 19rem; min-width: 0; align-self: center">
+<sc-if value="{{p.is1}}" hint-placeholder-val="{{true}}">
+<div style="background: #FFFFFF; border-radius: 1.4rem; padding: 1.2rem; box-shadow: 0 20px 44px rgba(14,59,58,0.14); color: #18211F">
+<div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem"><span style="width: 2.4rem; height: 2.4rem; border-radius: 0.7rem; background: #0F6B66; color: #FFFFFF; font-weight: 800; display: flex; align-items: center; justify-content: center">G</span><div style="line-height: 1.25"><div style="font-weight: 700">{{t.m1Title}}</div><div style="font-size: 0.78em; color: #5F6B67">{{t.m1Sub}}</div></div></div>
+<div style="display: flex; align-items: center; gap: 1.1rem; margin-bottom: 1rem">
+<div style="flex: none; width: 6.5rem; height: 6.5rem; border-radius: 50%; background: conic-gradient(#F0A13A 0 96%, #EEF4EF 96% 100%); display: flex; align-items: center; justify-content: center"><div style="width: 5.1rem; height: 5.1rem; border-radius: 50%; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1"><span style="font-family: Fraunces, serif; font-weight: 700; font-size: 1.7em">4.8</span><span style="color: #E9A320; font-size: 0.72em">★★★★★</span></div></div>
+<div style="display: grid; gap: 0.5rem; font-size: 0.85em; flex: 1">
+<div style="background: #EEF6F2; border-radius: 0.7rem; padding: 0.45rem 0.7rem"><strong style="color: #0F6B66">{{t.m1Reviews}}</strong></div>
+<div style="background: #FDF0DC; border-radius: 0.7rem; padding: 0.45rem 0.7rem"><strong style="color: #8A5A0A">{{t.m1Follows}}</strong></div>
+</div>
+</div>
+<div style="display: flex; align-items: flex-end; gap: 0.35rem; height: 4.5rem; padding: 0 0.2rem; border-bottom: 1px solid #E3EBE5">
+<sc-for list="{{spark}}" as="h" hint-placeholder-count="10"><span class="sc-rise" style="flex: 1; height: {{h.h}}; animation-delay: {{h.d}}; background: {{h.c}}; border-radius: 4px 4px 0 0"></span></sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 0.72em; color: #8FA9A2; margin-top: 0.3rem"><span>{{t.wk1}}</span><span>{{t.wk4}}</span></div>
+</div>
+</sc-if>
+
+<sc-if value="{{p.is2}}" hint-placeholder-val="{{false}}">
+<div style="background: #FFFFFF; border-radius: 1.4rem; padding: 1.2rem; box-shadow: 0 20px 44px rgba(138,90,10,0.16); color: #18211F">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin-bottom: 1rem"><div style="line-height: 1.25"><div style="font-weight: 700">{{t.m2Title}}</div><div style="font-size: 0.78em; color: #5F6B67">{{t.m2Sub}}</div></div><span style="background: #FDF0DC; color: #8A5A0A; border-radius: 999px; padding: 0.2rem 0.65rem; font-size: 0.75em; font-weight: 700">{{t.m2Avg}} 4.5★</span></div>
+<div style="display: grid; gap: 0.8rem">
+<sc-for list="{{branches}}" as="b" hint-placeholder-count="4">
+<div style="font-size: 0.88em">
+<div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5F6B67" stroke-width="2" aria-hidden="true"><path d="M3 10 5 4h14l2 6M4 10v10h16V10M3 10h18"></path></svg><span style="font-weight: 600">{{b.name}}</span><sc-if value="{{b.low}}" hint-placeholder-val="{{false}}"><span style="background: #FDE7DC; color: #9A3412; border-radius: 999px; padding: 0.05rem 0.5rem; font-size: 0.78em; font-weight: 700">{{t.attention}}</span></sc-if><span style="margin-left: auto; font-weight: 700; color: {{b.color}}">{{b.r}}★</span></div>
+<div style="height: 0.45rem; border-radius: 999px; background: #F1EEE6; overflow: hidden"><div class="sc-grow" style="height: 100%; width: {{b.w}}; background: {{b.color}}; border-radius: 999px; animation-delay: {{b.d}}"></div></div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{p.is3}}" hint-placeholder-val="{{false}}">
+<div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 1.4rem; padding: 1rem">
+<div style="display: flex; align-items: center; gap: 0.7rem; background: rgba(255,255,255,0.07); border-radius: 1rem; padding: 0.7rem 0.8rem; margin-bottom: 0.8rem"><span style="width: 2.3rem; height: 2.3rem; border-radius: 50%; border: 1.5px dashed rgba(255,255,255,0.5); display: flex; align-items: center; justify-content: center; font-size: 0.6em; font-weight: 700; color: #CFE0D9">LOGO</span><div style="line-height: 1.25"><div style="font-weight: 700">{{t.m3Title}}</div><div style="font-size: 0.75em; color: #A9C4BC">{{t.m3Sub}}</div></div><span style="margin-left: auto; background: #F0A13A; color: #18211F; border-radius: 999px; padding: 0.2rem 0.6rem; font-size: 0.72em; font-weight: 700">{{t.m3Chip}}</span></div>
+<div style="display: grid; gap: 0.55rem">
+<sc-for list="{{clients}}" as="c" hint-placeholder-count="3">
+<div class="sc-in" style="animation-delay: {{c.d}}; background: #FFFFFF; color: #18211F; border-radius: 1rem; padding: 0.75rem 0.85rem; display: flex; align-items: center; gap: 0.7rem">
+<span style="flex: none; width: 2.3rem; height: 2.3rem; border-radius: 0.7rem; background: {{c.bg}}; color: #FFFFFF; font-weight: 800; display: flex; align-items: center; justify-content: center">{{c.i}}</span>
+<div style="flex: 1; min-width: 0">
+<div style="font-weight: 700; font-size: 0.9em">{{c.name}}</div>
+<div style="height: 0.35rem; border-radius: 999px; background: #EEF4EF; overflow: hidden; margin-top: 0.3rem"><div class="sc-grow" style="height: 100%; width: {{c.w}}; background: {{c.bg}}; animation-delay: {{c.d}}"></div></div>
+</div>
+<div style="text-align: right; line-height: 1.2"><div style="font-family: Fraunces, serif; font-weight: 700; font-size: 1.2em">{{c.r}}<span style="color: #E9A320; font-size: 0.7em">★</span></div><div style="font-size: 0.68em; color: #0F6B66; font-weight: 700">✓ {{t.sent}}</div></div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+<div class="sc-timer" style="position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: {{p.check}}; opacity: 0.7"></div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; margin-top: 1.75rem">
+<span style="color: #5F6B67; font-size: 0.92em; margin-right: 0.4rem">{{t.madeFor}}</span>
+<sc-for list="{{chips}}" as="ch" hint-placeholder-count="7"><a href="{{ch.href}}" style="display: inline-flex; align-items: center; gap: 0.45rem; background: #FFFFFF; border: 1px solid #D5E1D8; border-radius: 999px; padding: 0.4rem 0.95rem 0.4rem 0.45rem; color: #18211F; text-decoration: none; font-weight: 600; font-size: 0.9em"><span style="width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #E4EDE7; display: flex; align-items: center; justify-content: center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0F6B66" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ch.icon}}"></path></svg></span>{{ch.name}}</a></sc-for>
+</div>
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"uiLang":{"editor":"enum","options":["en","hi","or"],"default":"en"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { active: 0, paused: 0 };
+  }
+  componentDidMount() {
+    this.timer = setInterval(() => {
+      if (Date.now() < this.state.paused) return;
+      this.setState((s) => ({ active: (s.active + 1) % 3 }));
+    }, 6000);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  dict() {
+    return {
+      en: { kicker: 'GROWS WITH YOU', h2a: 'From one shop', h2b: 'to every branch.', sub: 'Picreview fits a single sweet shop, a chain of fifty outlets, or an agency running reviews for many clients.', bubble: 'Pick your size!', madeFor: 'Made for',
+        p: [
+          ['One location', 'Single outlet', 'Everything one shop needs, set up in minutes.', 'One review link, a QR stand at the counter and follow prompts for Instagram and Facebook. Revo handles the rest.', ['QR stand and NFC card at the counter', 'WhatsApp alert for every new review', 'Monthly report in your language'], 'Start free'],
+          ['Many locations', 'Chains & franchises', 'Every branch, one dashboard.', 'A separate review link and stand for each branch, with ratings side by side so you spot problems early.', ['Branch-wise ratings and leaderboards', 'Alerts when a branch drops below 4★', 'Logins for each branch manager'], 'Book a demo'],
+          ['Agencies', 'Agencies', 'All your clients, under your own brand.', 'Run review collection for every client from one workspace. Built for marketing and SEO agencies.', ['One workspace for every client', 'White-label stands and reports', 'Client reports sent automatically'], 'Talk to sales']
+        ],
+        m1Title: 'Ganesh Sweets', m1Sub: 'This month · sample', m1Reviews: '+38 new reviews', m1Follows: '+52 new followers', wk1: 'Week 1', wk4: 'Week 4',
+        m2Title: 'Heaven Inn Restaurants', m2Sub: '4 branches · sample', m2Avg: 'Avg', attention: 'Needs attention',
+        m3Title: 'Your Agency', m3Sub: 'White-label workspace', m3Chip: '3 clients', clients: ['Sweet shop chain', 'Hotel group', 'Clinic network'], sent: 'Report sent',
+        chips: ['Restaurants', 'Hotels', 'Retail', 'Clinics', 'Salons & spas', 'Gyms', 'Others'] },
+      hi: { kicker: 'आपके साथ बढ़ता है', h2a: 'एक दुकान से', h2b: 'हर ब्रांच तक।', sub: 'Picreview एक मिठाई की दुकान, पचास आउटलेट की चेन, या कई क्लाइंट्स के लिए काम करने वाली एजेंसी — सबके लिए सही है।', bubble: 'अपना साइज़ चुनें!', madeFor: 'इनके लिए बना',
+        p: [
+          ['एक लोकेशन', 'सिंगल आउटलेट', 'एक दुकान की हर ज़रूरत, मिनटों में तैयार।', 'एक रिव्यू लिंक, काउंटर पर QR स्टैंड और Instagram व Facebook के फ़ॉलो प्रॉम्प्ट। बाकी Revo संभालता है।', ['काउंटर पर QR स्टैंड और NFC कार्ड', 'हर नए रिव्यू पर WhatsApp अलर्ट', 'आपकी भाषा में मासिक रिपोर्ट'], 'मुफ़्त शुरू करें'],
+          ['कई लोकेशन', 'चेन और फ़्रैंचाइज़ी', 'हर ब्रांच, एक डैशबोर्ड।', 'हर ब्रांच के लिए अलग रिव्यू लिंक और स्टैंड, रेटिंग साथ-साथ ताकि समस्या जल्दी दिखे।', ['ब्रांच-वार रेटिंग और लीडरबोर्ड', 'ब्रांच 4★ से नीचे जाए तो अलर्ट', 'हर ब्रांच मैनेजर के लिए लॉगिन'], 'डेमो बुक करें'],
+          ['एजेंसी', 'एजेंसी', 'आपके सभी क्लाइंट, आपके अपने ब्रांड में।', 'हर क्लाइंट के रिव्यू एक ही वर्कस्पेस से संभालें। मार्केटिंग और SEO एजेंसियों के लिए बना।', ['हर क्लाइंट के लिए एक वर्कस्पेस', 'व्हाइट-लेबल स्टैंड और रिपोर्ट', 'क्लाइंट रिपोर्ट अपने-आप भेजी जाती हैं'], 'सेल्स से बात करें']
+        ],
+        m1Title: 'Ganesh Sweets', m1Sub: 'इस महीने · सैंपल', m1Reviews: '+38 नए रिव्यू', m1Follows: '+52 नए फ़ॉलोअर्स', wk1: 'हफ़्ता 1', wk4: 'हफ़्ता 4',
+        m2Title: 'Heaven Inn Restaurants', m2Sub: '4 ब्रांच · सैंपल', m2Avg: 'औसत', attention: 'ध्यान दें',
+        m3Title: 'आपकी एजेंसी', m3Sub: 'व्हाइट-लेबल वर्कस्पेस', m3Chip: '3 क्लाइंट', clients: ['मिठाई दुकान चेन', 'होटल ग्रुप', 'क्लिनिक नेटवर्क'], sent: 'रिपोर्ट भेजी',
+        chips: ['रेस्टोरेंट', 'होटल', 'रिटेल', 'क्लिनिक', 'सैलून और स्पा', 'जिम', 'अन्य'] },
+      or: { kicker: 'ଆପଣଙ୍କ ସହ ବଢ଼େ', h2a: 'ଗୋଟିଏ ଦୋକାନରୁ', h2b: 'ପ୍ରତ୍ୟେକ ଶାଖା ପର୍ଯ୍ୟନ୍ତ।', sub: 'Picreview ଗୋଟିଏ ମିଠା ଦୋକାନ, ପଚାଶ ଆଉଟଲେଟର ଚେନ୍, କିମ୍ବା ଅନେକ କ୍ଲାଏଣ୍ଟଙ୍କ ପାଇଁ କାମ କରୁଥିବା ଏଜେନ୍ସି — ସମସ୍ତଙ୍କ ପାଇଁ ଉପଯୁକ୍ତ।', bubble: 'ଆପଣଙ୍କ ଆକାର ବାଛନ୍ତୁ!', madeFor: 'ଏମାନଙ୍କ ପାଇଁ ତିଆରି',
+        p: [
+          ['ଗୋଟିଏ ଲୋକେସନ୍', 'ସିଙ୍ଗଲ୍ ଆଉଟଲେଟ୍', 'ଗୋଟିଏ ଦୋକାନର ସବୁ ଆବଶ୍ୟକତା, କିଛି ମିନିଟରେ ପ୍ରସ୍ତୁତ।', 'ଗୋଟିଏ ରିଭ୍ୟୁ ଲିଙ୍କ, କାଉଣ୍ଟରରେ QR ଷ୍ଟାଣ୍ଡ ଓ Instagram ଓ Facebook ଫଲୋ ପ୍ରମ୍ପ୍ଟ। ବାକି Revo ସମ୍ଭାଳେ।', ['କାଉଣ୍ଟରରେ QR ଷ୍ଟାଣ୍ଡ ଓ NFC କାର୍ଡ', 'ପ୍ରତ୍ୟେକ ନୂଆ ରିଭ୍ୟୁରେ WhatsApp ଆଲର୍ଟ', 'ଆପଣଙ୍କ ଭାଷାରେ ମାସିକ ରିପୋର୍ଟ'], 'ମାଗଣାରେ ଆରମ୍ଭ କରନ୍ତୁ'],
+          ['ଅନେକ ଲୋକେସନ୍', 'ଚେନ୍ ଓ ଫ୍ରାଞ୍ଚାଇଜ୍', 'ପ୍ରତ୍ୟେକ ଶାଖା, ଗୋଟିଏ ଡ୍ୟାସବୋର୍ଡ।', 'ପ୍ରତ୍ୟେକ ଶାଖା ପାଇଁ ଅଲଗା ରିଭ୍ୟୁ ଲିଙ୍କ ଓ ଷ୍ଟାଣ୍ଡ, ରେଟିଂ ପାଖାପାଖି ଯାହାଦ୍ୱାରା ସମସ୍ୟା ଶୀଘ୍ର ଦେଖାଯାଏ।', ['ଶାଖା ଅନୁଯାୟୀ ରେଟିଂ ଓ ଲିଡରବୋର୍ଡ', 'ଶାଖା 4★ ତଳକୁ ଗଲେ ଆଲର୍ଟ', 'ପ୍ରତ୍ୟେକ ଶାଖା ମ୍ୟାନେଜରଙ୍କ ପାଇଁ ଲଗଇନ୍'], 'ଡେମୋ ବୁକ୍ କରନ୍ତୁ'],
+          ['ଏଜେନ୍ସି', 'ଏଜେନ୍ସି', 'ଆପଣଙ୍କ ସମସ୍ତ କ୍ଲାଏଣ୍ଟ, ଆପଣଙ୍କ ନିଜ ବ୍ରାଣ୍ଡରେ।', 'ପ୍ରତ୍ୟେକ କ୍ଲାଏଣ୍ଟଙ୍କ ରିଭ୍ୟୁ ଗୋଟିଏ ୱର୍କସ୍ପେସ୍‌ରୁ ସମ୍ଭାଳନ୍ତୁ। ମାର୍କେଟିଂ ଓ SEO ଏଜେନ୍ସି ପାଇଁ ତିଆରି।', ['ପ୍ରତ୍ୟେକ କ୍ଲାଏଣ୍ଟ ପାଇଁ ଗୋଟିଏ ୱର୍କସ୍ପେସ୍', 'ହ୍ୱାଇଟ୍-ଲେବଲ୍ ଷ୍ଟାଣ୍ଡ ଓ ରିପୋର୍ଟ', 'କ୍ଲାଏଣ୍ଟ ରିପୋର୍ଟ ଆପେ ପଠାଯାଏ'], 'ସେଲ୍ସ ସହ କଥା ହୁଅନ୍ତୁ']
+        ],
+        m1Title: 'Ganesh Sweets', m1Sub: 'ଏହି ମାସ · ନମୁନା', m1Reviews: '+38 ନୂଆ ରିଭ୍ୟୁ', m1Follows: '+52 ନୂଆ ଫଲୋଅର୍ସ', wk1: 'ସପ୍ତାହ 1', wk4: 'ସପ୍ତାହ 4',
+        m2Title: 'Heaven Inn Restaurants', m2Sub: '4ଟି ଶାଖା · ନମୁନା', m2Avg: 'ହାରାହାରି', attention: 'ଧ୍ୟାନ ଦିଅନ୍ତୁ',
+        m3Title: 'ଆପଣଙ୍କ ଏଜେନ୍ସି', m3Sub: 'ହ୍ୱାଇଟ୍-ଲେବଲ୍ ୱର୍କସ୍ପେସ୍', m3Chip: '3 କ୍ଲାଏଣ୍ଟ', clients: ['ମିଠା ଦୋକାନ ଚେନ୍', 'ହୋଟେଲ୍ ଗ୍ରୁପ୍', 'କ୍ଲିନିକ୍ ନେଟୱର୍କ'], sent: 'ରିପୋର୍ଟ ପଠାଗଲା',
+        chips: ['ରେଷ୍ଟୁରାଣ୍ଟ', 'ହୋଟେଲ୍', 'ରିଟେଲ୍', 'କ୍ଲିନିକ୍', 'ସେଲୁନ୍ ଓ ସ୍ପା', 'ଜିମ୍', 'ଅନ୍ୟାନ୍ୟ'] }
+    };
+  }
+  renderVals() {
+    const D = this.dict();
+    const lang = D[this.props.uiLang] ? this.props.uiLang : 'en';
+    const t = D[lang];
+    const a = this.state.active;
+    const STY = [
+      { bg: 'linear-gradient(170deg, #D2EFE6 0%, #F1FAF6 100%)', fg: '#18211F', border: '#BFE3D6', iconBg: '#0F6B66', iconFg: '#FFFFFF', muted: '#4E5B57', check: '#0F6B66', ctaBg: '#0F6B66', ctaFg: '#FFFFFF', icon: 'M3 10 5 4h14l2 6M4 10v10h16V10M3 10h18M10 20v-5h4v5', href: '#start' },
+      { bg: 'linear-gradient(170deg, #FCE6BF 0%, #FFF7E8 100%)', fg: '#18211F', border: '#F3D69E', iconBg: '#F0A13A', iconFg: '#18211F', muted: '#5B4A2E', check: '#B4441D', ctaBg: '#18211F', ctaFg: '#FFFFFF', icon: 'M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6M9 11h.01M15 11h.01', href: 'Contact.dc.html' },
+      { bg: 'linear-gradient(160deg, #0E3B3A 0%, #0A1F1E 100%)', fg: '#FFFFFF', border: '#0E3B3A', iconBg: '#B4441D', iconFg: '#FFFFFF', muted: '#CFE0D9', check: '#5EEAD4', ctaBg: '#FFFFFF', ctaFg: '#18211F', icon: 'M4 7h16v13H4zM9 7V4h6v3M4 12h16', href: 'Contact.dc.html' }
+    ];
+    const panels = t.p.map((x, i) => Object.assign({}, STY[i], {
+      label: x[0], title: x[1], head: x[2], desc: x[3], points: x[4], cta: x[5],
+      open: i === a, closed: i !== a, is1: i === 0, is2: i === 1, is3: i === 2,
+      flex: i === a ? '5 1 0%' : '1 1 0%',
+      shadow: i === a ? '0 26px 60px rgba(14,59,58,0.18)' : 'none',
+      pick: () => this.setState({ active: i, paused: Date.now() + 15000 })
+    }));
+    const H = [30, 38, 34, 46, 52, 48, 60, 66, 78, 92];
+    const spark = H.map((h, i) => ({ h: h + '%', d: (0.3 + i * 0.06).toFixed(2) + 's', c: i >= 7 ? '#F0A13A' : '#0F6B66' }));
+    const BR = [['Hazratganj', 4.8], ['Gomti Nagar', 4.6], ['Aliganj', 3.9], ['Indira Nagar', 4.7]];
+    const branches = BR.map((b, i) => ({ name: b[0], r: b[1].toFixed(1), w: (b[1] / 5 * 100).toFixed(0) + '%', low: b[1] < 4, color: b[1] < 4 ? '#B4441D' : '#F0A13A', d: (0.3 + i * 0.12).toFixed(2) + 's' }));
+    const CR = [4.7, 4.5, 4.6], CB = ['#B4441D', '#0F6B66', '#E9A320'];
+    const clients = t.clients.map((n, i) => ({ name: n, i: n.charAt(0), r: CR[i].toFixed(1), w: (CR[i] / 5 * 100).toFixed(0) + '%', bg: CB[i], d: (0.2 + i * 0.15).toFixed(2) + 's' }));
+    const CH = ['Industry-Restaurants.dc.html', 'Industry-Hotels.dc.html', 'Industry-Retail.dc.html', 'Industry-Clinics.dc.html', 'Industry-Salons.dc.html', 'Industry-Gyms.dc.html', 'Industry-Others.dc.html'];
+    const CI = ['M7 2v8M5 2v4a2 2 0 0 0 4 0V2M7 10v12M17 2c-2 0-3 3-3 6s1 4 3 4v10', 'M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6', 'M6 7h12l-1 13H7zM9 7a3 3 0 0 1 6 0', 'M12 5v14M5 12h14', 'M6 6l12 12M6 18 18 6', 'M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12', 'M12 5v.01M12 12v.01M12 19v.01'];
+    const chips = t.chips.map((n, i) => ({ name: n, href: CH[i], icon: CI[i] }));
+    return { t, code: lang, panels, spark, branches, clients, chips };
+  }
+}
+</script>
+</body>
+</html>

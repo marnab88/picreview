@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Revo, the picreview.io robot mascot</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; height: 100%; min-width: 120px; min-height: 140px">
+<svg viewBox="-10 0 260 300" width="100%" height="100%" role="img" aria-label="{{label}}">
+<defs>
+<radialGradient id="rvM" cx="34%" cy="28%" r="80%"><stop offset="0" stop-color="#FBFCFD"></stop><stop offset="0.5" stop-color="#C5CAD2"></stop><stop offset="1" stop-color="#767D89"></stop></radialGradient>
+<linearGradient id="rvV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F2838"></stop><stop offset="1" stop-color="#05070C"></stop></linearGradient>
+<linearGradient id="rvShade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"></stop><stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0"></stop><stop offset="1" stop-color="#000000" stop-opacity="0.2"></stop></linearGradient>
+<filter id="rvGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.6" result="b"></feGaussianBlur><feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter>
+</defs>
+<ellipse cx="120" cy="285" rx="58" ry="7" fill="rgba(0,0,0,0.18)"></ellipse>
+
+<!-- legs -->
+<rect x="100" y="236" width="16" height="32" rx="7" fill="{{legs}}"></rect>
+<rect x="124" y="236" width="16" height="32" rx="7" fill="{{legs}}"></rect>
+<path d="M88 276 q0 -14 14 -14 h8 q12 0 14 14 z" fill="#FFFFFF" stroke="#D9CFC2" stroke-width="1.5"></path>
+<path d="M120 276 q0 -14 14 -14 h8 q12 0 14 14 z" fill="#FFFFFF" stroke="#D9CFC2" stroke-width="1.5"></path>
+<rect x="86" y="274" width="40" height="6" rx="3" fill="{{accent}}"></rect><rect x="118" y="274" width="40" height="6" rx="3" fill="{{accent}}"></rect>
+<path d="M96 268 h10 M128 268 h10" stroke="{{accent}}" stroke-width="3" stroke-linecap="round"></path>
+
+<!-- SUIT -->
+<sc-if value="{{suit}}" hint-placeholder-val="{{true}}">
+<path d="M84 178 Q120 164 156 178 L162 240 Q120 250 78 240 Z" fill="#34373D"></path>
+<path d="M104 172 L120 206 L136 172 Z" fill="#F3F4F6"></path>
+<path d="M117 178 L123 178 L126 206 L120 214 L114 206 Z" fill="#2B3A8C"></path>
+<path d="M104 172 L116 222 M136 172 L124 222" stroke="#25272C" stroke-width="2"></path>
+<rect x="140" y="198" width="12" height="3" rx="1" fill="#F3F4F6"></rect>
+<path d="M84 178 Q120 164 156 178 L162 240 Q120 250 78 240 Z" fill="url(#rvShade)"></path>
+<path d="M88 188 Q72 206 72 230" stroke="#34373D" stroke-width="17" stroke-linecap="round" fill="none"></path>
+<path d="M152 188 Q174 180 182 154" stroke="#34373D" stroke-width="17" stroke-linecap="round" fill="none"></path>
+<circle cx="72" cy="234" r="9.5" fill="url(#rvM)"></circle><circle cx="184" cy="148" r="10" fill="url(#rvM)"></circle>
+</sc-if>
+
+<!-- CHEF -->
+<sc-if value="{{chef}}" hint-placeholder-val="{{false}}">
+<path d="M84 178 Q120 164 156 178 L162 240 Q120 250 78 240 Z" fill="#FFFFFF" stroke="#E2DACD" stroke-width="2"></path>
+<path d="M84 178 Q120 164 156 178 L162 240 Q120 250 78 240 Z" fill="url(#rvShade)"></path>
+<path d="M120 172 V242" stroke="#ECE6DC" stroke-width="2"></path>
+<g fill="#3B2F2F"><circle cx="110" cy="198" r="3.2"></circle><circle cx="130" cy="198" r="3.2"></circle><circle cx="110" cy="216" r="3.2"></circle><circle cx="130" cy="216" r="3.2"></circle><circle cx="110" cy="233" r="3.2"></circle><circle cx="130" cy="233" r="3.2"></circle></g>
+<path d="M100 170 L140 170 L120 190 Z" fill="#E07A2E"></path>
+<path d="M124 184 L134 198 L126 197 Z" fill="#C2611D"></path>
+<path d="M88 190 Q68 186 64 166" stroke="#FFFFFF" stroke-width="17" stroke-linecap="round" fill="none"></path>
+<path d="M88 190 Q68 186 64 166" stroke="#E2DACD" stroke-width="1.5" fill="none" opacity="0.6"></path>
+<path d="M152 190 Q176 202 190 196" stroke="#FFFFFF" stroke-width="17" stroke-linecap="round" fill="none"></path>
+<circle cx="70" cy="172" r="9" fill="none" stroke="#E07A2E" stroke-width="3"></circle><circle cx="184" cy="198" r="9" fill="none" stroke="#E07A2E" stroke-width="3"></circle>
+<rect x="58" y="138" width="9" height="18" rx="4.5" fill="url(#rvM)"></rect>
+<circle cx="62" cy="160" r="10.5" fill="url(#rvM)"></circle>
+<ellipse cx="204" cy="188" rx="32" ry="7.5" fill="#FFFFFF" stroke="#D9CFC2" stroke-width="2"></ellipse>
+<path d="M182 186 Q204 164 226 186 Z" fill="#F0A13A"></path>
+<g fill="#3FA34D"><circle cx="196" cy="178" r="2.6"></circle><circle cx="212" cy="176" r="2.6"></circle></g><g fill="#D9472B"><circle cx="204" cy="174" r="2.4"></circle><circle cx="218" cy="182" r="2.2"></circle><circle cx="190" cy="183" r="2.2"></circle></g>
+<path d="M202 160 q-6 -8 0 -16 q6 -8 0 -16 M214 162 q-5 -7 0 -13" stroke="#E9E1D6" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.8"></path>
+<circle cx="194" cy="196" r="9.5" fill="url(#rvM)"></circle>
+</sc-if>
+
+<!-- SALON -->
+<sc-if value="{{salon}}" hint-placeholder-val="{{false}}">
+<path d="M84 178 Q120 164 156 178 L162 240 Q120 250 78 240 Z" fill="#2A2230"></path>
+<path d="M102 172 Q120 188 138 172" stroke="#F0A13A" stroke-width="4" fill="none"></path>
+<rect x="98" y="206" width="44" height="22" rx="5" fill="#3A3042" stroke="#F0A13A" stroke-width="1.5"></rect>
+<path d="M106 206 V196 M112 206 V194 M118 206 V196" stroke="#F5C27A" stroke-width="2.5" stroke-linecap="round"></path>
+<path d="M84 178 Q120 164 156 178 L162 240 Q120 250 78 240 Z" fill="url(#rvShade)"></path>
+<path d="M88 188 Q72 206 72 230" stroke="#2A2230" stroke-width="17" stroke-linecap="round" fill="none"></path>
+<path d="M152 188 Q174 180 182 154" stroke="#2A2230" stroke-width="17" stroke-linecap="round" fill="none"></path>
+<path d="M72 228 L56 202 M77 226 L69 200" stroke="#A7ADB6" stroke-width="4" stroke-linecap="round"></path>
+<circle cx="66" cy="246" r="6.5" fill="none" stroke="#F0A13A" stroke-width="3.2"></circle><circle cx="81" cy="247" r="6.5" fill="none" stroke="#F0A13A" stroke-width="3.2"></circle>
+<circle cx="72" cy="234" r="9.5" fill="url(#rvM)"></circle>
+<rect x="179" y="144" width="12" height="28" rx="5" fill="#0F6B66"></rect>
+<circle cx="192" cy="130" r="17" fill="#0F6B66"></circle><circle cx="192" cy="130" r="7" fill="#0A4E4A"></circle>
+<rect x="204" y="121" width="26" height="17" rx="5" fill="#0A4E4A"></rect>
+<path d="M234 122 h8 M234 129 h12 M234 136 h8" stroke="#F0A13A" stroke-width="2.5" stroke-linecap="round"></path>
+<circle cx="184" cy="150" r="10" fill="url(#rvM)"></circle>
+</sc-if>
+
+<!-- DOCTOR -->
+<sc-if value="{{doctor}}" hint-placeholder-val="{{false}}">
+<path d="M84 178 Q120 164 156 178 L162 240 Q120 250 78 240 Z" fill="#FFFFFF" stroke="#E2DACD" stroke-width="2"></path>
+<path d="M106 172 L120 202 L134 172 Z" fill="#CFE3F5"></path>
+<path d="M118 178 L122 178 L124 200 L120 206 L116 200 Z" fill="#0F6B66"></path>
+<path d="M106 172 L114 236 M134 172 L126 236" stroke="#E2DACD" stroke-width="2"></path>
+<path d="M102 174 Q94 212 112 222 Q128 228 132 210" stroke="#3B3340" stroke-width="3" fill="none"></path>
+<circle cx="132" cy="208" r="6" fill="#B9BFC8" stroke="#3B3340" stroke-width="2"></circle>
+<rect x="140" y="194" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#D9472B" stroke-width="1.5"></rect>
+<path d="M147 197 V205 M143 201 H151" stroke="#D9472B" stroke-width="2.4"></path>
+<path d="M84 178 Q120 164 156 178 L162 240 Q120 250 78 240 Z" fill="url(#rvShade)"></path>
+<path d="M88 190 Q76 212 96 220" stroke="#FFFFFF" stroke-width="17" stroke-linecap="round" fill="none"></path>
+<path d="M152 188 Q168 206 168 230" stroke="#FFFFFF" stroke-width="17" stroke-linecap="round" fill="none"></path>
+<rect x="86" y="196" width="30" height="40" rx="3" fill="#8B5A2B"></rect><rect x="90" y="202" width="22" height="30" fill="#FFFFFF"></rect>
+<path d="M94 210 H108 M94 216 H108 M94 222 H102" stroke="#B3A79C" stroke-width="1.6"></path>
+<circle cx="100" cy="221" r="9.5" fill="url(#rvM)"></circle><circle cx="168" cy="234" r="9.5" fill="url(#rvM)"></circle>
+</sc-if>
+
+<!-- GYM -->
+<sc-if value="{{gym}}" hint-placeholder-val="{{false}}">
+<path d="M76 180 Q120 160 164 180 L156 240 Q120 250 84 240 Z" fill="url(#rvM)"></path>
+<path d="M96 176 Q120 192 144 176 L150 240 Q120 248 90 240 Z" fill="#0F6B66"></path>
+<path d="M94 208 H146" stroke="#F0A13A" stroke-width="4"></path>
+<path d="M102 196 Q111 202 120 196 Q129 202 138 196" stroke="#0A4E4A" stroke-width="2.4" fill="none"></path>
+<rect x="94" y="232" width="52" height="16" rx="5" fill="#1B1420"></rect>
+<path d="M88 188 L60 186 L58 156" stroke="url(#rvM)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+<path d="M152 188 L180 186 L182 156" stroke="url(#rvM)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+<circle cx="70" cy="178" r="13" fill="url(#rvM)"></circle><circle cx="170" cy="178" r="13" fill="url(#rvM)"></circle>
+<circle cx="58" cy="150" r="11" fill="url(#rvM)"></circle><circle cx="182" cy="150" r="11" fill="url(#rvM)"></circle>
+<rect x="34" y="270" width="40" height="5" rx="2.5" fill="#3B3340"></rect><rect x="30" y="262" width="8" height="20" rx="2" fill="#1B1420"></rect><rect x="70" y="262" width="8" height="20" rx="2" fill="#1B1420"></rect>
+</sc-if>
+
+<!-- HOTEL -->
+<sc-if value="{{hotel}}" hint-placeholder-val="{{false}}">
+<path d="M84 178 Q120 164 156 178 L162 240 Q120 250 78 240 Z" fill="#7A1F2B"></path>
+<path d="M108 172 L120 190 L132 172 Z" fill="#F3F4F6"></path>
+<path d="M113 178 L120 182 L127 178 L127 185 L120 182 L113 185 Z" fill="#1B1420"></path>
+<g fill="#F0A13A"><circle cx="120" cy="202" r="2.8"></circle><circle cx="120" cy="216" r="2.8"></circle><circle cx="120" cy="230" r="2.8"></circle><rect x="84" y="174" width="18" height="5" rx="2"></rect><rect x="138" y="174" width="18" height="5" rx="2"></rect></g>
+<path d="M84 178 Q120 164 156 178 L162 240 Q120 250 78 240 Z" fill="url(#rvShade)"></path>
+<path d="M88 188 Q72 206 72 230" stroke="#7A1F2B" stroke-width="17" stroke-linecap="round" fill="none"></path>
+<path d="M152 190 Q176 202 190 196" stroke="#7A1F2B" stroke-width="17" stroke-linecap="round" fill="none"></path>
+<circle cx="72" cy="234" r="9.5" fill="url(#rvM)"></circle>
+<path d="M180 190 Q196 164 212 190 Z" fill="#F0A13A"></path><circle cx="196" cy="166" r="3.2" fill="#F0A13A"></circle>
+<rect x="176" y="189" width="40" height="5" rx="2.5" fill="#8A5A1A"></rect>
+<circle cx="194" cy="198" r="9.5" fill="url(#rvM)"></circle>
+</sc-if>
+
+<!-- RETAIL -->
+<sc-if value="{{retail}}" hint-placeholder-val="{{false}}">
+<path d="M84 178 Q120 164 156 178 L162 240 Q120 250 78 240 Z" fill="#FBF3E6"></path>
+<path d="M96 186 L144 186 L152 242 Q120 248 88 242 Z" fill="#0F6B66"></path>
+<path d="M96 186 L106 172 M144 186 L134 172" stroke="#0F6B66" stroke-width="4"></path>
+<rect x="104" y="196" width="32" height="10" rx="2" fill="#FFFFFF"></rect>
+<rect x="104" y="218" width="32" height="14" rx="3" fill="#0A4E4A"></rect>
+<path d="M84 178 Q120 164 156 178 L162 240 Q120 250 78 240 Z" fill="url(#rvShade)"></path>
+<path d="M88 188 Q66 180 58 154" stroke="#FBF3E6" stroke-width="17" stroke-linecap="round" fill="none"></path>
+<path d="M152 188 Q168 206 168 230" stroke="#FBF3E6" stroke-width="17" stroke-linecap="round" fill="none"></path>
+<circle cx="56" cy="148" r="10" fill="url(#rvM)"></circle>
+<path d="M162 236 Q172 220 182 236" stroke="#8A5A1A" stroke-width="3" fill="none"></path>
+<rect x="154" y="236" width="36" height="38" rx="4" fill="#F0A13A"></rect>
+<path d="M172 246 L174.5 252 L181 252.5 L176 256.5 L177.6 263 L172 259.5 L166.4 263 L168 256.5 L163 252.5 L169.5 252 Z" fill="#FFFFFF"></path>
+<circle cx="168" cy="234" r="9.5" fill="url(#rvM)"></circle>
+</sc-if>
+
+<!-- neck & head -->
+<rect x="108" y="160" width="24" height="16" fill="#3A3F4A"></rect>
+<rect x="44" y="78" width="18" height="44" rx="9" fill="#8E959F"></rect>
+<rect x="178" y="78" width="18" height="44" rx="9" fill="#8E959F"></rect>
+<circle cx="120" cy="98" r="72" fill="url(#rvM)"></circle>
+<path d="M64 142 Q120 172 176 142" stroke="#8E959F" stroke-width="2.5" fill="none"></path>
+<rect x="94" y="30" width="52" height="17" rx="8" fill="#CBD0D8" stroke="#9AA1AB" stroke-width="1.5"></rect>
+<g fill="#5B626C"><circle cx="103" cy="36" r="1.4"></circle><circle cx="109" cy="36" r="1.4"></circle><circle cx="115" cy="36" r="1.4"></circle><circle cx="121" cy="36" r="1.4"></circle><circle cx="127" cy="36" r="1.4"></circle><circle cx="133" cy="36" r="1.4"></circle><circle cx="139" cy="36" r="1.4"></circle><circle cx="106" cy="41" r="1.4"></circle><circle cx="112" cy="41" r="1.4"></circle><circle cx="118" cy="41" r="1.4"></circle><circle cx="124" cy="41" r="1.4"></circle><circle cx="130" cy="41" r="1.4"></circle><circle cx="136" cy="41" r="1.4"></circle></g>
+<rect x="62" y="68" width="116" height="66" rx="32" fill="url(#rvV)" stroke="#6B727C" stroke-width="2.5"></rect>
+<path d="M74 78 Q96 70 120 72" stroke="rgba(255,255,255,0.2)" stroke-width="5" stroke-linecap="round" fill="none"></path>
+<ellipse cx="82" cy="118" rx="8" ry="4" fill="#F9A8A8" opacity="0.45"></ellipse><ellipse cx="158" cy="118" rx="8" ry="4" fill="#F9A8A8" opacity="0.45"></ellipse>
+<g filter="url(#rvGlow)">
+<sc-if value="{{happy}}" hint-placeholder-val="{{false}}">
+<path d="M88 104 Q100 90 112 104 M128 104 Q140 90 152 104" stroke="#5EEAD4" stroke-width="4.5" stroke-linecap="round" fill="none"></path>
+<path d="M104 112 Q120 130 136 112 Z" fill="#5EEAD4"></path>
+</sc-if>
+<sc-if value="{{wink}}" hint-placeholder-val="{{true}}">
+<path d="M88 100 Q100 110 112 100" stroke="#5EEAD4" stroke-width="4.5" stroke-linecap="round" fill="none"></path>
+<path d="M130 84 Q140 79 150 83" stroke="#5EEAD4" stroke-width="3" stroke-linecap="round" fill="none"></path>
+<circle cx="140" cy="99" r="11" fill="none" stroke="#5EEAD4" stroke-width="3.5"></circle><circle cx="142" cy="98" r="4.2" fill="#5EEAD4"></circle>
+<path d="M104 114 Q120 128 136 114" stroke="#5EEAD4" stroke-width="4" stroke-linecap="round" fill="none"></path>
+</sc-if>
+<sc-if value="{{calm}}" hint-placeholder-val="{{false}}">
+<path d="M90 84 Q100 79 110 83 M130 83 Q140 79 150 84" stroke="#5EEAD4" stroke-width="3" stroke-linecap="round" fill="none"></path>
+<circle cx="100" cy="99" r="11" fill="none" stroke="#5EEAD4" stroke-width="3.5"></circle><circle cx="140" cy="99" r="11" fill="none" stroke="#5EEAD4" stroke-width="3.5"></circle>
+<circle cx="102" cy="98" r="4.2" fill="#5EEAD4"></circle><circle cx="142" cy="98" r="4.2" fill="#5EEAD4"></circle>
+<path d="M108 116 Q120 124 132 116" stroke="#5EEAD4" stroke-width="3.5" stroke-linecap="round" fill="none"></path>
+</sc-if>
+</g>
+
+<!-- hats -->
+<sc-if value="{{chef}}" hint-placeholder-val="{{false}}">
+<circle cx="98" cy="20" r="18" fill="#FFFFFF" stroke="#E2DACD" stroke-width="2"></circle><circle cx="142" cy="20" r="18" fill="#FFFFFF" stroke="#E2DACD" stroke-width="2"></circle><circle cx="120" cy="10" r="23" fill="#FFFFFF" stroke="#E2DACD" stroke-width="2"></circle>
+<rect x="90" y="22" width="60" height="24" rx="6" fill="#FFFFFF" stroke="#E2DACD" stroke-width="2"></rect>
+</sc-if>
+<sc-if value="{{hotel}}" hint-placeholder-val="{{false}}">
+<rect x="98" y="18" width="44" height="22" rx="6" fill="#7A1F2B"></rect><rect x="98" y="33" width="44" height="5" fill="#F0A13A"></rect>
+</sc-if>
+<sc-if value="{{gym}}" hint-placeholder-val="{{false}}">
+<path d="M52 72 Q120 38 188 72 L188 83 Q120 49 52 83 Z" fill="#F0A13A"></path>
+</sc-if>
+<sc-if value="{{doctor}}" hint-placeholder-val="{{false}}">
+<path d="M66 58 Q120 24 174 58" stroke="#9AA1AB" stroke-width="3" fill="none"></path><circle cx="120" cy="34" r="8" fill="#EEF0F3" stroke="#9AA1AB" stroke-width="2"></circle>
+</sc-if>
+</svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"outfit":{"editor":"enum","options":["suit","chef","salon","doctor","gym","hotel","retail"],"default":"chef"},"mood":{"editor":"enum","options":["wink","happy","calm"],"default":"wink"},"$preview":{"width":260,"height":300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const o = this.props.outfit ?? 'chef';
+    const mood = this.props.mood ?? 'wink';
+    const legs = { suit: '#34373D', chef: '#F4F0E8', salon: '#2A2230', doctor: '#33415C', gym: '#B9BFC8', hotel: '#1B1420', retail: '#3B3340' }[o] || '#34373D';
+    const accent = { doctor: '#0F6B66', salon: '#0F6B66', hotel: '#7A1F2B' }[o] || '#E07A2E';
+    return {
+      suit: o === 'suit', chef: o === 'chef', salon: o === 'salon', doctor: o === 'doctor', gym: o === 'gym', hotel: o === 'hotel', retail: o === 'retail',
+      happy: mood === 'happy', wink: mood === 'wink', calm: mood === 'calm',
+      legs: legs, accent: accent,
+      label: 'Revo the robot mascot dressed as ' + o
+    };
+  }
+}
+</script>
+</body>
+</html>
